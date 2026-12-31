@@ -21,6 +21,13 @@
       <description>Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</description>
     </item>
     <item>
+      <title>Dual Backup (CTF Writeup)</title>
+      <link>https://yuvrajbadgoti.github.io/blog/dual-backup/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/dual-backup/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</description>
+    </item>
+    <item>
       <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
       <link>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</link>
       <guid>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</guid>

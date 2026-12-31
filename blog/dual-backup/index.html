@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual Backup (CTF Writeup) | Yuvraj Badgoti</title>
+  <meta name="description" content="CTF writeup breaking dual textbook RSA encryption sharing modulus n with gcd(e1, e2) = 3 via extended GCD and exact integer cube root.">
+  <meta property="og:title" content="Dual Backup (CTF Writeup) | Yuvraj Badgoti">
+  <meta property="og:description" content="CTF writeup breaking dual textbook RSA encryption sharing modulus n with gcd(e1, e2) = 3 via extended GCD and exact integer cube root.">
+  <meta property="og:site_name" content="Yuvraj Badgoti">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yuvrajbadgoti.github.io/blog/dual-backup/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dual Backup (CTF Writeup) | Yuvraj Badgoti">
+  <meta name="twitter:description" content="CTF writeup breaking dual textbook RSA encryption sharing modulus n with gcd(e1, e2) = 3 via extended GCD and exact integer cube root.">
+  <link rel="canonical" href="https://yuvrajbadgoti.github.io/blog/dual-backup/">
+  <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem("yb-theme");
+        if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="wordmark" aria-label="Yuvraj Badgoti, home">Yuvraj</a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/about/" class="nav-link">About</a>
+
+        <div class="nav-group" data-open="false">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown">
+            <li><a href="/research/">Interests</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/research/#publications">Publications</a></li>
+          </ul>
+        </div>
+
+        <a href="/experience/" class="nav-link">Experience</a>
+
+        <div class="nav-group" data-open="false">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Lists <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown">
+            <li><a href="/achievements/#ctf">CTF results</a></li>
+            <li><a href="/achievements/">Awards</a></li>
+            <li><a href="/achievements/#certifications">Certifications</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-group" data-open="false">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Videos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown">
+            <li><a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPdLLi7CzLsvTO6Mqbs5Vh5" target="_blank" rel="noopener noreferrer">CTF walkthroughs <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPuiBdCJChfn7QjM9YT-s09" target="_blank" rel="noopener noreferrer">CEH exam review <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
+          </ul>
+        </div>
+
+        <a href="/blog/" class="nav-link" aria-current="page">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+        </a>
+        <a href="https://twitter.com/crownprince0010" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme" title="Toggle theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="search-open-btn" data-search-open aria-label="Search this site" title="Search (/)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="narrow">
+      <a href="/blog/" class="back-link">← All writing</a>
+      <h1 class="page-title">Dual Backup</h1>
+      <p class="page-subtitle">Recovering a short secret encrypted twice under the same RSA modulus when the public exponents share <code>gcd(e₁, e₂) = 3</code>.</p>
+
+      <dl class="meta-table">
+        <div class="meta-table-row">
+          <dt>Published</dt>
+          <dd class="mono-meta">2026-12-28</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Category</dt>
+          <dd>CTF Writeup · Cryptography · Systems Security</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Challenge</dt>
+          <dd>Dual Backup · 323 pts · Author: <code>vizdom</code></dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Original note</dt>
+          <dd><a href="https://hackmd.io/67S-H0WGTsycl9p23yZKQQ" target="_blank" rel="noopener noreferrer">HackMD writeup <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></dd>
+        </div>
+      </dl>
+
+      <div class="prose article-prose">
+        <p>A backup utility encrypted the same short secret twice, claiming that doing so made it twice as secure. In reality, reusing the same 2048-bit RSA modulus with two public exponents that share a small common divisor allows us to recover <code>m³</code> directly—and because <code>m³ &lt; n</code>, an exact integer cube root reveals the plaintext.</p>
+
+        <figure class="article-figure is-compact">
+          <img src="/blog/dual-backup/challenge.png" alt="Dual Backup CTF challenge card worth 323 points by vizdom: A backup utility encrypted the same short secret twice making it twice as secure.">
+          <figcaption>Fig. 1 — Challenge prompt: “A backup utility encrypted the same short secret twice making it twice as secure.”</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="/blog/dual-backup/dual_backup.zip" class="download-pill" download>↓ dual_backup.zip</a>
+          <a href="/blog/dual-backup/encrypt.py" class="download-pill" download>↓ encrypt.py</a>
+          <a href="/blog/dual-backup/output.json" class="download-pill" download>↓ output.json</a>
+          <a href="/blog/dual-backup/Decrypt.py" class="download-pill" download>↓ Decrypt.py</a>
+        </div>
+
+        <h2>Given data</h2>
+        <p>The archive provides <code>encrypt.py</code> and <code>output.json</code>. The JSON file contains a single 2048-bit modulus <code>n</code>, two public exponents, and the two corresponding textbook RSA ciphertexts:</p>
+        <pre><code>c₁ = m^e₁ mod n,    e₁ = 196611
+c₂ = m^e₂ mod n,    e₂ = 300009</code></pre>
+        <p>Crucially, <code>encrypt.py</code> also enforces <code>assert pow(m, 3) &lt; n</code>.</p>
+
+        <div class="code-label">
+          <span>encrypt.py</span>
+          <a href="/blog/dual-backup/encrypt.py" download>Download</a>
+        </div>
+        <pre><code>import json
+import math
+from Crypto.Util.number import bytes_to_long, getPrime
+
+E1 = 196611
+E2 = 300009
+
+
+def generate_modulus(bits=2048):
+    half = bits // 2
+    while True:
+        p = getPrime(half)
+        q = getPrime(half)
+        if p == q or abs(p - q) &lt;= (1 &lt;&lt; (half - 124)):
+            continue
+        n = p * q
+        phi = (p - 1) * (q - 1)
+        if n.bit_length() == bits and math.gcd(E1, phi) == 1 and math.gcd(E2, phi) == 1:
+            return n, p, q
+
+
+def main():
+    with open(&quot;flag.txt&quot;, &quot;rb&quot;) as f:
+        flag = f.read().strip()
+
+    m = bytes_to_long(flag)
+    n, p, q = generate_modulus(2048)
+
+    assert 1 &lt; m &lt; min(p, q)
+    assert pow(m, 3) &lt; n
+
+    data = {
+        &quot;n&quot;: n,
+        &quot;e1&quot;: E1,
+        &quot;c1&quot;: pow(m, E1, n),
+        &quot;e2&quot;: E2,
+        &quot;c2&quot;: pow(m, E2, n),
+    }
+
+    with open(&quot;output.json&quot;, &quot;w&quot;) as f:
+        json.dump(data, f, indent=2)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+        <h2>Weakness (common modulus attack)</h2>
+        <p>In a standard common modulus attack, coprime exponents (<code>gcd(e₁, e₂) = 1</code>) recover <code>m¹ = m</code> directly. Here the exponents are not coprime, yet their greatest common divisor is still tiny:</p>
+        <pre><code>gcd(e₁, e₂) = gcd(196611, 300009) = 3</code></pre>
+        <p>Applying the extended Euclidean algorithm produces Bézout coefficients <code>x</code> and <code>y</code> such that:</p>
+        <pre><code>-20737 · e₁ + 13590 · e₂ = 3</code></pre>
+        <p>Raising each ciphertext to its coefficient and multiplying modulo <code>n</code> (where a negative exponent means taking the modular inverse, supported natively by Python’s three-argument <code>pow</code>) gives:</p>
+        <pre><code>c₁^(-20737) · c₂^(13590) mod n
+    = m^(-20737·e₁ + 13590·e₂) mod n
+    = m³ mod n</code></pre>
+        <p>Because the generator guarantees <code>m³ &lt; n</code>, the modular result never wraps around <code>n</code>—it equals the exact ordinary integer <code>m³</code>. Taking its exact integer cube root via binary search recovers <code>m</code> cleanly with no factoring required.</p>
+
+        <h2>Decoder code</h2>
+        <p>Save <code>Decrypt.py</code> beside <code>output.json</code> and run it with standard-library Python:</p>
+        <div class="code-label">
+          <span>Decrypt.py</span>
+          <a href="/blog/dual-backup/Decrypt.py" download>Download</a>
+        </div>
+        <pre><code>import json
+from pathlib import Path
+
+
+def extended_gcd(a, b):
+    old_r, r = a, b
+    old_s, s = 1, 0
+    old_t, t = 0, 1
+    while r:
+        quotient = old_r // r
+        old_r, r = r, old_r - quotient * r
+        old_s, s = s, old_s - quotient * s
+        old_t, t = t, old_t - quotient * t
+    return old_r, old_s, old_t
+
+
+def integer_cube_root(value):
+    low, high = 0, 1 &lt;&lt; ((value.bit_length() + 2) // 3)
+    while low + 1 &lt; high:
+        middle = (low + high) // 2
+        if middle**3 &lt;= value:
+            low = middle
+        else:
+            high = middle
+    if low**3 != value:
+        raise ValueError(&quot;Combined ciphertext is not an exact cube&quot;)
+    return low
+
+
+def main():
+    data = json.loads((Path(__file__).parent / &quot;output.json&quot;).read_text())
+    exponent_gcd, x, y = extended_gcd(data[&quot;e1&quot;], data[&quot;e2&quot;])
+    if exponent_gcd != 3:
+        raise ValueError(f&quot;Expected exponents with gcd 3, got {exponent_gcd}&quot;)
+
+    n = data[&quot;n&quot;]
+    encrypted_cube = (
+        pow(data[&quot;c1&quot;], x, n) * pow(data[&quot;c2&quot;], y, n)
+    ) % n
+    secret = integer_cube_root(encrypted_cube)
+    print(secret.to_bytes((secret.bit_length() + 7) // 8, &quot;big&quot;).decode(&quot;utf-8&quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+        <p>Running <code>python3 Decrypt.py</code> outputs:</p>
+        <pre><code>g1ft{sh4r1ng_N_1s_n0t_c4r1ng_duhh}</code></pre>
+
+        <div class="flag-box">
+          <span class="flag-label">Flag</span>
+          g1ft{sh4r1ng_N_1s_n0t_c4r1ng_duhh}
+        </div>
+
+        <h2>Why this matters in practice</h2>
+        <p>Encrypting the same unpadded message under a shared RSA modulus with multiple exponents does not stack security—it gives an attacker algebraic leverage straight to small powers of the plaintext. Production systems should generate independent keypairs rather than sharing <code>n</code>, and always wrap short secrets with randomized padding such as RSA-OAEP (or use hybrid encryption with AEAD like AES-GCM / ChaCha20-Poly1305).</p>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="dual-backup-note">
+        <h2 id="dual-backup-note">Source note</h2>
+        <p>Originally drafted on <a href="https://hackmd.io/67S-H0WGTsycl9p23yZKQQ" target="_blank" rel="noopener noreferrer">HackMD</a> (Dec 28, 2026) and archived here with the challenge archive and verified decoder script. Output and Bézout coefficients were re-verified locally with Python 3.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2027 Yuvraj Badgoti</span>
+      <div class="footer-links">
+        <a href="/contact/">Contact</a>
+        <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
+    <div class="search-dialog-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
+      <input type="search" class="search-dialog-input" placeholder="Search pages, projects, CTF results, certifications..." aria-label="Search query">
+      <button type="button" class="search-dialog-close" data-search-close>Esc</button>
+    </div>
+    <ul class="search-results" role="list"></ul>
+  </dialog>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
