@@ -91,6 +91,7 @@
     { title: "Projects", type: "Page", url: "/projects/", text: "threat intelligence applied AI systems security independent projects" },
     { title: "Writing (Blog)", type: "Page", url: "/blog/", text: "blog notes security research systems threat intelligence Medium RSS" },
     { title: "Contact", type: "Page", url: "/contact/", text: "email collaborate PhD research speaking CTF YCF YouTube" },
+    { title: "My Accountability Tracker 2027", type: "Project", url: "/projects/accountability-tracker-2027/", text: "habit tracker Sunday commitments IndexedDB local-first journal consistency heatmap analytics 2027 yuvrajbadgoti.ai.studio" },
     { title: "KUMBH-SHIELD", type: "Project", url: "/projects/kumbh-shield/", text: "phishing fraud misinformation Python FastAPI React OSINT Local LLMs threat intelligence" },
     { title: "NARCO-INTEL", type: "Project", url: "/projects/narco-intel/", text: "applied AI early warning PyTorch NLP embeddings local LLMs intelligence" },
     { title: "AEGIS-X", type: "Project", url: "/projects/aegis-x/", text: "systems security Python Rust machine learning endpoint telemetry autonomous defence" },
