@@ -7,11 +7,11 @@
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Keeping provenance visible in threat intelligence</title>
-      <link>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</link>
-      <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A sample research note on separating direct observations, third-party claims, and analyst judgement so threat intelligence assessments stay auditable.</description>
+      <title>A Structural and Temporal Analysis of the Tor Relay Network</title>
+      <link>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <description>How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</description>
     </item>
     <item>
       <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
@@ -96,6 +96,13 @@
       <guid>https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7</guid>
       <pubDate>Thu, 17 Aug 2023 00:00:00 +0000</pubDate>
       <description>Step-by-step Docker guide covering containerised MySQL setup, creating a sample database via CLI, and connecting and querying from MySQL Workbench.</description>
+    </item>
+    <item>
+      <title>Keeping provenance visible in threat intelligence</title>
+      <link>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A sample research note on separating direct observations, third-party claims, and analyst judgement so threat intelligence assessments stay auditable.</description>
     </item>
   </channel>
 </rss>
