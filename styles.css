@@ -1750,6 +1750,111 @@ main {
   color: var(--soft);
 }
 
+.article-prose pre {
+  margin: 1.15rem 0 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--blush);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--ink);
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.article-prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.code-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.25rem 0 -1.15rem;
+  padding: 0.42rem 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--soft);
+}
+
+.code-label + pre {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.code-label a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.code-label a:hover {
+  text-decoration: underline;
+}
+
+.flag-box {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.9rem 1.15rem;
+  background: color-mix(in srgb, var(--uses) 10%, var(--panel));
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--uses);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+.flag-box .flag-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--soft);
+  margin-bottom: 0.25rem;
+}
+
+.article-figure.is-compact img {
+  max-width: 440px;
+}
+
+.download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.download-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--blush);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.download-pill:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

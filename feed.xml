@@ -14,6 +14,13 @@
       <description>How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</description>
     </item>
     <item>
+      <title>ECDSA Nonce Reuse (CTF Writeup)</title>
+      <link>https://yuvrajbadgoti.github.io/blog/nonce-reuse/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/nonce-reuse/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</description>
+    </item>
+    <item>
       <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
       <link>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</link>
       <guid>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</guid>
