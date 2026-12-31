@@ -102,8 +102,7 @@
     { title: "Skills", type: "About", url: "/about/#skills", text: "MISP OpenCTI ThreatFox AlienVault OTX VirusTotal ANY.RUN Cuckoo CAPEv2 YARA Sigma STIX TAXII Python Rust C++ PyTorch Ghidra Burp Suite Wireshark Nuclei" },
     { title: "Education", type: "About", url: "/about/#education", text: "IIT Roorkee Computational Materials Engineering Rajasthan Technical University Computer Science AI" },
     { title: "CTF Results", type: "Achievements", url: "/achievements/#ctf", text: "Let's Exploit CTF 1st e-Zenevia 2nd Anveshnam DRDO 12th IIT Bombay 14th ApoorvCTF 14th" },
-    { title: "Certifications", type: "Achievements", url: "/achievements/#certifications", text: "CEH Practical EC-Council CCNA Cisco AttackIQ MITRE ATT&CK AWS Cloud Practitioner IBM AI Google Analytics" },
-    { title: "Download CV (PDF)", type: "Document", url: "/yuvraj-badgoti-cv.pdf", text: "resume curriculum vitae pdf download" }
+    { title: "Certifications", type: "Achievements", url: "/achievements/#certifications", text: "CEH Practical EC-Council CCNA Cisco AttackIQ MITRE ATT&CK AWS Cloud Practitioner IBM AI Google Analytics" }
   ];
 
   const dialog = document.getElementById("site-search-dialog");

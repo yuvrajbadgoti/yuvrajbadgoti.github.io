@@ -1,6 +1,6 @@
 # Yuvraj Badgoti — Portfolio & Research Website
 
-Personal portfolio, research notes, projects, and CV for **Yuvraj Badgoti** (Security Researcher · M.Tech @ IIT Roorkee · Formerly Threat Researcher @ iZOOlogic).
+Personal portfolio, research notes, and projects for **Yuvraj Badgoti** (Security Researcher · M.Tech @ IIT Roorkee · Formerly Threat Researcher @ iZOOlogic).
 
 Live site (GitHub Pages): [https://yuvrajbadgoti.github.io/](https://yuvrajbadgoti.github.io/)
 
@@ -10,7 +10,6 @@ Live site (GitHub Pages): [https://yuvrajbadgoti.github.io/](https://yuvrajbadgo
 - **Global Site Search**: Click the search icon or press `/` / `Ctrl+K` (`Cmd+K`) to search pages, projects, skills, CTF results, and certifications.
 - **Multi-Page Static Architecture**: Clean URLs served natively by GitHub Pages (`/`, `/about/`, `/experience/`, `/research/`, `/achievements/`, `/projects/`, `/blog/`).
 - **Filterable Lists**: Filter projects by category, research entries by type, and blog posts by category or live keyword search.
-- **Downloadable CV**: Included at [`/yuvraj-badgoti-cv.pdf`](./yuvraj-badgoti-cv.pdf).
 
 ## Local Preview
 ```bash
