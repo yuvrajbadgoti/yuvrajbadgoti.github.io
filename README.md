@@ -7,7 +7,7 @@ Live site (GitHub Pages): [https://yuvrajbadgoti.github.io/](https://yuvrajbadgo
 ## Features
 - **Interactive STIX 2.1 Graph**: Click or press Enter on any object (`Threat actor`, `Campaign`, `Attack pattern`, `Vulnerability`, `Identity`, `Infrastructure`, `Indicator`, `Malware`) to trace its relationships.
 - **Light & Dark Theme**: Automatic system preference detection with a persistent toggle in the header.
-- **Global Site Search**: Click the search icon or press `/` / `Ctrl+K` (`Cmd+K`) to search pages, projects, skills, CTF results, and certifications.
+- **Global Site Search**: Click the search icon or press `/` / `Ctrl+K` (`Cmd+K`) to search pages, projects, CTF results, and certifications.
 - **Multi-Page Static Architecture**: Clean URLs served natively by GitHub Pages (`/`, `/about/`, `/experience/`, `/research/`, `/achievements/`, `/projects/`, `/blog/`).
 - **Filterable Lists**: Filter projects by category, research entries by type, and blog posts by category or live keyword search.
 

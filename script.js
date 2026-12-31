@@ -84,7 +84,7 @@
    * -------------------------------------------------------------------------- */
   const SEARCH_INDEX = [
     { title: "Home", type: "Page", url: "/", text: "Yuvraj Badgoti security researcher IIT Roorkee iZOOlogic STIX 2.1" },
-    { title: "About", type: "Page", url: "/about/", text: "background computer science AI M.Tech Roorkee B.Tech RTU contact email" },
+    { title: "About", type: "Page", url: "/about/", text: "background computer science AI M.Tech Roorkee B.Tech Anand International College of Engineering Jaipur contact email" },
     { title: "Research", type: "Page", url: "/research/", text: "AI security systems security intelligent cyber defence PhD publications" },
     { title: "Experience", type: "Page", url: "/experience/", text: "iZOOlogic threat researcher IIT Jammu DRDO Cyber Secured India YCF Team YouTube" },
     { title: "Achievements", type: "Page", url: "/achievements/", text: "Shodhprayas 2025 ISEA ISAP 2026 CTF certifications Lyrilicious" },
@@ -99,8 +99,7 @@
     { title: "Cyber Security Engineer — IIT Jammu", type: "Experience", url: "/experience/", text: "DRDO custom kernels virtual machines C2 server VB scripts Office CVEs" },
     { title: "Founder & Team Lead — YCF Team", type: "Community", url: "/experience/#community", text: "Capture The Flag Rajasthan YCTF 500 participants" },
     { title: "Content Creator — YouTube", type: "Community", url: "/experience/#community", text: "penetration testing CTF walkthroughs CEH malware analysis red teaming" },
-    { title: "Skills", type: "About", url: "/about/#skills", text: "MISP OpenCTI ThreatFox AlienVault OTX VirusTotal ANY.RUN Cuckoo CAPEv2 YARA Sigma STIX TAXII Python Rust C++ PyTorch Ghidra Burp Suite Wireshark Nuclei" },
-    { title: "Education", type: "About", url: "/about/#education", text: "IIT Roorkee Computational Materials Engineering Rajasthan Technical University Computer Science AI" },
+    { title: "Education", type: "About", url: "/about/#education", text: "IIT Roorkee Computational Materials Engineering Anand International College of Engineering Jaipur Rajasthan Computer Science AI" },
     { title: "CTF Results", type: "Achievements", url: "/achievements/#ctf", text: "Let's Exploit CTF 1st e-Zenevia 2nd Anveshnam DRDO 12th IIT Bombay 14th ApoorvCTF 14th" },
     { title: "Certifications", type: "Achievements", url: "/achievements/#certifications", text: "CEH Practical EC-Council CCNA Cisco AttackIQ MITRE ATT&CK AWS Cloud Practitioner IBM AI Google Analytics" }
   ];
