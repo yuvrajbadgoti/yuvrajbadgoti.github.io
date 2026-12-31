@@ -28,6 +28,13 @@
       <description>Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</description>
     </item>
     <item>
+      <title>How on Earth (CTF Writeup)</title>
+      <link>https://yuvrajbadgoti.github.io/blog/how-on-earth/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/how-on-earth/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</description>
+    </item>
+    <item>
       <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
       <link>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</link>
       <guid>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</guid>
