@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Yuvraj Badgoti</title>
-  <meta name="description" content="Independent projects in threat intelligence, applied AI, systems security, and local-first tools by Yuvraj Badgoti.">
+  <meta name="description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
   <meta property="og:title" content="Projects | Yuvraj Badgoti">
-  <meta property="og:description" content="Independent projects in threat intelligence, applied AI, systems security, and local-first tools by Yuvraj Badgoti.">
+  <meta property="og:description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/projects/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Projects | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Independent projects in threat intelligence, applied AI, systems security, and local-first tools by Yuvraj Badgoti.">
+  <meta name="twitter:description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/projects/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -109,22 +109,23 @@
   <main id="main-content">
     <article class="narrow">
       <h1 class="page-title">Projects</h1>
-      <p class="page-subtitle">Independent projects in threat intelligence, applied AI, systems security, and local-first tools.</p>
+      <p class="page-subtitle">Public repositories from <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> alongside private government security work.</p>
 
       <div class="filter-bar" role="group" aria-label="Filter projects" data-filter-group="projects">
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="filter-btn" data-filter="web app" aria-pressed="false">Web App</button>
         <button type="button" class="filter-btn" data-filter="threat intelligence" aria-pressed="false">Threat Intelligence</button>
         <button type="button" class="filter-btn" data-filter="applied ai" aria-pressed="false">Applied AI</button>
-        <button type="button" class="filter-btn" data-filter="systems security" aria-pressed="false">Systems Security</button>
+        <button type="button" class="filter-btn" data-filter="security utility" aria-pressed="false">Security Utility</button>
+        <button type="button" class="filter-btn" data-filter="utility" aria-pressed="false">Utility</button>
       </div>
 
       <div class="project-list">
         <article class="project-card" data-filter-item="projects" data-categories="Web App">
           <h3 class="project-card-title"><a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a></h3>
           <p class="project-card-desc">Local-first tracker for daily habits, Sunday commitments, research topic backlogs, consistency heatmaps, evening journals, and progress analytics.</p>
-          <p class="project-card-meta mono-meta">Web App · IndexedDB · Local-First · Notifications API · JSON / CSV Export</p>
-          <p style="margin:0.55rem 0 0;font-size:0.95rem;"><a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
+          <p class="project-card-meta mono-meta">Web App · TypeScript · React · Vite · IndexedDB · Firebase</p>
+          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a> <a href="https://github.com/yuvrajbadgoti/accountability-tracker-2027" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
         </article>
         <article class="project-card" data-filter-item="projects" data-categories="Threat Intelligence">
           <h3 class="project-card-title"><a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC</a></h3>
@@ -136,18 +137,68 @@
           <p class="project-card-desc">Local AI-powered intelligence and early-warning platform designed for private government deployment.</p>
           <p class="project-card-meta mono-meta">Applied AI · Python · PyTorch · NLP · Embeddings · Local LLMs</p>
         </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Systems Security">
-          <h3 class="project-card-title"><a href="/projects/aegis-x/">AEGIS-X</a></h3>
-          <p class="project-card-desc">Research-oriented intelligent security monitoring and autonomous defence.</p>
-          <p class="project-card-meta mono-meta">Systems Security · Python · Rust · Machine Learning · Endpoint Telemetry · Network Security · AI Security</p>
+        <article class="project-card" data-filter-item="projects" data-categories="Security Utility">
+          <h3 class="project-card-title"><a href="/projects/macchanger/">macchanger</a></h3>
+          <p class="project-card-desc">Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.</p>
+          <p class="project-card-meta mono-meta">Security Utility · Python · Linux · Networking</p>
+          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/macchanger" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
         </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Threat Intelligence">
-          <h3 class="project-card-title"><a href="/projects/secintel-ai/">secintel-ai</a></h3>
-          <p class="project-card-desc">AI-assisted cyber threat intelligence research keeping provenance visible from raw observation to assessment.</p>
-          <p class="project-card-meta mono-meta">Threat Intelligence · Python · NLP · OSINT</p>
+        <article class="project-card" data-filter-item="projects" data-categories="Utility">
+          <h3 class="project-card-title"><a href="/projects/my-own-text-editor/">my-own-text-editor</a></h3>
+          <p class="project-card-desc">Lightweight desktop text editor (“My Own Writing Space”) built with Python and Tkinter.</p>
+          <p class="project-card-meta mono-meta">Utility · Python · Tkinter</p>
+          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/my-own-text-editor" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
+        </article>
+        <article class="project-card" data-filter-item="projects" data-categories="Applied AI">
+          <h3 class="project-card-title"><a href="/projects/simple-linear-regression/">Simple-Linear-Regression</a></h3>
+          <p class="project-card-desc">Introductory Jupyter notebook exploring simple linear regression fundamentals.</p>
+          <p class="project-card-meta mono-meta">Applied AI · Python · Jupyter Notebook</p>
+          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/Simple-Linear-Regression" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
         </article>
       </div>
       <p class="empty-state" data-filter-empty="projects" hidden>Nothing here yet for this filter.</p>
+
+      <section class="sub-section">
+        <h2>Earlier public repositories</h2>
+        <p class="prose" style="margin-bottom:1.25rem;">Undergraduate C++ console applications kept on <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> for reference.</p>
+        <div class="writing-list">
+          <div class="writing-row">
+            <div class="writing-date">GitHub</div>
+            <div class="writing-content">
+              <h3><a href="https://github.com/yuvrajbadgoti/SueprMarket-Billing-App" target="_blank" rel="noopener noreferrer">SueprMarket-Billing-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
+              <p>C++ · file-based billing console app (co-authored)</p>
+            </div>
+          </div>
+          <div class="writing-row">
+            <div class="writing-date">GitHub</div>
+            <div class="writing-content">
+              <h3><a href="https://github.com/yuvrajbadgoti/Casino-Game-App" target="_blank" rel="noopener noreferrer">Casino-Game-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
+              <p>C++ · console casino game simulation (co-authored)</p>
+            </div>
+          </div>
+          <div class="writing-row">
+            <div class="writing-date">GitHub</div>
+            <div class="writing-content">
+              <h3><a href="https://github.com/yuvrajbadgoti/Doctor-s-Appointment-system" target="_blank" rel="noopener noreferrer">Doctor-s-Appointment-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
+              <p>C++ · appointment booking console app</p>
+            </div>
+          </div>
+          <div class="writing-row">
+            <div class="writing-date">GitHub</div>
+            <div class="writing-content">
+              <h3><a href="https://github.com/yuvrajbadgoti/Hotel-Management-system" target="_blank" rel="noopener noreferrer">Hotel-Management-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
+              <p>C++ · hotel management console app</p>
+            </div>
+          </div>
+          <div class="writing-row">
+            <div class="writing-date">GitHub</div>
+            <div class="writing-content">
+              <h3><a href="https://github.com/yuvrajbadgoti/Student-Database-Management-System-App" target="_blank" rel="noopener noreferrer">Student-Database-Management-System-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
+              <p>C++ · student database console app</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
 

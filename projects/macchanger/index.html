@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AEGIS-X | Yuvraj Badgoti</title>
-  <meta name="description" content="Research-oriented intelligent security monitoring and autonomous defence.">
-  <meta property="og:title" content="AEGIS-X | Yuvraj Badgoti">
-  <meta property="og:description" content="Research-oriented intelligent security monitoring and autonomous defence.">
+  <title>macchanger | Yuvraj Badgoti</title>
+  <meta name="description" content="Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.">
+  <meta property="og:title" content="macchanger | Yuvraj Badgoti">
+  <meta property="og:description" content="Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yuvrajbadgoti.github.io/projects/aegis-x/">
+  <meta property="og:url" content="https://yuvrajbadgoti.github.io/projects/macchanger/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AEGIS-X | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Research-oriented intelligent security monitoring and autonomous defence.">
-  <link rel="canonical" href="https://yuvrajbadgoti.github.io/projects/aegis-x/">
+  <meta name="twitter:title" content="macchanger | Yuvraj Badgoti">
+  <meta name="twitter:description" content="Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.">
+  <link rel="canonical" href="https://yuvrajbadgoti.github.io/projects/macchanger/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -109,60 +109,62 @@
   <main id="main-content">
     <article class="narrow">
       <a href="/projects/" class="back-link">← All projects</a>
-      <h1 class="page-title">AEGIS-X</h1>
-      <p class="page-subtitle">Research-oriented intelligent security monitoring and autonomous defence.</p>
+      <h1 class="page-title">macchanger</h1>
+      <p class="page-subtitle">Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.</p>
 
       <dl class="meta-table">
         <div class="meta-table-row">
           <dt>Category</dt>
-          <dd>Systems Security</dd>
+          <dd>Security Utility</dd>
         </div>
         <div class="meta-table-row">
           <dt>Year</dt>
-          <dd class="mono-meta">2025</dd>
+          <dd class="mono-meta">2023</dd>
         </div>
         <div class="meta-table-row">
           <dt>Status</dt>
-          <dd>Research prototype</dd>
+          <dd>Public GitHub repository</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Source code</dt>
+          <dd><a href="https://github.com/yuvrajbadgoti/macchanger" target="_blank" rel="noopener noreferrer">https://github.com/yuvrajbadgoti/macchanger <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></dd>
         </div>
         <div class="meta-table-row">
           <dt>Stack</dt>
-          <dd class="mono-meta">Python · Rust · Machine Learning · Endpoint Telemetry · Network Security · AI Security</dd>
+          <dd class="mono-meta">Python · Linux · subprocess · Networking</dd>
         </div>
       </dl>
 
       <div class="tag-row" style="display:none;">
         <span class="tag">Python</span>
-        <span class="tag">Rust</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Endpoint Telemetry</span>
-        <span class="tag">Network Security</span>
-        <span class="tag">AI Security</span>
+        <span class="tag">Linux</span>
+        <span class="tag">subprocess</span>
+        <span class="tag">Networking</span>
       </div>
 
       <section class="sub-section" style="margin-top:2rem;">
         <h2>Problem statement</h2>
-        <div class="prose"><p>Modern endpoints and networks produce high-volume telemetry that overwhelms static signature engines while leaving novel attack chains undetected until late stages.</p></div>
+        <div class="prose"><p>Changing a network interface&#x27;s hardware (MAC) address manually in a Linux lab requires repeating a sequence of interface down, hw ether assignment, and interface up commands.</p></div>
       </section>
 
       <section class="sub-section">
         <h2>Research motivation</h2>
-        <div class="prose"><p>Investigates combining low-overhead Rust telemetry collection with interpretable machine learning models to evaluate automated detection and response boundaries.</p></div>
+        <div class="prose"><p>Early hands-on scripting project to automate basic Linux network interface management while learning Python&#x27;s subprocess module.</p></div>
       </section>
 
       <section class="sub-section">
         <h2>Architecture</h2>
-        <div class="prose"><p>Lightweight Rust collectors capture endpoint and network events, streaming structured telemetry to a Python analysis engine that correlates behaviour and tests defensive policies.</p></div>
+        <div class="prose"><p>Single-file CLI script (`macchanger.py`) that sequentially invokes `ifconfig` via Python&#x27;s `subprocess.run` to disable the target interface, apply the configured MAC address, and bring the interface back up.</p></div>
       </section>
 
       <section class="sub-section">
         <h2>Technical implementation</h2>
-        <div class="prose"><p>Separates performance-critical event capture in Rust from rapid ML prototyping and evaluation scripts in Python, emphasising transparent decision logging.</p></div>
+        <div class="prose"><p>Targets `eth0` with a configurable `new_mac` value and prints step-by-step status updates during the interface reset cycle. Repository includes `macchanger.py`, `requirements.txt`, and usage notes.</p></div>
       </section>
 
       <aside class="caveat-box" aria-labelledby="caveat-heading">
         <h2 id="caveat-heading">Scope &amp; current caveats</h2>
-        <p>Runtime overhead benchmarks, adversarial robustness tests, and public source links have not yet been added.</p>
+        <p>Simple educational utility intended for controlled lab environments. Hardcodes interface and MAC variables directly in the script rather than accepting CLI flags, and relies on `ifconfig` (`net-tools`) with root privileges.</p>
       </aside>
     </article>
   </main>

@@ -123,24 +123,29 @@
         </div>
         <div class="meta-table-row">
           <dt>Status</dt>
-          <dd>Live web app</dd>
+          <dd>Live web app &amp; open-source repo</dd>
         </div>
         <div class="meta-table-row">
           <dt>Live app</dt>
           <dd><a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">https://yuvrajbadgoti.ai.studio/ <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></dd>
         </div>
         <div class="meta-table-row">
+          <dt>Source code</dt>
+          <dd><a href="https://github.com/yuvrajbadgoti/accountability-tracker-2027" target="_blank" rel="noopener noreferrer">https://github.com/yuvrajbadgoti/accountability-tracker-2027 <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></dd>
+        </div>
+        <div class="meta-table-row">
           <dt>Stack</dt>
-          <dd class="mono-meta">IndexedDB · Local-First · Notifications API · JSON / CSV Export · Optional Google Sync</dd>
+          <dd class="mono-meta">TypeScript · React · Vite · Tailwind CSS · IndexedDB · Firebase</dd>
         </div>
       </dl>
 
       <div class="tag-row" style="display:none;">
+        <span class="tag">TypeScript</span>
+        <span class="tag">React</span>
+        <span class="tag">Vite</span>
+        <span class="tag">Tailwind CSS</span>
         <span class="tag">IndexedDB</span>
-        <span class="tag">Local-First</span>
-        <span class="tag">Notifications API</span>
-        <span class="tag">JSON / CSV Export</span>
-        <span class="tag">Optional Google Sync</span>
+        <span class="tag">Firebase</span>
       </div>
 
       <section class="sub-section" style="margin-top:2rem;">
@@ -150,7 +155,7 @@
 
       <section class="sub-section">
         <h2>Research motivation</h2>
-        <div class="prose"><p>Built a quiet, offline-friendly personal accountability system that stores historical records directly in the browser via IndexedDB, separates multiple profiles on-device, and optionally syncs across devices with Google Sign-In.</p></div>
+        <div class="prose"><p>Built a quiet, offline-friendly personal accountability system that stores historical records directly in the browser via IndexedDB, separates multiple profiles on-device, and optionally syncs across devices with Firebase / Google Sign-In.</p></div>
       </section>
 
       <section class="sub-section">
@@ -160,12 +165,12 @@
 
       <section class="sub-section">
         <h2>Technical implementation</h2>
-        <div class="prose"><p>Uses browser IndexedDB for zero-backend persistence so historical days can be inspected without overwriting past records, the browser Notifications API for up to three customizable scheduled reminders (checked every 30 seconds while open), full JSON/CSV export and JSON import, light/dark themes, and multi-account local profiles with optional Google Sign-In cloud sync.</p></div>
+        <div class="prose"><p>Built with TypeScript, React, Vite, and Tailwind CSS. Uses browser IndexedDB for zero-backend local persistence so historical days can be inspected without overwriting past records, the browser Notifications API for up to three customizable scheduled reminders (checked every 30 seconds while open), JSON/CSV export and JSON import, light/dark themes, and Firestore security rules tested in the repository for optional cloud sync.</p></div>
       </section>
 
       <aside class="caveat-box" aria-labelledby="caveat-heading">
         <h2 id="caveat-heading">Scope &amp; current caveats</h2>
-        <p>All data defaults to browser-local IndexedDB storage—clearing site data removes local records unless backed up via JSON/CSV export or synced with a Google account. Browser reminders fire only while the tab remains open. Source repository URL is not yet linked publicly.</p>
+        <p>All data defaults to browser-local IndexedDB storage—clearing site data removes local records unless backed up via JSON/CSV export or synced with a Google account. Browser reminders fire only while the tab remains open.</p>
       </aside>
     </article>
   </main>
