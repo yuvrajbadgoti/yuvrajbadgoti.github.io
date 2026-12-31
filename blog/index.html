@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Writing | Yuvraj Badgoti</title>
-  <meta name="description" content="Published iZOOlogic threat intelligence investigations, Medium articles, and security research notes by Yuvraj Badgoti.">
+  <meta name="description" content="Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF writeups, Tor network analysis, and Medium guides by Yuvraj Badgoti.">
   <meta property="og:title" content="Writing | Yuvraj Badgoti">
-  <meta property="og:description" content="Published iZOOlogic threat intelligence investigations, Medium articles, and security research notes by Yuvraj Badgoti.">
+  <meta property="og:description" content="Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF writeups, Tor network analysis, and Medium guides by Yuvraj Badgoti.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/blog/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Writing | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Published iZOOlogic threat intelligence investigations, Medium articles, and security research notes by Yuvraj Badgoti.">
+  <meta name="twitter:description" content="Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF writeups, Tor network analysis, and Medium guides by Yuvraj Badgoti.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/blog/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -60,6 +60,7 @@
           </button>
           <ul class="dropdown">
             <li><a href="/achievements/#ctf">CTF results</a></li>
+            <li><a href="/blog/">CTF writeups</a></li>
             <li><a href="/achievements/">Awards</a></li>
             <li><a href="/achievements/#certifications">Certifications</a></li>
           </ul>
@@ -109,15 +110,16 @@
   <main id="main-content">
     <article class="narrow">
       <h1 class="page-title">Writing</h1>
-      <p class="page-subtitle">Threat advisories and dark web investigations published at <a href="https://izoologic.com/" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, technical guides on <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>, and research notes · <a href="/feed.xml">RSS</a>.</p>
+      <p class="page-subtitle">Threat advisories and dark web investigations published at <a href="https://izoologic.com/" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, CTF writeups in cryptography and reverse engineering, network analysis notes, and guides on <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a> · <a href="/feed.xml">RSS</a>.</p>
 
       <div class="search-input-wrap">
         <label for="blog-search" class="sr-only">Search articles</label>
-        <input type="search" id="blog-search" class="text-input" placeholder="Search articles (e.g. Tor, Molt Road, CloudFlare, MySQL)" data-filter-search="blog">
+        <input type="search" id="blog-search" class="text-input" placeholder="Search articles (e.g. Tor, ECDSA, Ghidra, Molt Road, CloudFlare)" data-filter-search="blog">
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter articles by category" data-filter-group="blog">
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="ctf writeups" aria-pressed="false">CTF Writeups</button>
         <button type="button" class="filter-btn" data-filter="izoologic" aria-pressed="false">iZOOlogic</button>
         <button type="button" class="filter-btn" data-filter="medium" aria-pressed="false">Medium</button>
         <button type="button" class="filter-btn" data-filter="threat intelligence" aria-pressed="false">Threat Intelligence</button>
@@ -127,25 +129,25 @@
       </div>
 
       <div class="article-list">
-        <article class="article-item" data-filter-item="blog" data-categories="Site article,Systems Security,Threat Intelligence,Research Notes" data-search-text="A Structural and Temporal Analysis of the Tor Relay Network How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces. Systems &amp; Dark Web Site article">
+        <article class="article-item" data-filter-item="blog" data-categories="Article,Systems Security,Threat Intelligence,Research Notes" data-search-text="A Structural and Temporal Analysis of the Tor Relay Network How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces. Systems &amp; Dark Web Article">
           <h3><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a></h3>
           <p>How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</p>
-          <div class="article-meta mono-meta">Site article · Systems &amp; Dark Web · 2026-12-31</div>
+          <div class="article-meta mono-meta">Article · Systems &amp; Dark Web · 2026-12-31</div>
         </article>
-        <article class="article-item" data-filter-item="blog" data-categories="Site article,Systems Security,Research Notes" data-search-text="ECDSA Nonce Reuse (CTF Writeup) Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver. CTF · Cryptography Site article">
+        <article class="article-item" data-filter-item="blog" data-categories="CTF Writeup,CTF Writeups,Systems Security,Research Notes" data-search-text="ECDSA Nonce Reuse (CTF Writeup) Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver. CTF · Cryptography CTF Writeup">
           <h3><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a></h3>
           <p>Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</p>
-          <div class="article-meta mono-meta">Site article · CTF · Cryptography · 2026-12-28</div>
+          <div class="article-meta mono-meta">CTF Writeup · CTF · Cryptography · 2026-12-28</div>
         </article>
-        <article class="article-item" data-filter-item="blog" data-categories="Site article,Systems Security,Research Notes" data-search-text="Dual Backup (CTF Writeup) Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root. CTF · Cryptography Site article">
+        <article class="article-item" data-filter-item="blog" data-categories="CTF Writeup,CTF Writeups,Systems Security,Research Notes" data-search-text="Dual Backup (CTF Writeup) Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root. CTF · Cryptography CTF Writeup">
           <h3><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a></h3>
           <p>Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</p>
-          <div class="article-meta mono-meta">Site article · CTF · Cryptography · 2026-12-28</div>
+          <div class="article-meta mono-meta">CTF Writeup · CTF · Cryptography · 2026-12-28</div>
         </article>
-        <article class="article-item" data-filter-item="blog" data-categories="Site article,Systems Security,Research Notes" data-search-text="How on Earth (CTF Writeup) Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine. CTF · Reverse Engineering Site article">
+        <article class="article-item" data-filter-item="blog" data-categories="CTF Writeup,CTF Writeups,Systems Security,Research Notes" data-search-text="How on Earth (CTF Writeup) Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine. CTF · Reverse Engineering CTF Writeup">
           <h3><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a></h3>
           <p>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</p>
-          <div class="article-meta mono-meta">Site article · CTF · Reverse Engineering · 2026-12-28</div>
+          <div class="article-meta mono-meta">CTF Writeup · CTF · Reverse Engineering · 2026-12-28</div>
         </article>
         <article class="article-item" data-filter-item="blog" data-categories="iZOOlogic,Threat Intelligence,Research Notes" data-search-text="Alleged BreachForums Exit Scam Triggers Emergence of PwnForums Tracks the rise of PwnForums after the collapse and alleged exit scam of BreachForums, including claimed retention of historical posts and user databases up to March 28, 2026. Threat Advisory iZOOlogic">
           <h3><a href="https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/" target="_blank" rel="noopener noreferrer">Alleged BreachForums Exit Scam Triggers Emergence of PwnForums <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
@@ -233,7 +235,7 @@
   <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
     <div class="search-dialog-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
-      <input type="search" class="search-dialog-input" placeholder="Search pages, projects, CTF results, certifications..." aria-label="Search query">
+      <input type="search" class="search-dialog-input" placeholder="Search projects, CTF writeups, Tor, crypto, iZOOlogic..." aria-label="Search query">
       <button type="button" class="search-dialog-close" data-search-close>Esc</button>
     </div>
     <ul class="search-results" role="list"></ul>

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yuvraj Badgoti | Security Researcher</title>
-  <meta name="description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Research in AI security, systems security, and threat intelligence.">
+  <meta name="description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Threat intelligence, reverse engineering, cryptography, and AI-assisted defence.">
   <meta property="og:title" content="Yuvraj Badgoti | Security Researcher">
-  <meta property="og:description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Research in AI security, systems security, and threat intelligence.">
+  <meta property="og:description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Threat intelligence, reverse engineering, cryptography, and AI-assisted defence.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Yuvraj Badgoti | Security Researcher">
-  <meta name="twitter:description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Research in AI security, systems security, and threat intelligence.">
+  <meta name="twitter:description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Threat intelligence, reverse engineering, cryptography, and AI-assisted defence.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -60,6 +60,7 @@
           </button>
           <ul class="dropdown">
             <li><a href="/achievements/#ctf">CTF results</a></li>
+            <li><a href="/blog/">CTF writeups</a></li>
             <li><a href="/achievements/">Awards</a></li>
             <li><a href="/achievements/#certifications">Certifications</a></li>
           </ul>
@@ -130,7 +131,7 @@
 
         <div class="hero-copy">
           <h1 class="hero-name">Yuvraj Badgoti</h1>
-          <p class="hero-thesis">I track adversaries, analyse malware, and build intelligent defence systems.</p>
+          <p class="hero-thesis">I track adversaries, reverse engineer binaries, break weak crypto, and build AI-assisted defence systems.</p>
           <p class="hero-role">
             Security researcher<br>
             M.Tech student at <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer">IIT Roorkee</a><br>
@@ -143,10 +144,10 @@
             <a href="/contact/">Contact</a>
           </p>
           <p class="hero-bio">
-            My research interests sit where <a href="/research/">AI security, systems security, and intelligent cyber defence</a> meet—specifically how detection systems behave when inputs are noisy or adversarial.
+            My work sits where <a href="/research/">AI security, systems security, applied cryptography, and threat intelligence</a> meet—from anonymity networks and dark web monitoring to reversing ELF binaries and building local-first defence tooling.
           </p>
           <p class="hero-bio">
-            At iZOOlogic I published <a href="/blog/">threat advisories and dark web investigations</a> covering AI agent black markets, underground forums, ransomware groups, and malware campaigns—alongside technical guides on <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>. I also founded <a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">YCF</a>, a Capture The Flag team, and teach security on <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>.
+            I publish <a href="/blog/">threat advisories from iZOOlogic</a>, technical notes on the <a href="/blog/tor-relay-network-analysis/">Tor relay network</a>, hands-on <a href="/blog/">CTF writeups in crypto and reverse engineering</a>, and guides on <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>. I also founded <a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">YCF</a>, a Capture The Flag team, and teach security on <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>.
           </p>
           <p class="hero-note-italic">My aim is evidence an analyst can trace back to its source.</p>
         </div>
@@ -249,21 +250,21 @@
             </div>
           </article>
           <article class="writing-row">
-            <div class="writing-date">28 Dec 2026<span class="work-kind">Article</span></div>
+            <div class="writing-date">28 Dec 2026<span class="work-kind">CTF Writeup</span></div>
             <div class="writing-content">
               <h3><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a></h3>
               <p>Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</p>
             </div>
           </article>
           <article class="writing-row">
-            <div class="writing-date">28 Dec 2026<span class="work-kind">Article</span></div>
+            <div class="writing-date">28 Dec 2026<span class="work-kind">CTF Writeup</span></div>
             <div class="writing-content">
               <h3><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a></h3>
               <p>Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</p>
             </div>
           </article>
           <article class="writing-row">
-            <div class="writing-date">28 Dec 2026<span class="work-kind">Article</span></div>
+            <div class="writing-date">28 Dec 2026<span class="work-kind">CTF Writeup</span></div>
             <div class="writing-content">
               <h3><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a></h3>
               <p>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</p>
@@ -362,6 +363,19 @@
           <details class="news-item">
             <summary>
               <span class="news-summary-left">
+                <span class="news-title">Published Tor relay analysis &amp; three CTF writeups</span>
+                <span class="news-date mono-meta">Dec 2026</span>
+              </span>
+              <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+            </summary>
+            <div class="news-body">
+              <p>Added a structural overview of the <a href="/blog/tor-relay-network-analysis/">Tor relay network</a> alongside verified cryptography and reverse engineering writeups (<a href="/blog/nonce-reuse/">ECDSA Nonce Reuse</a>, <a href="/blog/dual-backup/">Dual Backup</a>, and <a href="/blog/how-on-earth/">How on Earth</a>). <a href="/blog/">All writing</a></p>
+            </div>
+          </details>
+
+          <details class="news-item">
+            <summary>
+              <span class="news-summary-left">
                 <span class="news-title">Started an M.Tech at IIT Roorkee</span>
                 <span class="news-date mono-meta">July 2026</span>
               </span>
@@ -381,7 +395,7 @@
               <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
             </summary>
             <div class="news-body">
-              <p>Two and a half years as a Threat Researcher, covering ransomware groups, phishing campaigns, and dark web sources. <a href="/experience/">Experience</a></p>
+              <p>Two and a half years as a Threat Researcher, covering ransomware groups, underground forums, phishing campaigns, and AI-agent threats. <a href="/experience/">Experience</a></p>
             </div>
           </details>
 
@@ -465,7 +479,7 @@
   <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
     <div class="search-dialog-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
-      <input type="search" class="search-dialog-input" placeholder="Search pages, projects, CTF results, certifications..." aria-label="Search query">
+      <input type="search" class="search-dialog-input" placeholder="Search projects, CTF writeups, Tor, crypto, iZOOlogic..." aria-label="Search query">
       <button type="button" class="search-dialog-close" data-search-close>Esc</button>
     </div>
     <ul class="search-results" role="list"></ul>

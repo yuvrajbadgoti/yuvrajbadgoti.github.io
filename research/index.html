@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Yuvraj Badgoti</title>
-  <meta name="description" content="Research interests of Yuvraj Badgoti: AI security, systems security, and intelligent cyber defence.">
+  <meta name="description" content="Research interests of Yuvraj Badgoti: AI security, systems security, applied cryptography, anonymity networks, and intelligent cyber defence.">
   <meta property="og:title" content="Research | Yuvraj Badgoti">
-  <meta property="og:description" content="Research interests of Yuvraj Badgoti: AI security, systems security, and intelligent cyber defence.">
+  <meta property="og:description" content="Research interests of Yuvraj Badgoti: AI security, systems security, applied cryptography, anonymity networks, and intelligent cyber defence.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/research/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Research | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Research interests of Yuvraj Badgoti: AI security, systems security, and intelligent cyber defence.">
+  <meta name="twitter:description" content="Research interests of Yuvraj Badgoti: AI security, systems security, applied cryptography, anonymity networks, and intelligent cyber defence.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/research/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -60,6 +60,7 @@
           </button>
           <ul class="dropdown">
             <li><a href="/achievements/#ctf">CTF results</a></li>
+            <li><a href="/blog/">CTF writeups</a></li>
             <li><a href="/achievements/">Awards</a></li>
             <li><a href="/achievements/#certifications">Certifications</a></li>
           </ul>
@@ -109,7 +110,7 @@
   <main id="main-content">
     <article class="narrow">
       <h1 class="page-title">Research</h1>
-      <p class="page-subtitle">I am interested in where artificial intelligence, systems security, and threat intelligence meet.</p>
+      <p class="page-subtitle">Where artificial intelligence, systems security, applied cryptography, and threat intelligence meet.</p>
 
       <section id="interests" class="sub-section" style="margin-top:1.5rem;">
         <h2>Interests</h2>
@@ -120,27 +121,32 @@
             <div class="interest-topics mono-meta">adversarial machine learning · LLM security · prompt injection · AI agent security · model robustness · privacy-preserving machine learning</div>
           </div>
           <div class="interest-card">
-            <h3>Systems security</h3>
+            <h3>Systems security &amp; reverse engineering</h3>
             <p>Understanding software and operating systems through their code, binaries, and runtime state.</p>
-            <div class="interest-topics mono-meta">operating system security · binary analysis · reverse engineering · memory safety · program analysis · vulnerability discovery · runtime protection</div>
+            <div class="interest-topics mono-meta">operating system security · ELF/binary analysis · Ghidra · reverse engineering · memory safety · vulnerability discovery · runtime protection</div>
+          </div>
+          <div class="interest-card">
+            <h3>Applied cryptography &amp; anonymity networks</h3>
+            <p>Analysing protocol internals, implementation flaws, and overlay anonymity networks from primary measurements.</p>
+            <div class="interest-topics mono-meta">ECDSA · RSA · stream ciphers · Tor relay architecture · dark web measurement · origin IP discovery</div>
           </div>
           <div class="interest-card">
             <h3>Intelligent cyber defence</h3>
-            <p>Combining security telemetry with threat intelligence so that analysts get evidence they can interpret.</p>
-            <div class="interest-topics mono-meta">autonomous threat detection · behavioural analytics · multi-source telemetry · intelligence correlation · explainable security systems</div>
+            <p>Combining security telemetry with threat intelligence so that analysts get evidence they can interpret and verify.</p>
+            <div class="interest-topics mono-meta">autonomous threat detection · behavioural analytics · local LLM triage · intelligence correlation · evidence provenance</div>
           </div>
         </div>
       </section>
 
       <section id="publications" class="sub-section">
-        <h2>Publications and projects</h2>
+        <h2>Publications, writeups and projects</h2>
         <div class="filter-bar" role="group" aria-label="Filter publications and projects" data-filter-group="research">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter-btn" data-filter="publications" aria-pressed="false">Publications</button>
           <button type="button" class="filter-btn" data-filter="preprints" aria-pressed="false">Preprints</button>
           <button type="button" class="filter-btn" data-filter="working papers" aria-pressed="false">Working papers</button>
           <button type="button" class="filter-btn" data-filter="research projects" aria-pressed="false">Research projects</button>
-          <button type="button" class="filter-btn" data-filter="paper reproductions" aria-pressed="false">Paper reproductions</button>
+          <button type="button" class="filter-btn" data-filter="ctf writeups" aria-pressed="false">CTF writeups</button>
           <button type="button" class="filter-btn" data-filter="technical research notes" aria-pressed="false">Technical research notes</button>
         </div>
         <div class="project-list">
@@ -157,22 +163,22 @@
         <article class="project-card" data-filter-item="research" data-categories="Technical research notes,Systems Security,Threat Intelligence,Research Notes">
           <h3 class="project-card-title"><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a></h3>
           <p class="project-card-desc">How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</p>
-          <p class="project-card-meta mono-meta">Research note · 31 Dec 2026 · Systems &amp; Dark Web</p>
+          <p class="project-card-meta mono-meta">Article · 31 Dec 2026 · Systems &amp; Dark Web</p>
         </article>
-        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,Systems Security,Research Notes">
+        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,CTF Writeups,Systems Security,Research Notes">
           <h3 class="project-card-title"><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a></h3>
           <p class="project-card-desc">Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</p>
-          <p class="project-card-meta mono-meta">Research note · 28 Dec 2026 · CTF · Cryptography</p>
+          <p class="project-card-meta mono-meta">CTF Writeup · 28 Dec 2026 · CTF · Cryptography</p>
         </article>
-        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,Systems Security,Research Notes">
+        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,CTF Writeups,Systems Security,Research Notes">
           <h3 class="project-card-title"><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a></h3>
           <p class="project-card-desc">Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</p>
-          <p class="project-card-meta mono-meta">Research note · 28 Dec 2026 · CTF · Cryptography</p>
+          <p class="project-card-meta mono-meta">CTF Writeup · 28 Dec 2026 · CTF · Cryptography</p>
         </article>
-        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,Systems Security,Research Notes">
+        <article class="project-card" data-filter-item="research" data-categories="Technical research notes,CTF Writeups,Systems Security,Research Notes">
           <h3 class="project-card-title"><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a></h3>
           <p class="project-card-desc">Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</p>
-          <p class="project-card-meta mono-meta">Research note · 28 Dec 2026 · CTF · Reverse Engineering</p>
+          <p class="project-card-meta mono-meta">CTF Writeup · 28 Dec 2026 · CTF · Reverse Engineering</p>
         </article>
         <article class="project-card" data-filter-item="research" data-categories="Technical research notes,Threat Intelligence,Research Notes">
           <h3 class="project-card-title"><a href="https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/" target="_blank" rel="noopener noreferrer">Alleged BreachForums Exit Scam Triggers Emergence of PwnForums <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
@@ -256,7 +262,7 @@
   <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
     <div class="search-dialog-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
-      <input type="search" class="search-dialog-input" placeholder="Search pages, projects, CTF results, certifications..." aria-label="Search query">
+      <input type="search" class="search-dialog-input" placeholder="Search projects, CTF writeups, Tor, crypto, iZOOlogic..." aria-label="Search query">
       <button type="button" class="search-dialog-close" data-search-close>Esc</button>
     </div>
     <ul class="search-results" role="list"></ul>

@@ -3,7 +3,7 @@
   <channel>
     <title>Yuvraj Badgoti — Writing &amp; Research</title>
     <link>https://yuvrajbadgoti.github.io/</link>
-    <description>Published iZOOlogic threat intelligence investigations, Medium articles, and security research notes by Yuvraj Badgoti.</description>
+    <description>Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF writeups, Tor network analysis, and Medium guides by Yuvraj Badgoti.</description>
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
