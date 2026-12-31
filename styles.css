@@ -1438,6 +1438,12 @@ main {
   font-size: 0.8rem;
   color: var(--soft);
   font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.writing-date .work-kind {
+  display: block;
+  color: var(--grey);
 }
 
 .writing-content h3 {
