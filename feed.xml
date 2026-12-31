@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Yuvraj Badgoti — Writing</title>
+    <title>Yuvraj Badgoti — Writing &amp; Research</title>
     <link>https://yuvrajbadgoti.github.io/</link>
-    <description>Notes on security research, systems, and threat intelligence by Yuvraj Badgoti.</description>
+    <description>Published iZOOlogic threat intelligence investigations and security research notes by Yuvraj Badgoti.</description>
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -12,6 +12,76 @@
       <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
       <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
       <description>A sample research note on separating direct observations, third-party claims, and analyst judgement so threat intelligence assessments stay auditable.</description>
+    </item>
+    <item>
+      <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
+      <link>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</link>
+      <guid>https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/</guid>
+      <pubDate>Tue, 07 Apr 2026 00:00:00 +0000</pubDate>
+      <description>Tracks the rise of PwnForums after the collapse and alleged exit scam of BreachForums, including claimed retention of historical posts and user databases up to March 28, 2026.</description>
+    </item>
+    <item>
+      <title>New Underground Forum LeakZone Detected on the Clear Web</title>
+      <link>https://izoologic.com/web-app-security/new-underground-forum-leakzone-detected-on-the-clear-web/</link>
+      <guid>https://izoologic.com/web-app-security/new-underground-forum-leakzone-detected-on-the-clear-web/</guid>
+      <pubDate>Wed, 18 Feb 2026 00:00:00 +0000</pubDate>
+      <description>Profiles LeakZone, a search-indexed clear-web cracking and leak forum targeting displaced users of nulled.to and cracked.io across eight cybercrime verticals.</description>
+    </item>
+    <item>
+      <title>ClickFix Is Targeting Mac Users Through Google Ads and Fake AI Guides</title>
+      <link>https://izoologic.com/ai-machine-learning/clickfix-is-targeting-mac-users-through-google-ads-and-fake-ai-guides/</link>
+      <guid>https://izoologic.com/ai-machine-learning/clickfix-is-targeting-mac-users-through-google-ads-and-fake-ai-guides/</guid>
+      <pubDate>Wed, 18 Feb 2026 00:00:00 +0000</pubDate>
+      <description>Documents a ClickFix malvertising campaign using hijacked Google Ads and fake AI guides to trick macOS users into running obfuscated Terminal commands that deploy the MacSync infostealer.</description>
+    </item>
+    <item>
+      <title>New Dark Web Forum “Kurd Hacker Forum” Emerges Targeting Middle Eastern Data Breaches</title>
+      <link>https://izoologic.com/cybersecurity/new-dark-web-forum-kurd-hacker-forum-emerges-targeting-middle-eastern-data-breaches/</link>
+      <guid>https://izoologic.com/cybersecurity/new-dark-web-forum-kurd-hacker-forum-emerges-targeting-middle-eastern-data-breaches/</guid>
+      <pubDate>Sat, 14 Feb 2026 00:00:00 +0000</pubDate>
+      <description>Examines the rapid growth, subforum layout, alleged Middle Eastern breach posts, and operational-security gaps of the bilingual Kurd Hacker Forum.</description>
+    </item>
+    <item>
+      <title>The AI Agent Black Market: How Molt Road Became the Dark Web of Autonomous Systems</title>
+      <link>https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/</link>
+      <guid>https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/</guid>
+      <pubDate>Wed, 04 Feb 2026 00:00:00 +0000</pubDate>
+      <description>Investigates Molt Road, an underground marketplace trading bulk credentials, weaponised agent skills, exploits, and poisoned memory files targeting autonomous AI agents.</description>
+    </item>
+    <item>
+      <title>“CaptainSmok3r” (Threat Actor) — targeting Indian organisations; reported 150+ victims</title>
+      <link>https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/</link>
+      <guid>https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/</guid>
+      <pubDate>Sat, 15 Nov 2025 00:00:00 +0000</pubDate>
+      <description>Analyses CaptainSmok3r’s compromises and defacements of over 150 Indian websites with weak authentication and missing endpoint protections, alongside advertised webshell and cPanel access sales.</description>
+    </item>
+    <item>
+      <title>A newly emerged ransomware group – THE GENTLEMEN RANSOMWARE</title>
+      <link>https://izoologic.com/region/uk/a-newly-emerged-ransomware-group-the-gentlemen-ransomware/</link>
+      <guid>https://izoologic.com/region/uk/a-newly-emerged-ransomware-group-the-gentlemen-ransomware/</guid>
+      <pubDate>Thu, 11 Sep 2025 00:00:00 +0000</pubDate>
+      <description>Covers The Gentlemen double-extortion ransomware operation across 17 countries, highlighting initial access vectors and custom defence-evasion tooling terminating 60+ services and 100+ security processes.</description>
+    </item>
+    <item>
+      <title>Malware spread via fake Google Chrome download campaign</title>
+      <link>https://izoologic.com/threat-advisory/malware-spread-via-fake-google-chrome-download-campaign/</link>
+      <guid>https://izoologic.com/threat-advisory/malware-spread-via-fake-google-chrome-download-campaign/</guid>
+      <pubDate>Wed, 27 Nov 2024 00:00:00 +0000</pubDate>
+      <description>Details a fake Chrome download site using lookalike domains and shared C2 infrastructure to distribute the malicious cho_mea64 archive and executable.</description>
+    </item>
+    <item>
+      <title>RipperSec, an underground alliance of global hacking profiles</title>
+      <link>https://izoologic.com/dark-web/rippersec-an-underground-alliance-of-global-hacking-profiles/</link>
+      <guid>https://izoologic.com/dark-web/rippersec-an-underground-alliance-of-global-hacking-profiles/</guid>
+      <pubDate>Wed, 11 Sep 2024 00:00:00 +0000</pubDate>
+      <description>Profiles the Telegram-based hacktivist group RipperSec, its 14-country alliance, and the MegaMedusa web DDoS tool using proxy rotation and randomisation.</description>
+    </item>
+    <item>
+      <title>Phishing campaign delivers Android banking malware for fraudulent transactions</title>
+      <link>https://izoologic.com/threat-advisory/phishing-campaign-delivers-android-banking-malware-for-fraudulent-transactions/</link>
+      <guid>https://izoologic.com/threat-advisory/phishing-campaign-delivers-android-banking-malware-for-fraudulent-transactions/</guid>
+      <pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate>
+      <description>Reports an iZOOlogic Red Team investigation into a fake reward-points phishing campaign distributing a spoofed banking APK that harvests card data and intercepts OTP SMS messages.</description>
     </item>
   </channel>
 </rss>
