@@ -14,10 +14,11 @@
   <meta name="twitter:title" content="KUMBH-SHIELD | Yuvraj Badgoti">
   <meta name="twitter:description" content="Cyber threat monitoring and intelligence for phishing, fraud, and misinformation.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/projects/kumbh-shield/">
+  <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Kristi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script>
     (function(){
@@ -75,7 +76,8 @@
           </ul>
         </div>
 
-        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/blog/" class="nav-link">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -109,8 +111,27 @@
       <a href="/projects/" class="back-link">← All projects</a>
       <h1 class="page-title">KUMBH-SHIELD</h1>
       <p class="page-subtitle">Cyber threat monitoring and intelligence for phishing, fraud, and misinformation.</p>
-      <p style="font-size:1rem;color:var(--soft);margin:-1.25rem 0 0.75rem;">Category: <strong style="color:var(--ink);">Threat Intelligence</strong></p>
-      <div class="tag-row">
+
+      <dl class="meta-table">
+        <div class="meta-table-row">
+          <dt>Category</dt>
+          <dd>Threat Intelligence</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Year</dt>
+          <dd class="mono-meta">2025</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Status</dt>
+          <dd>Research prototype</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Stack</dt>
+          <dd class="mono-meta">Python · FastAPI · React · OSINT · Local LLMs</dd>
+        </div>
+      </dl>
+
+      <div class="tag-row" style="display:none;">
         <span class="tag">Python</span>
         <span class="tag">FastAPI</span>
         <span class="tag">React</span>
@@ -119,12 +140,12 @@
       </div>
 
       <section class="sub-section" style="margin-top:2rem;">
-        <h2>Problem Statement</h2>
+        <h2>Problem statement</h2>
         <div class="prose"><p>Large-scale public events attract coordinated phishing sites, impersonation scams, payment fraud, and fast-moving misinformation across open and messaging platforms. Security teams need early detection and structured triage without relying on brittle manual checks.</p></div>
       </section>
 
       <section class="sub-section">
-        <h2>Research Motivation</h2>
+        <h2>Research motivation</h2>
         <div class="prose"><p>Combines classical OSINT monitoring with local language models to keep sensitive threat indicators on-premises while helping analysts verify and prioritise emerging campaigns.</p></div>
       </section>
 
@@ -134,39 +155,14 @@
       </section>
 
       <section class="sub-section">
-        <h2>Technical Implementation</h2>
+        <h2>Technical implementation</h2>
         <div class="prose"><p>Modular Python collectors normalise raw observations into structured records, score phishing and fraud risk heuristics, and expose REST endpoints consumed by the analyst triage dashboard.</p></div>
       </section>
 
-      <section class="sub-section">
-        <h2>Technology Stack</h2>
-        <p class="pair-value">Python · FastAPI · React · OSINT · Local LLMs</p>
-      </section>
-
-      <section class="sub-section">
-        <h2>Screenshots</h2>
-        <p class="detail-note">Project screenshots pending.</p>
-      </section>
-
-      <section class="sub-section">
-        <h2>Results and Evaluation</h2>
-        <p class="detail-note">Evaluation results pending.</p>
-      </section>
-
-      <section class="sub-section">
-        <h2>Limitations</h2>
-        <p class="detail-note">Documented limitations pending.</p>
-      </section>
-
-      <section class="sub-section">
-        <h2>Future Improvements</h2>
-        <p class="detail-note">Research roadmap pending.</p>
-      </section>
-
-      <section class="sub-section">
-        <h2>GitHub Repository</h2>
-        <p class="detail-note">Repository URL pending.</p>
-      </section>
+      <aside class="caveat-box" aria-labelledby="caveat-heading">
+        <h2 id="caveat-heading">Scope &amp; current caveats</h2>
+        <p>Screenshots, benchmark metrics, and a public repository URL are not yet published on this page. Architecture notes describe the current prototype design.</p>
+      </aside>
     </article>
   </main>
 
@@ -174,7 +170,9 @@
     <div class="footer-inner">
       <span>© 2027 Yuvraj Badgoti</span>
       <div class="footer-links">
+        <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>

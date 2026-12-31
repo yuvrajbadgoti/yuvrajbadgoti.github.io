@@ -14,10 +14,11 @@
   <meta name="twitter:title" content="Yuvraj Badgoti | Security Researcher">
   <meta name="twitter:description" content="Yuvraj Badgoti — Security researcher, M.Tech student at IIT Roorkee, and formerly Threat Researcher at iZOOlogic. Research in AI security, systems security, and threat intelligence.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Kristi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script>
     (function(){
@@ -75,7 +76,8 @@
           </ul>
         </div>
 
-        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/blog/" class="nav-link">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -118,37 +120,147 @@
             <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--indicates);"></span>indicates</span>
             <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--other);"></span>other links</span>
           </div>
+          <details class="why-disclosure">
+            <summary>Why STIX 2.1?</summary>
+            <div class="why-disclosure-body">
+              <p>STIX 2.1 models threat intelligence as explicit objects and typed relationships—so instead of loose indicators in a spreadsheet, an analyst can trace what used what, what it targeted, and why an alert fired.</p>
+            </div>
+          </details>
         </figure>
 
         <div class="hero-copy">
           <h1 class="hero-name">Yuvraj Badgoti</h1>
+          <p class="hero-thesis">I track adversaries, analyse malware, and build intelligent defence systems.</p>
           <p class="hero-role">
             Security researcher<br>
             M.Tech student at <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer">IIT Roorkee</a><br>
             Formerly Threat Researcher at <a href="https://izoologic.com/" target="_blank" rel="noopener noreferrer">iZOOlogic</a>
           </p>
           <p class="hero-quick-links">
-            <a href="/blog/">Blog</a> ·
+            <a href="/blog/">Writing</a> ·
+            <a href="/projects/">Projects</a> ·
             <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-            <a href="/about/#contact">Contact</a>
+            <a href="/contact/">Contact</a>
           </p>
           <p class="hero-bio">
-            My research interests are AI security, systems security, and intelligent cyber defence. You can find out more about them <a href="/research/">here</a>.
+            My research interests sit where <a href="/research/">AI security, systems security, and intelligent cyber defence</a> meet—specifically how detection systems behave when inputs are noisy or adversarial.
           </p>
           <p class="hero-bio">
-            I have tracked ransomware groups, phishing campaigns, and dark web sources as a threat researcher. I also founded <a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">YCF</a>, a Capture The Flag team, and teach security on <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>.
+            At iZOOlogic I investigated ransomware groups, phishing campaigns, and dark web sources. I also founded <a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">YCF</a>, a Capture The Flag team, and teach security on <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>.
           </p>
+          <p class="hero-note-italic">My aim is evidence an analyst can trace back to its source.</p>
         </div>
       </section>
 
-      <section class="home-section" aria-labelledby="news-heading">
-        <h2 id="news-heading" class="section-heading">Latest News</h2>
+      <section class="home-section section-rule" aria-labelledby="work-heading">
+        <div class="section-header-row">
+          <h2 id="work-heading" class="section-heading">Selected work</h2>
+          <a href="/projects/" class="section-more-link">All projects →</a>
+        </div>
+        <div class="work-list">
+        <article class="work-item">
+          <div class="work-margin">
+            2025
+            <span class="work-kind">Threat Intelligence</span>
+          </div>
+          <div class="work-body">
+            <h3><a href="/projects/kumbh-shield/">KUMBH-SHIELD</a></h3>
+            <p class="work-summary">Cyber threat monitoring and intelligence for phishing, fraud, and misinformation.</p>
+            <p class="work-stack">Python · FastAPI · React · OSINT · Local LLMs</p>
+            <div class="work-links">
+              <a href="/projects/kumbh-shield/">Read project notes →</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-item">
+          <div class="work-margin">
+            2025
+            <span class="work-kind">Applied AI</span>
+          </div>
+          <div class="work-body">
+            <h3><a href="/projects/narco-intel/">NARCO-INTEL</a></h3>
+            <p class="work-summary">Local AI-powered intelligence and early-warning research platform.</p>
+            <p class="work-stack">Python · PyTorch · NLP · Embeddings · Local LLMs</p>
+            <div class="work-links">
+              <a href="/projects/narco-intel/">Read project notes →</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-item">
+          <div class="work-margin">
+            2025
+            <span class="work-kind">Systems Security</span>
+          </div>
+          <div class="work-body">
+            <h3><a href="/projects/aegis-x/">AEGIS-X</a></h3>
+            <p class="work-summary">Research-oriented intelligent security monitoring and autonomous defence.</p>
+            <p class="work-stack">Python · Rust · Machine Learning · Endpoint Telemetry · Network Security · AI Security</p>
+            <div class="work-links">
+              <a href="/projects/aegis-x/">Read project notes →</a>
+            </div>
+          </div>
+        </article>
+        <article class="work-item">
+          <div class="work-margin">
+            2026
+            <span class="work-kind">Threat Intelligence</span>
+          </div>
+          <div class="work-body">
+            <h3><a href="/projects/secintel-ai/">secintel-ai</a></h3>
+            <p class="work-summary">AI-assisted cyber threat intelligence research keeping provenance visible from raw observation to assessment.</p>
+            <p class="work-stack">Threat Intelligence · Python · NLP · OSINT</p>
+            <div class="work-links">
+              <a href="/projects/secintel-ai/">Read project notes →</a>
+            </div>
+        <figure class="provenance-diagram">
+          <figcaption class="provenance-caption">Three layers kept separate in an intelligence note</figcaption>
+          <div class="provenance-grid">
+            <div class="provenance-cell">
+              <span class="provenance-step">Layer 01</span>
+              <strong>Direct observation</strong>
+              <p>Telemetry, raw captures, DNS records, or primary artefacts inspected directly.</p>
+            </div>
+            <div class="provenance-cell is-claim">
+              <span class="provenance-step">Layer 02</span>
+              <strong>Third-party claim</strong>
+              <p>External feeds, vendor advisories, or forum posts attributed with timestamps.</p>
+            </div>
+            <div class="provenance-cell is-assessment">
+              <span class="provenance-step">Layer 03</span>
+              <strong>Analyst assessment</strong>
+              <p>Judgement linking layers 01 and 02, written so the reader can challenge it.</p>
+            </div>
+          </div>
+        </figure>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="writing-heading">
+        <div class="section-header-row">
+          <h2 id="writing-heading" class="section-heading">More writing</h2>
+          <a href="/blog/" class="section-more-link">All writing →</a>
+        </div>
+        <div class="writing-list">
+          <article class="writing-row">
+            <div class="writing-date">30 Dec 2026</div>
+            <div class="writing-content">
+              <h3><a href="/blog/provenance-in-threat-intelligence/">Keeping provenance visible in threat intelligence</a></h3>
+              <p>A sample research note on separating direct observations, third-party claims, and analyst judgement so assessments stay auditable.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-section section-rule" aria-labelledby="news-heading">
+        <h2 id="news-heading" class="section-heading">Latest news</h2>
         <div class="news-list">
           <details class="news-item">
             <summary>
               <span class="news-summary-left">
                 <span class="news-title">Started an M.Tech at IIT Roorkee</span>
-                <span class="news-date">July 2026</span>
+                <span class="news-date mono-meta">July 2026</span>
               </span>
               <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
             </summary>
@@ -161,7 +273,7 @@
             <summary>
               <span class="news-summary-left">
                 <span class="news-title">Wrapped up at iZOOlogic</span>
-                <span class="news-date">June 2026</span>
+                <span class="news-date mono-meta">June 2026</span>
               </span>
               <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
             </summary>
@@ -174,7 +286,7 @@
             <summary>
               <span class="news-summary-left">
                 <span class="news-title">Took part in ISEA–ISAP 2026</span>
-                <span class="news-date">2026</span>
+                <span class="news-date mono-meta">2026</span>
               </span>
               <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
             </summary>
@@ -187,7 +299,7 @@
             <summary>
               <span class="news-summary-left">
                 <span class="news-title">Shodhprayas award for best product and prototype display</span>
-                <span class="news-date">2025</span>
+                <span class="news-date mono-meta">2025</span>
               </span>
               <svg class="news-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
             </summary>
@@ -198,29 +310,37 @@
         </div>
       </section>
 
-      <section class="home-section" aria-labelledby="projects-heading">
-        <h2 id="projects-heading" class="section-heading">Projects</h2>
-        <div class="project-list">
-        <article class="project-card">
-          <h3 class="project-card-title"><a href="/projects/kumbh-shield/">KUMBH-SHIELD</a></h3>
-          <p class="project-card-desc">Cyber threat monitoring and intelligence for phishing, fraud, and misinformation.</p>
-          <p class="project-card-meta">Threat Intelligence · Python · FastAPI · React · OSINT · Local LLMs</p>
-        </article>
-        <article class="project-card">
-          <h3 class="project-card-title"><a href="/projects/narco-intel/">NARCO-INTEL</a></h3>
-          <p class="project-card-desc">Local AI-powered intelligence and early-warning research platform.</p>
-          <p class="project-card-meta">Applied AI · Python · PyTorch · NLP · Embeddings · Local LLMs</p>
-        </article>
-        <article class="project-card">
-          <h3 class="project-card-title"><a href="/projects/aegis-x/">AEGIS-X</a></h3>
-          <p class="project-card-desc">Research-oriented intelligent security monitoring and autonomous defence.</p>
-          <p class="project-card-meta">Systems Security · Python · Rust · Machine Learning · Endpoint Telemetry · Network Security · AI Security</p>
-        </article>
-        <article class="project-card">
-          <h3 class="project-card-title"><a href="/projects/secintel-ai/">secintel-ai</a></h3>
-          <p class="project-card-desc">AI-assisted cyber threat intelligence research project.</p>
-          <p class="project-card-meta">Threat Intelligence</p>
-        </article>
+      <section class="home-section section-rule" aria-labelledby="ctf-heading">
+        <div class="section-header-row">
+          <h2 id="ctf-heading" class="section-heading">Competitions</h2>
+          <a href="/achievements/" class="section-more-link">All achievements →</a>
+        </div>
+        <div class="ctf-strip">
+          <div class="ctf-strip-row">
+            <span class="ctf-strip-rank">1st</span>
+            <span>Let’s Exploit CTF</span>
+            <span class="ctf-strip-note">With team YCF</span>
+          </div>
+          <div class="ctf-strip-row">
+            <span class="ctf-strip-rank">2nd</span>
+            <span>e-Zenevia 2022</span>
+            <span class="ctf-strip-note">Bennett University security team</span>
+          </div>
+          <div class="ctf-strip-row">
+            <span class="ctf-strip-rank">12th</span>
+            <span>Anveshnam 2023</span>
+            <span class="ctf-strip-note">IIT Jammu and DRDO</span>
+          </div>
+          <div class="ctf-strip-row">
+            <span class="ctf-strip-rank">14th</span>
+            <span>IIT Bombay 2023</span>
+            <span class="ctf-strip-note">Final round</span>
+          </div>
+          <div class="ctf-strip-row">
+            <span class="ctf-strip-rank">14th</span>
+            <span>ApoorvCTF</span>
+            <span class="ctf-strip-note">IIT Kottayam</span>
+          </div>
         </div>
       </section>
     </div>
@@ -230,7 +350,9 @@
     <div class="footer-inner">
       <span>© 2027 Yuvraj Badgoti</span>
       <div class="footer-links">
+        <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>

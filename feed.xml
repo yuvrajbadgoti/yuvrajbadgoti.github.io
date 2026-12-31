@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Yuvraj Badgoti — Writing</title>
+    <link>https://yuvrajbadgoti.github.io/</link>
+    <description>Notes on security research, systems, and threat intelligence by Yuvraj Badgoti.</description>
+    <language>en</language>
+    <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Keeping provenance visible in threat intelligence</title>
+      <link>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A sample research note on separating direct observations, third-party claims, and analyst judgement so threat intelligence assessments stay auditable.</description>
+    </item>
+  </channel>
+</rss>

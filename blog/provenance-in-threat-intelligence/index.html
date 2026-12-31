@@ -14,10 +14,11 @@
   <meta name="twitter:title" content="Keeping provenance visible in threat intelligence | Yuvraj Badgoti">
   <meta name="twitter:description" content="A sample research note on tracing an analyst&#x27;s assessment back to its source material.">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/">
+  <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Kristi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script>
     (function(){
@@ -75,7 +76,8 @@
           </ul>
         </div>
 
-        <a href="/blog/" class="nav-link" aria-current="page">Blog</a>
+        <a href="/blog/" class="nav-link" aria-current="page">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -106,14 +108,62 @@
 
   <main id="main-content">
     <article class="narrow">
-      <a href="/blog/" class="back-link">← All articles</a>
+      <a href="/blog/" class="back-link">← All writing</a>
       <h1 class="page-title">Keeping provenance visible in threat intelligence</h1>
-      <p class="article-meta" style="margin-bottom:2rem;">Sample article · Threat Intelligence · 2026-12-30 · 2 min read</p>
+
+      <dl class="meta-table">
+        <div class="meta-table-row">
+          <dt>Published</dt>
+          <dd class="mono-meta">2026-12-30</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Category</dt>
+          <dd>Threat Intelligence</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Read time</dt>
+          <dd class="mono-meta">2 min read</dd>
+        </div>
+        <div class="meta-table-row">
+          <dt>Status</dt>
+          <dd>Sample research note</dd>
+        </div>
+      </dl>
+
       <div class="prose">
         <p>By the time a threat intelligence assessment reaches a defender or decision-maker, it has often been summarised several times. Indicators get copied between tickets, attribution notes lose their caveats, and an early hypothesis quietly turns into stated fact.</p>
         <p>A practical discipline is to separate three layers inside every note: direct observations recorded from telemetry or primary artefacts, third-party claims reported by external feeds or researchers, and the analyst’s own interpretation connecting the two. Keeping those layers distinct makes it clear what rests on direct evidence and what rests on judgement.</p>
+      </div>
+
+        <figure class="provenance-diagram">
+          <figcaption class="provenance-caption">Three layers kept separate in an intelligence note</figcaption>
+          <div class="provenance-grid">
+            <div class="provenance-cell">
+              <span class="provenance-step">Layer 01</span>
+              <strong>Direct observation</strong>
+              <p>Telemetry, raw captures, DNS records, or primary artefacts inspected directly.</p>
+            </div>
+            <div class="provenance-cell is-claim">
+              <span class="provenance-step">Layer 02</span>
+              <strong>Third-party claim</strong>
+              <p>External feeds, vendor advisories, or forum posts attributed with timestamps.</p>
+            </div>
+            <div class="provenance-cell is-assessment">
+              <span class="provenance-step">Layer 03</span>
+              <strong>Analyst assessment</strong>
+              <p>Judgement linking layers 01 and 02, written so the reader can challenge it.</p>
+            </div>
+          </div>
+        </figure>
+
+      <div class="prose" style="margin-top:1.5rem;">
         <p>Attaching explicit source references and timestamps to each claim allows downstream readers to re-evaluate the assessment when new data arrives—or when an earlier source is retracted. Provenance adds a small amount of structure while writing, and saves substantial uncertainty during incident response.</p>
       </div>
+
+      <aside class="caveat-box" aria-labelledby="note-caveat">
+        <h2 id="note-caveat">About this note</h2>
+        <p>This is a short sample research note illustrating how I structure threat intelligence writeups. Longer case studies and technical notes will appear here and in the <a href="/feed.xml">RSS feed</a>.</p>
+      </aside>
     </article>
   </main>
 
@@ -121,7 +171,9 @@
     <div class="footer-inner">
       <span>© 2027 Yuvraj Badgoti</span>
       <div class="footer-links">
+        <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
