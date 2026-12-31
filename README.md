@@ -1,21 +1,21 @@
-# Yuvraj Badgoti — Portfolio & Research Website
+# Yuvraj Badgoti — Academic Security Research Portfolio
 
-Personal portfolio, research notes, and projects for **Yuvraj Badgoti** (Security Researcher · M.Tech @ IIT Roorkee · Formerly Threat Researcher @ iZOOlogic).
+Personal portfolio, research profile, project write-ups, and technical publications for **Yuvraj Badgoti** (`Security Researcher | AI Security | Systems Security` · M.Tech @ IIT Roorkee · Former Threat Researcher @ iZOOlogic).
 
 Live site (GitHub Pages): [https://yuvrajbadgoti.github.io/](https://yuvrajbadgoti.github.io/)
 
-## Features
-- **Interactive STIX 2.1 Graph**: Click or press Enter on any object (`Threat actor`, `Campaign`, `Attack pattern`, `Vulnerability`, `Identity`, `Infrastructure`, `Indicator`, `Malware`) to trace its relationships.
-- **Light & Dark Theme**: Automatic system preference detection with a persistent toggle in the header.
-- **Global Site Search**: Click the search icon or press `/` / `Ctrl+K` (`Cmd+K`) to search pages, projects, CTF results, and certifications.
-- **Multi-Page Static Architecture**: Clean URLs served natively by GitHub Pages (`/`, `/about/`, `/experience/`, `/research/`, `/achievements/`, `/projects/`, `/blog/`).
-- **Filterable Lists**: Filter projects by category, research entries by type, and blog posts by category or live keyword search.
+## Architecture
+- **`data/site.json`** — Single source of truth for profile metadata, research focus areas, current research directions, projects, writing entries, education, experience, awards, CTF results, and certifications.
+- **`data/articles/*.html`** — Modular HTML bodies for on-site technical articles and CTF write-ups.
+- **`scripts/build_site.py`** — Zero-dependency Python 3 generator that builds all static HTML pages, inline SVG architecture diagrams, `/search-index.js`, `/feed.xml`, `/sitemap.xml`, and `/robots.txt`.
+- **`styles.css` & `script.js`** — Dark-default academic theme with optional light toggle, keyboard-accessible global search (`/` or `Cmd/Ctrl+K`), interactive STIX 2.1 threat intelligence graph, multi-facet filters (category, year, source, keyword), and back-to-top control.
 
-## Local Preview
+## Rebuild Locally
 ```bash
+python3 scripts/build_site.py
 python3 -m http.server 8000
 ```
 Then open `http://localhost:8000`.
 
 ## Deployment
-Hosted directly on **GitHub Pages** from the `main` branch root with `.nojekyll` enabled (zero build step required).
+Hosted directly on **GitHub Pages** from the `main` branch root with `.nojekyll` enabled (all prebuilt static files committed).

@@ -1,0 +1,211 @@
+<div class="prose article-prose">
+        <p>The challenge gives us two ECDSA signatures produced by the same signer with the exact same <code>r</code> value in <code>question_01_nonce_reuse.py</code>, along with the corresponding message digests (<code>Z1</code>, <code>Z2</code>), the signer’s <code>secp256k1</code> public key (<code>QX</code>, <code>QY</code>), and an encrypted flag ciphertext.</p>
+
+        <figure class="article-figure is-compact">
+          <img src="/blog/nonce-reuse/challenge.png" alt="Nonce Reuse CTF challenge card worth 447 points by erinyes: Two ECDSA signatures from the same signer. Recover the private key and decrypt the flag." width="444" height="337" loading="lazy" decoding="async">
+          <figcaption>Fig. 1 — Challenge prompt: “Two ECDSA signatures from the same signer. Recover the private key and decrypt the flag.”</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="/blog/nonce-reuse/question_01_nonce_reuse.py" class="download-pill" download>↓ question_01_nonce_reuse.py</a>
+          <a href="/blog/nonce-reuse/solve_nonce_reuse.py" class="download-pill" download>↓ solve_nonce_reuse.py</a>
+        </div>
+
+        <h2>Challenge overview</h2>
+        <p>Both signatures are over the <code>secp256k1</code> curve for two different messages (<code>"pay alice 100"</code> and <code>"pay bob 250"</code>). The included <code>decrypt_flag</code> helper derives a SHA-256 key from the private key’s decimal string representation and XORs it with the 32-byte ciphertext.</p>
+
+        <div class="code-label">
+          <span>question_01_nonce_reuse.py</span>
+          <a href="/blog/nonce-reuse/question_01_nonce_reuse.py" download>Download</a>
+        </div>
+        <pre><code>import hashlib
+
+P = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+A = 0
+B = 7
+GX = 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798
+GY = 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
+N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+
+QX = 0x8cfe9e3af5a9240ab99cf1e70b3b98bd60f5779b197609c8e9a76f849852d48a
+QY = 0xa1a071c8eec357f01e10fdc5340548a16dad417f34e88b5e31ca37020e84a179
+
+M1 = &quot;pay alice 100&quot;
+M2 = &quot;pay bob 250&quot;
+Z1 = 0x4fd0e8ada694a40660c8e8249f444a9e5af14427254b579f419793d6b35f8e18
+Z2 = 0xb2b00f02d0d2ec0e866d6aef0bea84148a1b8dea74fbfdc3f626197f31ae33ce
+
+R = 0x8f941f670877c55ba468c2374bf940debe608c645b4b5a37474bf3df19a1ceb9
+S1 = 0xadb3410f2101ad107c8aae95842af15441718f8240f6e656db9773712ae0dd80
+S2 = 0x2f0e78f67e4ca726eec726d970f1cc53fceac95fcbe85cf7665f27c2d6e3097c
+
+ENCRYPTED_FLAG = bytes.fromhex(
+    &quot;9793a523800b3ab644b25da7bc8c7286d2ea5f58c61389f6c168f9b8f951d740&quot;
+)
+
+
+def decrypt_flag(secret):
+    key = hashlib.sha256(str(secret).encode()).digest()
+    raw = bytes(b ^ key[i % len(key)] for i, b in enumerate(ENCRYPTED_FLAG))
+    try:
+        flag = raw.decode()
+    except UnicodeDecodeError:
+        return None
+    if flag.startswith(&quot;g1ft{&quot;) and flag.endswith(&quot;}&quot;):
+        return flag
+    return None
+
+
+if __name__ == &quot;__main__&quot;:
+    secret = int(input(&quot;&gt; &quot;))
+    print(decrypt_flag(secret))</code></pre>
+
+        <h2>Recovering the private key</h2>
+        <p>In ECDSA, signing a message digest <code>z</code> with private key <code>d</code> and ephemeral nonce <code>k</code> over a curve of order <code>n</code> computes:</p>
+        <pre><code>s = k⁻¹ · (z + r·d) mod n</code></pre>
+        <p>Multiplying both sides by <code>k</code> gives a linear equation for each signature. When two signatures reuse the same nonce <code>k</code> (and therefore the same <code>r</code>):</p>
+        <pre><code>s₁·k = z₁ + r·d mod n
+s₂·k = z₂ + r·d mod n</code></pre>
+        <p>Subtracting the second equation from the first eliminates the private key <code>d</code>, letting us solve directly for <code>k</code> and then substitute back to recover <code>d</code>:</p>
+        <pre><code>k = (z₁ − z₂) · (s₁ − s₂)⁻¹ mod n
+d = (s₁·k − z₁) · r⁻¹ mod n</code></pre>
+        <p>One important edge case: an identical <code>r</code> value can also happen when the second nonce is <code>−k mod n</code>, because the elliptic-curve points <code>k·G</code> and <code>−k·G</code> share the same x-coordinate. Checking both <code>+k</code> and <code>−k</code>—and verifying that <code>d·G == Q</code>, both signature equations hold, and <code>(k·G).x mod n == r</code>—guarantees we accept only the true private key.</p>
+        <p>For this challenge, the verified parameters are:</p>
+        <pre><code>k = 0xa51d74c62ca3671f92384cc23c0f187695ff27f444a56a47dec43155a5cb5c00
+d = 0x697542751054caf3b3b86ed14537c6e6c2a66b215a1023cff2789ddb9378ec98
+d (decimal) = 47700028879114568373223164016030251604506518098721061255787761048714099616920</code></pre>
+
+        <h2>Solver</h2>
+        <p>Save <code>solve_nonce_reuse.py</code> beside <code>question_01_nonce_reuse.py</code> and run it with standard-library Python—no external crypto packages required:</p>
+        <div class="code-label">
+          <span>solve_nonce_reuse.py</span>
+          <a href="/blog/nonce-reuse/solve_nonce_reuse.py" download>Download</a>
+        </div>
+        <pre><code>import question_01_nonce_reuse as challenge
+
+
+def inverse(value, modulus):
+    old_r, r = value % modulus, modulus
+    old_s, s = 1, 0
+    while r:
+        quotient = old_r // r
+        old_r, r = r, old_r - quotient * r
+        old_s, s = s, old_s - quotient * s
+    if old_r != 1:
+        raise ValueError(&quot;value has no modular inverse&quot;)
+    return old_s % modulus
+
+
+def point_add(left, right):
+    if left is None:
+        return right
+    if right is None:
+        return left
+
+    x1, y1 = left
+    x2, y2 = right
+    p = challenge.P
+    if x1 == x2 and (y1 + y2) % p == 0:
+        return None
+
+    if left == right:
+        slope = (3 * x1 * x1 * inverse(2 * y1, p)) % p
+    else:
+        slope = ((y2 - y1) * inverse(x2 - x1, p)) % p
+
+    x3 = (slope * slope - x1 - x2) % p
+    y3 = (slope * (x1 - x3) - y1) % p
+    return x3, y3
+
+
+def point_multiply(scalar):
+    point = (challenge.GX, challenge.GY)
+    result = None
+    while scalar:
+        if scalar &amp; 1:
+            result = point_add(result, point)
+        point = point_add(point, point)
+        scalar &gt;&gt;= 1
+    return result
+
+
+def recover_key():
+    n = challenge.N
+    z_difference = challenge.Z1 - challenge.Z2
+
+    # Equal r values allow either the same nonce or its negation.
+    for nonce_sign in (1, -1):
+        denominator = challenge.S1 - nonce_sign * challenge.S2
+        nonce = (
+            z_difference * inverse(denominator, n)
+        ) % n
+        private_key = (
+            (challenge.S1 * nonce - challenge.Z1)
+            * inverse(challenge.R, n)
+        ) % n
+
+        public_key = point_multiply(private_key)
+        expected_public_key = (challenge.QX, challenge.QY)
+        if public_key != expected_public_key:
+            continue
+
+        second_nonce = (nonce_sign * nonce) % n
+        if (
+            challenge.S1
+            != inverse(nonce, n)
+            * (challenge.Z1 + challenge.R * private_key)
+            % n
+        ):
+            continue
+        if (
+            challenge.S2
+            != inverse(second_nonce, n)
+            * (challenge.Z2 + challenge.R * private_key)
+            % n
+        ):
+            continue
+        if point_multiply(nonce)[0] % n != challenge.R:
+            continue
+
+        return nonce, private_key
+
+    raise ValueError(&quot;no recovered key matches the supplied public key&quot;)
+
+
+def main():
+    nonce, private_key = recover_key()
+    flag = challenge.decrypt_flag(private_key)
+    if flag is None:
+        raise ValueError(&quot;key recovered, but the challenge ciphertext did not validate&quot;)
+
+    print(&quot;Nonce:       0x{:x}&quot;.format(nonce))
+    print(&quot;Private key: 0x{:x}&quot;.format(private_key))
+    print(&quot;Flag:        {}&quot;.format(flag))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+        <p>Running <code>python3 solve_nonce_reuse.py</code> outputs:</p>
+        <pre><code>Nonce:       0xa51d74c62ca3671f92384cc23c0f187695ff27f444a56a47dec43155a5cb5c00
+Private key: 0x697542751054caf3b3b86ed14537c6e6c2a66b215a1023cff2789ddb9378ec98
+Flag:        g1ft{3cd54_n0nc3_r3u53_15_f4t4l}</code></pre>
+
+        <h2>Decryption &amp; flag</h2>
+        <p>Passing the recovered integer <code>d</code> into <code>decrypt_flag</code> derives the keystream as:</p>
+        <pre><code>key          = SHA256(decimal_string(d))
+plaintext[i] = ciphertext[i] XOR key[i mod 32]</code></pre>
+
+        <div class="flag-box">
+          <span class="flag-label">Flag</span>
+          g1ft{3cd54_n0nc3_r3u53_15_f4t4l}
+        </div>
+
+        <h2>Why this matters in practice</h2>
+        <p>ECDSA nonce reuse is catastrophic: a single repeated (or predictable) <code>k</code> completely exposes the long-term signing key with elementary modular arithmetic. Real-world incidents—including the 2010 PlayStation 3 firmware signing key compromise and several early Bitcoin wallet thefts—came from exactly this flaw. Modern implementations eliminate the risk using deterministic nonces specified in <a href="https://datatracker.ietf.org/doc/html/rfc6979" target="_blank" rel="noopener noreferrer">RFC 6979</a> (or hedged signatures combining randomness with deterministic hashing) or migrating to EdDSA/Ed25519.</p>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="nonce-reuse-note">
+        <h2 id="nonce-reuse-note">Verification note</h2>
+        <p>Archived with the challenge script and standalone standard-library solver. Solver output was verified locally with Python 3.</p>
+      </aside>

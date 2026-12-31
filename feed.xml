@@ -3,7 +3,7 @@
   <channel>
     <title>Yuvraj Badgoti — Writing &amp; Research</title>
     <link>https://yuvrajbadgoti.github.io/</link>
-    <description>Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF writeups, Tor network analysis, and Medium guides by Yuvraj Badgoti.</description>
+    <description>Threat intelligence investigations from iZOOlogic, cryptography and reverse engineering CTF write-ups, Tor network analysis, research notes, and Medium guides by Yuvraj Badgoti.</description>
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -11,7 +11,21 @@
       <link>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</link>
       <guid>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</guid>
       <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
-      <description>How the Tor relay network actually works—comparing major darknets, Tor-over-VPN tradeoffs, safe research isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</description>
+      <description>How the Tor relay network actually operates—comparing major darknets, Tor-over-VPN tradeoffs, safe isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</description>
+    </item>
+    <item>
+      <title>Keeping provenance visible in threat intelligence</title>
+      <link>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A short research note on keeping direct observations, third-party claims, and analyst interpretation distinct so threat intelligence assessments stay auditable.</description>
+    </item>
+    <item>
+      <title>How on Earth (CTF Writeup)</title>
+      <link>https://yuvrajbadgoti.github.io/blog/how-on-earth/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/how-on-earth/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</description>
     </item>
     <item>
       <title>ECDSA Nonce Reuse (CTF Writeup)</title>
@@ -26,13 +40,6 @@
       <guid>https://yuvrajbadgoti.github.io/blog/dual-backup/</guid>
       <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
       <description>Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root.</description>
-    </item>
-    <item>
-      <title>How on Earth (CTF Writeup)</title>
-      <link>https://yuvrajbadgoti.github.io/blog/how-on-earth/</link>
-      <guid>https://yuvrajbadgoti.github.io/blog/how-on-earth/</guid>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</description>
     </item>
     <item>
       <title>Alleged BreachForums Exit Scam Triggers Emergence of PwnForums</title>
@@ -117,13 +124,6 @@
       <guid>https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7</guid>
       <pubDate>Thu, 17 Aug 2023 00:00:00 +0000</pubDate>
       <description>Step-by-step Docker guide covering containerised MySQL setup, creating a sample database via CLI, and connecting and querying from MySQL Workbench.</description>
-    </item>
-    <item>
-      <title>Keeping provenance visible in threat intelligence</title>
-      <link>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</link>
-      <guid>https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A sample research note on separating direct observations, third-party claims, and analyst judgement so threat intelligence assessments stay auditable.</description>
     </item>
   </channel>
 </rss>

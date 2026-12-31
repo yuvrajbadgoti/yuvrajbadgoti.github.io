@@ -1,0 +1,873 @@
+{
+  "site": {
+    "url": "https://yuvrajbadgoti.github.io",
+    "name": "Yuvraj Badgoti",
+    "title_tag": "Security Researcher | AI Security | Systems Security",
+    "headline": "I investigate how intelligent systems and software fail, and build mechanisms to make them more secure.",
+    "intro": "I am a security researcher and M.Tech student at IIT Roorkee, interested in AI security, systems security, reverse engineering, vulnerability research, and intelligent cyber defence.",
+    "email": "yuvrajbadgoti@gmail.com",
+    "location": "Roorkee, India",
+    "copyright": "© 2027 Yuvraj Badgoti",
+    "og_image": "https://yuvrajbadgoti.github.io/og-card.png",
+    "links": {
+      "github": "https://github.com/yuvrajbadgoti",
+      "linkedin": "https://www.linkedin.com/in/yuvrajbadgoti",
+      "youtube": "https://www.youtube.com/@yuvrajbadgoti",
+      "playlist_ctf": "https://www.youtube.com/playlist?list=PLw69rsTebAWPdLLi7CzLsvTO6Mqbs5Vh5",
+      "playlist_ceh": "https://www.youtube.com/playlist?list=PLw69rsTebAWPuiBdCJChfn7QjM9YT-s09",
+      "x": "https://twitter.com/crownprince0010",
+      "medium": "https://medium.com/@yuvrajbadgoti",
+      "ycf": "https://ycfteam.in/",
+      "iitr": "https://www.iitr.ac.in/",
+      "izoologic": "https://izoologic.com/",
+      "anand_ice": "https://anandice.ac.in/"
+    }
+  },
+  "research_focus": [
+    {
+      "id": "ai-security",
+      "title": "AI Security",
+      "summary": "Understanding how machine learning models, large language models, and autonomous agent pipelines fail under adversarial inputs—and designing measurable safeguards.",
+      "topics": [
+        "Adversarial machine learning",
+        "LLM security",
+        "AI agent security",
+        "Prompt injection",
+        "Model robustness",
+        "AI system evaluation"
+      ]
+    },
+    {
+      "id": "systems-security",
+      "title": "Systems Security",
+      "summary": "Studying operating systems, compiled binaries, and cryptographic implementations from primary artefacts—code, runtime state, and protocol mechanics.",
+      "topics": [
+        "Operating system security",
+        "Binary analysis",
+        "Reverse engineering",
+        "Memory safety",
+        "Program analysis",
+        "Vulnerability discovery",
+        "Runtime protection"
+      ]
+    },
+    {
+      "id": "intelligent-cyber-defence",
+      "title": "Intelligent Cyber Defence",
+      "summary": "Combining multi-source threat intelligence with careful automation so human analysts receive structured, auditable evidence rather than opaque alerts.",
+      "topics": [
+        "Threat intelligence",
+        "Security automation",
+        "Behavioural analytics",
+        "Explainable detection",
+        "Multi-source intelligence correlation"
+      ]
+    }
+  ],
+  "research_directions": [
+    {
+      "id": "agent-ecosystems",
+      "title": "Abuse & Supply-Chain Risks in Autonomous AI Agent Ecosystems",
+      "status": "Scoping & open-source observation",
+      "category": "Working topic",
+      "question": "What attack surfaces emerge when autonomous AI agents consume third-party skills, tools, and shared memory files—and how do underground marketplaces adapt to monetise them?",
+      "motivation": "Following my February 2026 iZOOlogic investigation into Molt Road—an underground market trading weaponised agent skills and poisoned memory files—it is clear that agent security extends well beyond single-turn prompt injection.",
+      "approach": "Map publicly documented agent-compromise primitives to structured threat taxonomies, review prompt-injection and tool-abuse literature, and scope controlled lab testbeds for evaluating memory-poisoning defences without touching live targets.",
+      "literature": [
+        "OWASP Top 10 for Large Language Model Applications",
+        "Greshake et al. (2023), Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+        "NIST AI Risk Management Framework (AI RMF 1.0)"
+      ],
+      "progress": "Initial threat-landscape investigation published at iZOOlogic (Feb 2026). Formal evaluation methodology and reproducible lab benchmark are not yet built.",
+      "findings": "Observational evidence suggests adversaries already treat agent skills, credentials, and memory artefacts as tradable commodities; systematic defensive benchmarks remain an open area for future work.",
+      "references": [
+        {
+          "label": "The AI Agent Black Market: Molt Road (iZOOlogic, Feb 2026)",
+          "url": "https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/"
+        }
+      ]
+    },
+    {
+      "id": "provenance-aware-cti",
+      "title": "Provenance-Preserving Threat Intelligence Triage",
+      "status": "Ongoing design note",
+      "category": "Technical note",
+      "question": "How can local LLM-assisted triage pipelines summarise noisy, multi-source threat streams while keeping every claim traceable to primary observations and timestamps?",
+      "motivation": "Across two and a half years of threat research and work on private government SOC prototypes, repeated summarisation frequently erases uncertainty—turning unverified claims into stated facts.",
+      "approach": "Combine structured graph representations (STIX 2.1 objects and typed relationships) with citation-bound retrieval and local embedding clustering so analyst-facing summaries retain explicit source links and confidence notes.",
+      "literature": [
+        "OASIS STIX Version 2.1 Specification",
+        "MITRE ATT&CK Enterprise Matrix",
+        "Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+      ],
+      "progress": "Conceptual design and methodological note documented on this site; private operational evaluations cannot be disclosed publicly, and a public synthetic benchmark is planned.",
+      "findings": "No public quantitative benchmark has been released yet. Structuring claims separately from analyst interpretation remains a practical baseline for auditable reporting.",
+      "references": [
+        {
+          "label": "Keeping provenance visible in threat intelligence (Note)",
+          "url": "/blog/provenance-in-threat-intelligence/"
+        },
+        {
+          "label": "OASIS STIX 2.1 Standard",
+          "url": "https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html"
+        }
+      ]
+    },
+    {
+      "id": "binary-crypto-analysis",
+      "title": "Program Analysis, Binary Reverse Engineering & Cryptographic Implementation Flaws",
+      "status": "Active hands-on study",
+      "category": "Technical study",
+      "question": "Which lightweight static and algebraic checks best catch recurring implementation failures—such as opaque predicates, nonce reuse, and unsafe RSA modulus sharing—during security audits?",
+      "motivation": "Real-world failures frequently stem from subtle misuse of otherwise sound primitives rather than broken mathematical assumptions. Hands-on binary and cryptographic analysis builds intuition directly transferable to vulnerability discovery.",
+      "approach": "Reconstruct control flow and embedded constants using Ghidra, pair decompilation with clean zero-dependency Python verification scripts, and study standards such as RFC 6979 alongside adversarial binary patterns encountered in CTFs.",
+      "literature": [
+        "Dingledine, Mathewson & Syverson (2004), Tor: The Second-Generation Onion Router",
+        "IETF RFC 6979: Deterministic Usage of DSA and ECDSA",
+        "NSA Ghidra Software Reverse Engineering Framework"
+      ],
+      "progress": "Completed three documented CTF case studies (ECDSA nonce reuse, RSA common modulus with gcd = 3, and ELF opaque predicate + RC4 analysis) with locally verified Python solvers.",
+      "findings": "Educational case studies reinforce how single-bit or single-nonce violations collapse security margins completely, and highlight why deterministic signing and padded hybrid encryption remain essential defaults.",
+      "references": [
+        {
+          "label": "ECDSA Nonce Reuse write-up",
+          "url": "/blog/nonce-reuse/"
+        },
+        {
+          "label": "Dual Backup (RSA common modulus) write-up",
+          "url": "/blog/dual-backup/"
+        },
+        {
+          "label": "How on Earth (ELF / Ghidra / RC4) write-up",
+          "url": "/blog/how-on-earth/"
+        }
+      ]
+    },
+    {
+      "id": "tor-anonymity-measurement",
+      "title": "Structural & Temporal Measurement of Anonymity Networks",
+      "status": "Published technical overview",
+      "category": "Technical note",
+      "question": "How do relay role composition, cell-level framing, and operational changes over time shape latency, censorship resistance, and exit-node threat models in Tor?",
+      "motivation": "Evaluating dark web threats requires distinguishing protocol guarantees from operational misconceptions—particularly around Tor-over-VPN setups, exit-node MITM exposure, and origin-server misconfigurations.",
+      "approach": "Synthesise primary Tor specifications, public Tor Metrics datasets, and prior measurement talks (DEF CON 32) alongside passive OSINT origin-leakage analysis.",
+      "literature": [
+        "Dingledine, Mathewson & Syverson (2004), Tor: The Second-Generation Onion Router",
+        "Puglisi & Dingledine (DEF CON 32), Measuring the Tor Network",
+        "Tor Metrics & Relay Search Documentation"
+      ],
+      "progress": "Published architectural and measurement overview on this site plus a companion Medium guide on origin-IP leakage vectors.",
+      "findings": "Clearnet exit exposure and server-side configuration leaks (TLS certificates, DNS history, HTTP headers) remain practical failure points orthogonal to onion routing itself.",
+      "references": [
+        {
+          "label": "A Structural and Temporal Analysis of the Tor Relay Network",
+          "url": "/blog/tor-relay-network-analysis/"
+        },
+        {
+          "label": "Finding The Real Origin IPs Hiding Behind CloudFlare or Tor (Medium)",
+          "url": "https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "kumbh-shield",
+      "title": "KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC",
+      "short_title": "KUMBH-SHIELD 2027",
+      "kind": "Private Gov. Deployment",
+      "visibility": "Private",
+      "featured": true,
+      "year": "2027",
+      "status": "Private government project — source code & telemetry not public",
+      "summary": "Sanitised overview of an Ardh Mahakumbh 2027 SOC platform designed for cyber threat monitoring across phishing, fraud, and misinformation.",
+      "category": "Threat Intelligence",
+      "stack": ["Python", "FastAPI", "React", "OSINT", "Local LLMs", "SOC Workflows"],
+      "meta": "Threat Intelligence · Private Gov. Deployment · Python · FastAPI · React · Local LLMs",
+      "diagram": "kumbh",
+      "overview": "KUMBH-SHIELD 2027 is a private security operations concept and platform developed for monitoring cyber risks targeting large-scale public gatherings—specifically phishing domains, impersonation scams, payment fraud campaigns, and rapidly spreading misinformation.",
+      "problem": "High-profile public events attract concentrated spikes in lookalike domains, fake ticket or donation portals, fraudulent messaging campaigns, and coordinated misinformation. Small analyst teams cannot manually verify thousands of raw open-source signals in time.",
+      "motivation": "Keep sensitive indicators and triage workflows strictly on-premises using locally hosted language models and structured enrichment pipelines, while ensuring every escalated alert remains grounded in human-reviewable source context.",
+      "architecture": "At a sanitised conceptual level, the architecture separates three decoupled stages: (1) open-source signal collection and normalisation, (2) a FastAPI-based enrichment and triage layer combining deterministic checks with locally hosted LLM summarisation, and (3) a React analyst console presenting prioritised alerts alongside provenance context for human verification. No live infrastructure, internal endpoints, or operational feeds are depicted here.",
+      "implementation": "Designed around modular Python services for ingestion, deduplication, and structured alert formatting, paired with FastAPI endpoints and a React frontend for triage queues. Specific detection rules, deployment topology, and internal integrations remain private.",
+      "challenges": [
+        "Filtering high-volume, noisy open-source chatter without discarding early low-frequency phishing indicators.",
+        "Running local LLM-assisted triage under constrained on-premises compute without introducing hallucinated claims.",
+        "Separating automated enrichment from final analyst attribution so alerts stay auditable."
+      ],
+      "decisions": [
+        "Local LLM inference rather than external cloud APIs to respect data-sovereignty and government privacy requirements.",
+        "Decoupled ingestion, triage, and UI layers so rule-based detectors continue working even if LLM workers are busy.",
+        "Human-in-the-loop review required before any alert is treated as actionable intelligence."
+      ],
+      "evaluation": "Evaluation occurs inside a private deployment context; no public benchmark numbers, live telemetry, or accuracy claims are disclosed on this website.",
+      "limitations": [
+        "Source code, live URLs, internal screenshots, operational rules, and quantitative metrics cannot be published.",
+        "Automated summarisation requires human analyst validation against raw source artefacts."
+      ],
+      "future": [
+        "Public, fully synthetic demonstration dataset and reproducible evaluation harness decoupled from private deployments.",
+        "Formal measurement of precision/recall tradeoffs between deterministic heuristics and local LLM triage."
+      ],
+      "caveat": "Private government project. Descriptions and architecture diagram above are strictly sanitised high-level abstractions. No confidential information, credentials, internal infrastructure, or live URLs are disclosed."
+    },
+    {
+      "slug": "narco-intel",
+      "title": "NARCO-INTEL",
+      "short_title": "NARCO-INTEL",
+      "kind": "Private Gov. Deployment",
+      "visibility": "Private",
+      "featured": true,
+      "year": "2026–2027",
+      "status": "Private government project — source code & datasets not public",
+      "summary": "Sanitised overview of a local AI-powered intelligence and early-warning platform built with privacy-preserving NLP and semantic clustering.",
+      "category": "Applied AI",
+      "stack": ["Python", "PyTorch", "NLP", "Embeddings", "Local LLMs"],
+      "meta": "Applied AI · Private Gov. Deployment · Python · PyTorch · NLP · Local LLMs",
+      "diagram": "narco",
+      "overview": "NARCO-INTEL explores privacy-preserving, offline-capable natural language processing to assist authorised analysts in surfacing emerging patterns across noisy, unstructured text streams without sending sensitive material to third-party cloud APIs.",
+      "problem": "Evolving illicit networks regularly shift terminology, employ coded language or slang, and operate across multilingual channels where rigid keyword matching misses emerging linkages and produces high false-positive rates.",
+      "motivation": "Provide a self-hosted analytical layer that pairs semantic embeddings and similarity clustering with concise local summarisation—supporting faster analyst sense-making while preserving full local data control.",
+      "architecture": "At a sanitised conceptual level, text inputs pass through local normalisation and preprocessing into a PyTorch-based embedding stage, followed by semantic clustering and early-warning anomaly surfacing, and finally an analyst review workspace backed by local LLM summarisation. Synthetic placeholder labels are used in the diagram below.",
+      "implementation": "Built as a self-hosted Python and PyTorch pipeline supporting offline embedding generation, vector similarity search, and modular analyst-facing outputs. Model weights, prompt templates, datasets, and deployment endpoints remain strictly non-public.",
+      "challenges": [
+        "Handling noisy, code-mixed, and informal language where off-the-shelf embeddings degrade.",
+        "Preventing semantic drift or spurious clusters from overwhelming analysts with ungrounded warnings.",
+        "Maintaining responsive inference and storage footprints on self-hosted hardware."
+      ],
+      "decisions": [
+        "Strict offline/local model execution with zero outbound API calls for sensitive text.",
+        "Embedding-first clustering before generative summarisation so analysts inspect grouped primary items directly.",
+        "Sanitised separation between research framing and private deployment specifics."
+      ],
+      "evaluation": "Internal evaluation is private to the sponsoring deployment context. No public datasets, performance scores, precision/recall figures, or operational results are claimed here.",
+      "limitations": [
+        "Source code, model configurations, private datasets, screenshots, and live endpoints cannot be disclosed.",
+        "Qualitative semantic clusters still depend on domain-expert interpretation."
+      ],
+      "future": [
+        "Benchmarking robustness against intentional obfuscation and adversarial paraphrasing on open synthetic corpora.",
+        "Exploring explainable cluster attribution methods suitable for peer-reviewed security evaluation."
+      ],
+      "caveat": "Private government project. All descriptions and the conceptual pipeline diagram use sanitised abstractions only. No confidential code, operational telemetry, internal URLs, or fabricated metrics are shown."
+    },
+    {
+      "slug": "accountability-tracker-2027",
+      "title": "My Accountability Tracker 2027",
+      "short_title": "My Accountability Tracker 2027",
+      "kind": "Open Source · Live App",
+      "visibility": "Public",
+      "featured": true,
+      "year": "2027",
+      "status": "Live web application & public GitHub repository",
+      "live_url": "https://yuvrajbadgoti.ai.studio/",
+      "repo_url": "https://github.com/yuvrajbadgoti/accountability-tracker-2027",
+      "summary": "Local-first web app for daily research habits, Sunday commitments, topic backlogs, 365-day consistency heatmaps, evening journals, and optional Firebase sync.",
+      "category": "Web App",
+      "stack": ["TypeScript", "React", "Vite", "Tailwind CSS", "IndexedDB", "Firebase"],
+      "meta": "Web App · Open Source · TypeScript · React · Vite · IndexedDB · Firebase",
+      "diagram": "tracker",
+      "overview": "A quiet, offline-friendly personal accountability application designed to track long-horizon research preparation—reading papers, CTF practice, writing notes, engineering builds, and weekly commitments—without losing historical records when a streak resets.",
+      "problem": "Tracking sustained research habits across scattered markdown files and spreadsheets makes longitudinal consistency hard to inspect, while cloud-only habit apps sacrifice local control and offline reliability.",
+      "motivation": "Build a clean, local-first TypeScript application where every past day stays preserved and inspectable in browser IndexedDB, with optional Google Sign-In / Firestore sync and explicit JSON/CSV portability.",
+      "architecture": "Single-page client architecture centred on a local IndexedDB store feeding eight focused views: Dashboard (KPI cards and 365-day heatmap), Daily checklist (6 default habits + custom habits + expandable notes + LinkedIn outreach counter), Sunday commitments, Topics backlog (priority/status filters and deep-dive flags), Calendar inspector, Statistics (10 tracked metrics and 12-month bar chart), Evening Journal (4 prompts), and Settings (profiles, themes, reminders, JSON/CSV backups). Optional Firebase Auth + Firestore rules provide cross-device sync.",
+      "implementation": "Developed in TypeScript with React, Vite, and Tailwind CSS. Implements client-side multi-profile isolation inside IndexedDB, Browser Notifications API reminders (up to 3 scheduled checks polled every 30 seconds while open), JSON/CSV export and JSON import, light/dark themes, and Firestore security rules tested inside the public repository.",
+      "challenges": [
+        "Preserving historical snapshots cleanly so editing today's habit configuration never mutates past dates.",
+        "Handling multi-profile isolation and schema migrations safely inside client-side IndexedDB.",
+        "Writing strict Firestore security rules so optional cloud sync remains scoped strictly to the authenticated user."
+      ],
+      "decisions": [
+        "Local-first IndexedDB as the default persistence layer so the app works immediately with zero account required.",
+        "Explicit JSON/CSV backup export instead of locking data inside a proprietary format.",
+        "Minimal, distraction-free UI focused on daily review rather than gamified notifications."
+      ],
+      "evaluation": "Repository includes Firestore security rule verification; UI and local persistence verified interactively in the browser. No third-party user telemetry is collected.",
+      "limitations": [
+        "Clearing browser site data erases local IndexedDB records unless exported as JSON/CSV or synced via Google Sign-In.",
+        "Scheduled browser notifications fire only while the application tab remains open."
+      ],
+      "future": [
+        "Optional PWA service-worker caching and background reminder support.",
+        "Lightweight markdown export for weekly research retrospectives."
+      ],
+      "caveat": "Public open-source web application. Data defaults to browser-local IndexedDB storage; cloud sync via Firebase is strictly optional."
+    },
+    {
+      "slug": "macchanger",
+      "title": "macchanger",
+      "short_title": "macchanger",
+      "kind": "Open Source · Utility",
+      "visibility": "Public",
+      "featured": true,
+      "year": "2023",
+      "status": "Public GitHub repository",
+      "repo_url": "https://github.com/yuvrajbadgoti/macchanger",
+      "summary": "Minimal Python wrapper around ifconfig for safely resetting a Linux network interface and assigning a custom MAC address in controlled labs.",
+      "category": "Security Utility",
+      "stack": ["Python", "Linux", "subprocess", "Networking"],
+      "meta": "Security Utility · Open Source · Python · Linux · Networking",
+      "diagram": "macchanger",
+      "overview": "A lightweight educational CLI utility automating the standard three-step Linux MAC address change sequence in isolated security lab environments.",
+      "problem": "Manually rotating a lab interface's hardware (MAC) address requires repeatedly running interface-down, hw-ether assignment, and interface-up commands with root privileges.",
+      "motivation": "Early hands-on scripting exercise exploring Linux network interface states and safe subprocess invocation in Python.",
+      "architecture": "Single-module CLI script (`macchanger.py`) invoking `ifconfig` sequentially via Python's `subprocess.run` using argument lists (avoiding shell interpolation): bring interface down, update `hw ether` address, and bring interface back up.",
+      "implementation": "Uses `subprocess.run([...])` against a configured interface (`eth0`) and `new_mac` variable, logging each step clearly to stdout. Repository includes `macchanger.py`, `requirements.txt`, and usage notes.",
+      "challenges": [
+        "Ordering interface state transitions properly (`down` → `hw ether` → `up`) so the Linux kernel accepts the hardware address change.",
+        "Handling privilege requirements and interface availability cleanly in lab virtual machines."
+      ],
+      "decisions": [
+        "Standard-library `subprocess` calls with explicit argument lists instead of `shell=True`.",
+        "Kept intentionally small and readable for students learning basic Linux networking."
+      ],
+      "evaluation": "Educational utility verified in controlled Linux VM lab setups; no automated CI test suite exists in the repository.",
+      "limitations": [
+        "Interface name and target MAC address are currently hardcoded in the script rather than passed via CLI flags.",
+        "Depends on legacy `ifconfig` (`net-tools`) and root privileges; modern Linux distributions default to `ip link`."
+      ],
+      "future": [
+        "Add `argparse` CLI flags, MAC format validation, and a backend using `ip link set`."
+      ],
+      "caveat": "Intended strictly for controlled lab environments you own or have explicit authorisation to administer."
+    },
+    {
+      "slug": "my-own-text-editor",
+      "title": "my-own-text-editor",
+      "short_title": "my-own-text-editor",
+      "kind": "Open Source · Utility",
+      "visibility": "Public",
+      "featured": false,
+      "year": "2023",
+      "status": "Public GitHub repository",
+      "repo_url": "https://github.com/yuvrajbadgoti/my-own-text-editor",
+      "summary": "Lightweight, zero-dependency desktop plain-text editor (“My Own Writing Space”) built with Python and Tkinter.",
+      "category": "Utility",
+      "stack": ["Python", "Tkinter", "Desktop UI"],
+      "meta": "Utility · Open Source · Python · Tkinter",
+      "diagram": "editor",
+      "overview": "A minimal, distraction-free plain-text editor built entirely with Python's standard-library GUI toolkit (`tkinter`).",
+      "problem": "Learning event-driven GUI architecture, resizable layouts, and safe file I/O dialogs without relying on heavyweight frameworks.",
+      "motivation": "Early undergraduate software engineering exercise recreating a lightweight Notepad-style editor from scratch.",
+      "architecture": "Single-file Tkinter desktop application (`text+editor.py`) combining a responsive grid-managed text buffer with Open and Save file action buttons wired to native OS file dialogs.",
+      "implementation": "Uses `tkinter.filedialog` (`askopenfilename` and `asksaveasfilename`) to load and write `.txt` or arbitrary UTF-8 files while updating the window title to reflect the active document path.",
+      "challenges": [
+        "Configuring Tk grid row/column weights so the text widget resizes smoothly with the window.",
+        "Handling cancelled file dialogs cleanly without throwing exceptions or clearing existing editor contents."
+      ],
+      "decisions": [
+        "Zero external dependencies—pure Python standard library for easy cross-platform execution.",
+        "Minimal single-window interface focused strictly on plain-text reading and writing."
+      ],
+      "evaluation": "Manually exercised across basic create, open, edit, and save workflows on desktop Python.",
+      "limitations": [
+        "No syntax highlighting, multi-tab support, or explicit unsaved-changes confirmation prompt.",
+        "Undo/redo relies solely on default Tkinter widget behaviour."
+      ],
+      "future": [
+        "Add keyboard shortcuts (`Ctrl+S`/`Ctrl+O`), dirty-buffer exit warnings, and optional font sizing."
+      ],
+      "caveat": "Small personal learning project kept on GitHub for reference."
+    },
+    {
+      "slug": "simple-linear-regression",
+      "title": "Simple-Linear-Regression",
+      "short_title": "Simple-Linear-Regression",
+      "kind": "Open Source · Notebook",
+      "visibility": "Public",
+      "featured": false,
+      "year": "2021",
+      "status": "Public GitHub repository (archived learning notebook)",
+      "repo_url": "https://github.com/yuvrajbadgoti/Simple-Linear-Regression",
+      "summary": "Introductory Jupyter notebook documenting simple linear regression fundamentals from undergraduate AI coursework.",
+      "category": "Applied AI",
+      "stack": ["Python", "Jupyter Notebook"],
+      "meta": "Applied AI · Learning Notebook · Python · Jupyter Notebook",
+      "diagram": "regression",
+      "overview": "A standalone Jupyter notebook walking through the foundational workflow of fitting and inspecting a simple linear regression model.",
+      "problem": "Early coursework documentation of linear relationship modelling, train/test workflows, and visual inspection in Python.",
+      "motivation": "Built during undergraduate Computer Science (AI) studies to reinforce core statistical modelling concepts.",
+      "architecture": "Single notebook (`Simple_linear_regression.ipynb`) organised linearly from data loading and model fitting to basic inspection and plotting.",
+      "implementation": "Published with a permissive repository license as an interactive Jupyter notebook.",
+      "challenges": [
+        "Translating mathematical least-squares intuition into reproducible notebook cells."
+      ],
+      "decisions": [
+        "Kept as a compact, annotated single-notebook reference rather than over-engineering a package."
+      ],
+      "evaluation": "Archived introductory coursework notebook; not positioned as research output or production ML software.",
+      "limitations": [
+        "Single-variable linear baseline without cross-validation or modern MLOps tooling."
+      ],
+      "future": [
+        "Retained unchanged for historical reference."
+      ],
+      "caveat": "Early learning repository archived on GitHub; listed transparently for completeness."
+    }
+  ],
+  "earlier_repos": [
+    {
+      "name": "SueprMarket-Billing-App",
+      "desc": "C++ · file-based billing console application (co-authored)",
+      "url": "https://github.com/yuvrajbadgoti/SueprMarket-Billing-App"
+    },
+    {
+      "name": "Casino-Game-App",
+      "desc": "C++ · console casino game simulation (co-authored)",
+      "url": "https://github.com/yuvrajbadgoti/Casino-Game-App"
+    },
+    {
+      "name": "Doctor-s-Appointment-system",
+      "desc": "C++ · appointment booking console application",
+      "url": "https://github.com/yuvrajbadgoti/Doctor-s-Appointment-system"
+    },
+    {
+      "name": "Hotel-Management-system",
+      "desc": "C++ · hotel management console application",
+      "url": "https://github.com/yuvrajbadgoti/Hotel-Management-system"
+    },
+    {
+      "name": "Student-Database-Management-System-App",
+      "desc": "C++ · student database console application",
+      "url": "https://github.com/yuvrajbadgoti/Student-Database-Management-System-App"
+    }
+  ],
+  "writing": [
+    {
+      "title": "A Structural and Temporal Analysis of the Tor Relay Network",
+      "slug": "tor-relay-network-analysis",
+      "kind": "Technical Article",
+      "source": "Site",
+      "date": "2026-12-31",
+      "year": "2026",
+      "display_date": "31 Dec 2026",
+      "pub_date": "Thu, 31 Dec 2026 00:00:00 +0000",
+      "read_time": "7 min read",
+      "topic": "Systems & Anonymity Networks",
+      "categories": ["Systems Security", "Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "/blog/tor-relay-network-analysis/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/",
+      "external": false,
+      "featured": true,
+      "summary": "How the Tor relay network actually operates—comparing major darknets, Tor-over-VPN tradeoffs, safe isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces."
+    },
+    {
+      "title": "Keeping provenance visible in threat intelligence",
+      "slug": "provenance-in-threat-intelligence",
+      "kind": "Research Note",
+      "source": "Site",
+      "date": "2026-12-30",
+      "year": "2026",
+      "display_date": "30 Dec 2026",
+      "pub_date": "Wed, 30 Dec 2026 00:00:00 +0000",
+      "read_time": "2 min read",
+      "topic": "Threat Intelligence Methodology",
+      "categories": ["Threat Intelligence", "Research Notes"],
+      "url": "/blog/provenance-in-threat-intelligence/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/provenance-in-threat-intelligence/",
+      "external": false,
+      "featured": false,
+      "summary": "A short research note on keeping direct observations, third-party claims, and analyst interpretation distinct so threat intelligence assessments stay auditable."
+    },
+    {
+      "title": "How on Earth (CTF Writeup)",
+      "slug": "how-on-earth",
+      "kind": "CTF Writeup",
+      "source": "Site",
+      "date": "2026-12-28",
+      "year": "2026",
+      "display_date": "28 Dec 2026",
+      "pub_date": "Mon, 28 Dec 2026 00:00:00 +0000",
+      "read_time": "6 min read",
+      "topic": "Reverse Engineering · ELF · Ghidra",
+      "categories": ["CTF Writeups", "Reverse Engineering", "Systems Security", "Cryptography", "Research Notes"],
+      "url": "/blog/how-on-earth/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/how-on-earth/",
+      "external": false,
+      "featured": true,
+      "summary": "Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine."
+    },
+    {
+      "title": "ECDSA Nonce Reuse (CTF Writeup)",
+      "slug": "nonce-reuse",
+      "kind": "CTF Writeup",
+      "source": "Site",
+      "date": "2026-12-28",
+      "year": "2026",
+      "display_date": "28 Dec 2026",
+      "pub_date": "Mon, 28 Dec 2026 00:00:00 +0000",
+      "read_time": "5 min read",
+      "topic": "Cryptography · ECDSA · secp256k1",
+      "categories": ["CTF Writeups", "Cryptography", "Systems Security", "Research Notes"],
+      "url": "/blog/nonce-reuse/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/nonce-reuse/",
+      "external": false,
+      "featured": true,
+      "summary": "Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver."
+    },
+    {
+      "title": "Dual Backup (CTF Writeup)",
+      "slug": "dual-backup",
+      "kind": "CTF Writeup",
+      "source": "Site",
+      "date": "2026-12-28",
+      "year": "2026",
+      "display_date": "28 Dec 2026",
+      "pub_date": "Mon, 28 Dec 2026 00:00:00 +0000",
+      "read_time": "4 min read",
+      "topic": "Cryptography · RSA Common Modulus",
+      "categories": ["CTF Writeups", "Cryptography", "Systems Security", "Research Notes"],
+      "url": "/blog/dual-backup/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/dual-backup/",
+      "external": false,
+      "featured": false,
+      "summary": "Breaking two textbook RSA ciphertexts encrypted under the same modulus with exponents sharing gcd(e1, e2) = 3 via the extended Euclidean algorithm and an exact integer cube root."
+    },
+    {
+      "title": "Alleged BreachForums Exit Scam Triggers Emergence of PwnForums",
+      "kind": "Threat Advisory",
+      "source": "iZOOlogic",
+      "date": "2026-04-07",
+      "year": "2026",
+      "display_date": "7 Apr 2026",
+      "pub_date": "Tue, 07 Apr 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Threat Advisory · Dark Web",
+      "categories": ["Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/",
+      "full_url": "https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/",
+      "external": true,
+      "featured": true,
+      "summary": "Tracks the rise of PwnForums after the collapse and alleged exit scam of BreachForums, including claimed retention of historical posts and user databases up to March 28, 2026."
+    },
+    {
+      "title": "New Underground Forum LeakZone Detected on the Clear Web",
+      "kind": "Threat Investigation",
+      "source": "iZOOlogic",
+      "date": "2026-02-18",
+      "year": "2026",
+      "display_date": "18 Feb 2026",
+      "pub_date": "Wed, 18 Feb 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Web App Security · Cybercrime",
+      "categories": ["Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "https://izoologic.com/web-app-security/new-underground-forum-leakzone-detected-on-the-clear-web/",
+      "full_url": "https://izoologic.com/web-app-security/new-underground-forum-leakzone-detected-on-the-clear-web/",
+      "external": true,
+      "featured": false,
+      "summary": "Profiles LeakZone, a search-indexed clear-web cracking and leak forum targeting displaced users of nulled.to and cracked.io across eight cybercrime verticals."
+    },
+    {
+      "title": "ClickFix Is Targeting Mac Users Through Google Ads and Fake AI Guides",
+      "kind": "Threat Advisory",
+      "source": "iZOOlogic",
+      "date": "2026-02-18",
+      "year": "2026",
+      "display_date": "18 Feb 2026",
+      "pub_date": "Wed, 18 Feb 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Malvertising · macOS Malware",
+      "categories": ["AI Security", "Threat Intelligence", "Malware Analysis", "Research Notes"],
+      "url": "https://izoologic.com/ai-machine-learning/clickfix-is-targeting-mac-users-through-google-ads-and-fake-ai-guides/",
+      "full_url": "https://izoologic.com/ai-machine-learning/clickfix-is-targeting-mac-users-through-google-ads-and-fake-ai-guides/",
+      "external": true,
+      "featured": false,
+      "summary": "Documents a ClickFix malvertising campaign using hijacked Google Ads and fake AI guides to trick macOS users into running obfuscated Terminal commands that deploy the MacSync infostealer."
+    },
+    {
+      "title": "New Dark Web Forum “Kurd Hacker Forum” Emerges Targeting Middle Eastern Data Breaches",
+      "kind": "Threat Investigation",
+      "source": "iZOOlogic",
+      "date": "2026-02-14",
+      "year": "2026",
+      "display_date": "14 Feb 2026",
+      "pub_date": "Sat, 14 Feb 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Cybersecurity · Dark Web",
+      "categories": ["Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "https://izoologic.com/cybersecurity/new-dark-web-forum-kurd-hacker-forum-emerges-targeting-middle-eastern-data-breaches/",
+      "full_url": "https://izoologic.com/cybersecurity/new-dark-web-forum-kurd-hacker-forum-emerges-targeting-middle-eastern-data-breaches/",
+      "external": true,
+      "featured": false,
+      "summary": "Examines the rapid growth, subforum layout, alleged Middle Eastern breach posts, and operational-security gaps of the bilingual Kurd Hacker Forum."
+    },
+    {
+      "title": "The AI Agent Black Market: How Molt Road Became the Dark Web of Autonomous Systems",
+      "kind": "Threat Investigation",
+      "source": "iZOOlogic",
+      "date": "2026-02-04",
+      "year": "2026",
+      "display_date": "4 Feb 2026",
+      "pub_date": "Wed, 04 Feb 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "AI Security · Underground Markets",
+      "categories": ["AI Security", "Threat Intelligence", "Research Notes"],
+      "url": "https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/",
+      "full_url": "https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/",
+      "external": true,
+      "featured": true,
+      "summary": "Investigates Molt Road, an underground marketplace trading bulk credentials, weaponised agent skills, exploits, and poisoned memory files targeting autonomous AI agents."
+    },
+    {
+      "title": "Finding The Real Origin IPs Hiding Behind CloudFlare or Tor",
+      "kind": "Technical Guide",
+      "source": "Medium",
+      "date": "2026-01-02",
+      "year": "2026",
+      "display_date": "2 Jan 2026",
+      "pub_date": "Fri, 02 Jan 2026 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "OSINT & Reconnaissance",
+      "categories": ["OSINT", "Threat Intelligence", "Research Notes"],
+      "url": "https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e",
+      "full_url": "https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e",
+      "external": true,
+      "featured": true,
+      "summary": "Practical methods for uncovering origin server IPs behind Cloudflare or Tor hidden services using SSL certificates, DNS history, HTTP headers, content IDs, Shodan favicon hashes, and SSH key fingerprinting."
+    },
+    {
+      "title": "“CaptainSmok3r” (Threat Actor) — targeting Indian organisations; reported 150+ victims",
+      "kind": "Threat Actor Profile",
+      "source": "iZOOlogic",
+      "date": "2025-11-15",
+      "year": "2025",
+      "display_date": "15 Nov 2025",
+      "pub_date": "Sat, 15 Nov 2025 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Threat Actor Tracking",
+      "categories": ["Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/",
+      "full_url": "https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/",
+      "external": true,
+      "featured": false,
+      "summary": "Analyses CaptainSmok3r’s compromises and defacements of over 150 Indian websites with weak authentication and missing endpoint protections, alongside advertised webshell and cPanel access sales."
+    },
+    {
+      "title": "A newly emerged ransomware group – THE GENTLEMEN RANSOMWARE",
+      "kind": "Ransomware Report",
+      "source": "iZOOlogic",
+      "date": "2025-09-11",
+      "year": "2025",
+      "display_date": "11 Sep 2025",
+      "pub_date": "Thu, 11 Sep 2025 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Ransomware · Defence Evasion",
+      "categories": ["Threat Intelligence", "Malware Analysis", "Systems Security", "Research Notes"],
+      "url": "https://izoologic.com/region/uk/a-newly-emerged-ransomware-group-the-gentlemen-ransomware/",
+      "full_url": "https://izoologic.com/region/uk/a-newly-emerged-ransomware-group-the-gentlemen-ransomware/",
+      "external": true,
+      "featured": false,
+      "summary": "Covers The Gentlemen double-extortion ransomware operation across 17 countries, highlighting initial access vectors and custom defence-evasion tooling terminating 60+ services and 100+ security processes."
+    },
+    {
+      "title": "Malware spread via fake Google Chrome download campaign",
+      "kind": "Malware Advisory",
+      "source": "iZOOlogic",
+      "date": "2024-11-27",
+      "year": "2024",
+      "display_date": "27 Nov 2024",
+      "pub_date": "Wed, 27 Nov 2024 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Malware Delivery · C2",
+      "categories": ["Threat Intelligence", "Malware Analysis", "Research Notes"],
+      "url": "https://izoologic.com/threat-advisory/malware-spread-via-fake-google-chrome-download-campaign/",
+      "full_url": "https://izoologic.com/threat-advisory/malware-spread-via-fake-google-chrome-download-campaign/",
+      "external": true,
+      "featured": false,
+      "summary": "Details a fake Chrome download site using lookalike domains and shared C2 infrastructure to distribute the malicious cho_mea64 archive and executable."
+    },
+    {
+      "title": "RipperSec, an underground alliance of global hacking profiles",
+      "kind": "Threat Investigation",
+      "source": "iZOOlogic",
+      "date": "2024-09-11",
+      "year": "2024",
+      "display_date": "11 Sep 2024",
+      "pub_date": "Wed, 11 Sep 2024 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Dark Web · Hacktivism",
+      "categories": ["Threat Intelligence", "OSINT", "Research Notes"],
+      "url": "https://izoologic.com/dark-web/rippersec-an-underground-alliance-of-global-hacking-profiles/",
+      "full_url": "https://izoologic.com/dark-web/rippersec-an-underground-alliance-of-global-hacking-profiles/",
+      "external": true,
+      "featured": false,
+      "summary": "Profiles the Telegram-based hacktivist group RipperSec, its 14-country alliance, and the MegaMedusa web DDoS tool using proxy rotation and randomisation."
+    },
+    {
+      "title": "Phishing campaign delivers Android banking malware for fraudulent transactions",
+      "kind": "Malware Advisory",
+      "source": "iZOOlogic",
+      "date": "2024-09-01",
+      "year": "2024",
+      "display_date": "1 Sep 2024",
+      "pub_date": "Sun, 01 Sep 2024 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Mobile Malware · Phishing",
+      "categories": ["Threat Intelligence", "Malware Analysis", "Research Notes"],
+      "url": "https://izoologic.com/threat-advisory/phishing-campaign-delivers-android-banking-malware-for-fraudulent-transactions/",
+      "full_url": "https://izoologic.com/threat-advisory/phishing-campaign-delivers-android-banking-malware-for-fraudulent-transactions/",
+      "external": true,
+      "featured": false,
+      "summary": "Reports an iZOOlogic Red Team investigation into a fake reward-points phishing campaign distributing a spoofed banking APK that harvests card data and intercepts OTP SMS messages."
+    },
+    {
+      "title": "Running MySQL Inside a Container: A Guide to Testing with MySQL CLI and MySQL Workbench",
+      "kind": "Technical Guide",
+      "source": "Medium",
+      "date": "2023-08-17",
+      "year": "2023",
+      "display_date": "17 Aug 2023",
+      "pub_date": "Thu, 17 Aug 2023 00:00:00 +0000",
+      "read_time": "External",
+      "topic": "Docker & Databases",
+      "categories": ["Systems Security", "Research Notes"],
+      "url": "https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7",
+      "full_url": "https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7",
+      "external": true,
+      "featured": false,
+      "summary": "Step-by-step Docker guide covering containerised MySQL setup, creating a sample database via CLI, and connecting and querying from MySQL Workbench."
+    }
+  ],
+  "education": [
+    {
+      "dates": "July 2026 – present",
+      "location": "Roorkee, India",
+      "degree": "M.Tech in Computational Materials Engineering",
+      "institution": "Indian Institute of Technology Roorkee",
+      "url": "https://www.iitr.ac.in/",
+      "note": "Graduate studies alongside independent cybersecurity, AI security, and systems security research."
+    },
+    {
+      "dates": "Aug 2020 – June 2024",
+      "location": "Jaipur, Rajasthan",
+      "degree": "B.Tech in Computer Science (AI)",
+      "institution": "Anand International College of Engineering",
+      "url": "https://anandice.ac.in/",
+      "note": "Undergraduate foundation in computer science, artificial intelligence, networking, and competitive cybersecurity (CTF)."
+    }
+  ],
+  "experience": [
+    {
+      "dates": "Jan 2024 – June 2026",
+      "location": "Jaipur, India",
+      "role": "Threat Researcher",
+      "org": "iZOOlogic",
+      "url": "https://izoologic.com/",
+      "bullets": [
+        "Researched surface, deep, and dark web sources to identify emerging threats, underground forums, and potential data leaks.",
+        "Monitored ransomware groups, phishing campaigns, AI-agent threats, and APT activity, supplying early warning indicators and IOCs.",
+        "Performed malware analysis, vulnerability assessment, and incident investigation.",
+        "Tracked adversary tactics, techniques, and procedures using MITRE ATT&CK.",
+        "Published threat advisories and dark web investigations — archived on the Writing page."
+      ]
+    },
+    {
+      "dates": "June 2023 – Sept 2024",
+      "location": "Jammu, India",
+      "role": "Cyber Security Engineer",
+      "org": "Indian Institute of Technology Jammu",
+      "url": "",
+      "bullets": [
+        "Worked on a confidential cybersecurity project sponsored by DRDO.",
+        "Deployed virtual machines with custom kernels.",
+        "Set up a C2 server with bots embedded using VB scripts.",
+        "Analysed Microsoft Office CVEs from 2019 to 2023, focusing on the top ten vulnerabilities."
+      ]
+    },
+    {
+      "dates": "Jan 2022 – June 2022",
+      "location": "Remote",
+      "role": "Cyber Security & Digital Forensics Intern",
+      "org": "Cyber Secured India",
+      "url": "",
+      "bullets": [
+        "Studied attack tactics, vulnerabilities, and exploit techniques under a security expert.",
+        "Completed practice projects with documentation and detailed reports.",
+        "Helped develop teaching and training materials for new ethical hackers."
+      ]
+    }
+  ],
+  "community": [
+    {
+      "dates": "Jan 2021 – present",
+      "location": "Rajasthan, India",
+      "role": "Founder & Team Lead",
+      "org": "YCF Team",
+      "url": "https://ycfteam.in/",
+      "bullets": [
+        "Founded and lead one of the most active Capture The Flag teams in Rajasthan.",
+        "Organised YCTF, a national cybersecurity contest with more than 500 participants.",
+        "Mentor teammates and publish cryptography and reverse engineering CTF writeups with standalone Python solvers."
+      ]
+    },
+    {
+      "dates": "Sept 2022 – present",
+      "location": "Online",
+      "role": "Content Creator",
+      "org": "YouTube (@yuvrajbadgoti)",
+      "url": "https://www.youtube.com/@yuvrajbadgoti",
+      "bullets": [
+        "Explain cybersecurity concepts for students and early-career engineers.",
+        "Produce hands-on tutorials covering penetration testing, CTF walkthroughs, CEH preparation, malware analysis, and red teaming."
+      ]
+    }
+  ],
+  "ctf_results": [
+    { "rank": "1st", "event": "Let’s Exploit CTF", "detail": "With team YCF" },
+    { "rank": "2nd", "event": "e-Zenevia 2022", "detail": "Bennett University security team, Greater Noida" },
+    { "rank": "12th", "event": "Anveshnam 2023", "detail": "IIT Jammu and DRDO" },
+    { "rank": "14th", "event": "IIT Bombay 2023", "detail": "Final round" },
+    { "rank": "14th", "event": "ApoorvCTF", "detail": "IIT Kottayam" }
+  ],
+  "awards": [
+    { "title": "Shodhprayas 2025", "detail": "Best Product and Prototype Display Award" },
+    { "title": "ISEA–ISAP 2026", "detail": "Programme Participant" },
+    { "title": "Lyrilicious", "detail": "2nd rank, campus ambassador programme" }
+  ],
+  "certifications": [
+    { "issuer": "EC-Council", "name": "Certified Ethical Hacker (Practical)" },
+    { "issuer": "Cisco", "name": "CCNA: Introduction to Networks" },
+    { "issuer": "Cisco", "name": "CCNA: Switching, Routing, and Wireless Essentials" },
+    { "issuer": "AttackIQ", "name": "Foundations of Operationalizing MITRE ATT&CK" },
+    { "issuer": "AWS", "name": "AWS Cloud Practitioner Essentials" },
+    { "issuer": "IBM", "name": "Artificial Intelligence Concepts" },
+    { "issuer": "Google", "name": "Advanced Google Analytics" }
+  ],
+  "news": [
+    {
+      "date": "Dec 2026",
+      "title": "Published Tor relay analysis & three verified CTF writeups",
+      "body": "Added an architectural overview of the Tor relay network alongside standalone Python solvers for ECDSA Nonce Reuse, Dual Backup (RSA common modulus), and How on Earth (ELF / Ghidra / RC4).",
+      "link_label": "Browse writing",
+      "link_url": "/blog/"
+    },
+    {
+      "date": "July 2026",
+      "title": "Started an M.Tech at IIT Roorkee",
+      "body": "Studying Computational Materials Engineering at the Indian Institute of Technology Roorkee while pursuing security research.",
+      "link_label": "Education",
+      "link_url": "/about/#education"
+    },
+    {
+      "date": "June 2026",
+      "title": "Concluded two and a half years as Threat Researcher at iZOOlogic",
+      "body": "Tracked ransomware operations, underground forums, phishing campaigns, and AI-agent threats across surface and dark web sources.",
+      "link_label": "Experience",
+      "link_url": "/experience/"
+    },
+    {
+      "date": "2026",
+      "title": "Participated in ISEA–ISAP 2026",
+      "body": "Took part in the ISEA–ISAP 2026 programme.",
+      "link_label": "Achievements",
+      "link_url": "/achievements/"
+    },
+    {
+      "date": "2025",
+      "title": "Best Product and Prototype Display Award — Shodhprayas 2025",
+      "body": "Recognised for product and prototype presentation at Shodhprayas 2025.",
+      "link_label": "Achievements",
+      "link_url": "/achievements/"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuvrajbadgoti.github.io/sitemap.xml

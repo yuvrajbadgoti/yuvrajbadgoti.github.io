@@ -1,0 +1,120 @@
+<div class="prose article-prose">
+        <h2>1. Challenge overview</h2>
+        <p>The challenge provides a Linux executable named <code>HowOnEarth</code>. It asks for a passphrase, yet entering the right one only prints a decoy message instead of the flag. Inspecting the binary in Ghidra reveals an unreachable decryption function hiding the real flag inside 29 embedded ciphertext bytes.</p>
+
+        <figure class="article-figure is-compact">
+          <img src="/blog/how-on-earth/challenge.png" alt="How on Earth CTF challenge card worth 447 points by Ezra: I see this.....nasty looking code but idk how to run it, its impossible. The voices in my head agree, it is impossible unless I do something about it." width="431" height="370" loading="lazy" decoding="async">
+          <figcaption>Fig. 1 — Challenge prompt: “I see this.....nasty looking code but idk how to run it, its impossible. The voices in my head agree, it is impossible unless I do something about it.”</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="/blog/how-on-earth/decode_howonearth.py" class="download-pill" download>↓ decode_howonearth.py</a>
+        </div>
+
+        <h2>2. Running the binary</h2>
+        <p><code>HowOnEarth</code> is a 64-bit Linux ELF executable, so it cannot run natively in PowerShell. The default WSL distro (<code>docker-desktop</code>) could see the file but lacked the Linux dynamic loader (<code>/lib64/ld-linux-x86-64.so.2</code>) required by the binary. Switching to the installed Ubuntu WSL distro with <code>wsl -d Ubuntu</code> runs it cleanly.</p>
+
+        <figure class="article-figure">
+          <img src="/blog/how-on-earth/wsl-run.png" alt="PowerShell terminal switching from docker-desktop WSL to Ubuntu WSL to execute HowOnEarth and seeing Wrong length responses." width="1109" height="599" loading="lazy" decoding="async">
+          <figcaption>Fig. 2 — Running <code>HowOnEarth</code> inside the Ubuntu WSL distribution after hitting missing-loader errors under <code>docker-desktop</code>.</figcaption>
+        </figure>
+
+        <h2>3. Finding the passphrase</h2>
+        <p>Decompiling <code>main</code> in Ghidra immediately exposes the expected passphrase literal:</p>
+        <pre><code>local_30 = "you gotta do smtg";</code></pre>
+        <p>The program reads user input with <code>fgets</code>, strips the trailing newline via <code>strcspn</code>, verifies its length (17 characters, lowercase with single spaces), and compares it against <code>local_30</code> with <code>strcmp</code>. Entering the exact passphrase still only prints a decoy line:</p>
+        <pre><code>Enter the passphrase: you gotta do smtg
+Looks right... but that's all you get. :)</code></pre>
+
+        <h2>4. Why the flag function is unreachable</h2>
+        <p>After checking the passphrase, the program sums its character bytes into <code>local_20</code> (yielding <code>1642</code> for <code>"you gotta do smtg"</code>) and evaluates an opaque predicate:</p>
+        <pre><code>if ((((int)local_20 + 1) * (int)local_20 &amp; 1U) == 0) {
+    puts("Looks right... but that's all you get. :)");
+} else {
+    FUN_004011a9();
+}</code></pre>
+        <p>This expression multiplies an integer by the next consecutive integer. Because one of any two consecutive integers is always even, their product is always even—so its least significant bit is always <code>0</code>, and the condition is unconditionally true. Normal execution therefore never reaches <code>FUN_004011a9()</code>.</p>
+
+        <figure class="article-figure">
+          <img src="/blog/how-on-earth/ghidra-main.png" alt="Ghidra decompilation of main showing local_30 set to you gotta do smtg, the byte-sum loop, the opaque predicate, and the unreachable call to FUN_004011a9." width="927" height="765" loading="lazy" decoding="async">
+          <figcaption>Fig. 3 — Ghidra decompilation of <code>main</code> showing the hardcoded passphrase and the always-true condition guarding <code>FUN_004011a9()</code>.</figcaption>
+        </figure>
+
+        <h2>5. Inspecting the flag routine</h2>
+        <p>Decompiling the unreachable function <code>FUN_004011a9()</code> shows a straightforward RC4-like stream cipher:</p>
+        <ul>
+          <li>Initializes a 256-byte state array with values <code>0</code> through <code>255</code>.</li>
+          <li>Runs the key-scheduling algorithm (KSA) using the 11-byte key (<code>local_20 = 0xb</code>).</li>
+          <li>Generates a pseudo-random keystream (PRGA) over 29 bytes (<code>local_24 = 0x1d</code>).</li>
+          <li>XORs each keystream byte with the embedded ciphertext and prints the result with <code>printf("Flag: %.*s\n", ...)</code>.</li>
+        </ul>
+        <p>Decoding the little-endian stack constants <code>local_33 = 0x7233685f643372</code> and <code>uStack_2c = 0x676e3172</code> reveals the key:</p>
+        <pre><code>r3d_h3rr1ng</code></pre>
+
+        <figure class="article-figure">
+          <img src="/blog/how-on-earth/ghidra-decrypt.png" alt="Ghidra decompilation of FUN_004011a9 showing the RC4-like state initialization, key-scheduling loop, PRGA loop, and embedded key and ciphertext constants." width="621" height="722" loading="lazy" decoding="async">
+          <figcaption>Fig. 4 — Decompiled <code>FUN_004011a9()</code> in Ghidra containing the key constants, ciphertext integers, and RC4-like loops.</figcaption>
+        </figure>
+
+        <h2>6. Reconstructing the ciphertext</h2>
+        <p>Ghidra displays the initialized stack buffer (<code>local_58</code> through <code>local_43</code>) as multi-byte integers. Because the binary is little-endian, each constant is unpacked from least significant byte to most significant byte to recover the 29-byte ciphertext:</p>
+        <pre><code>cc 15 60 51 00 10 0f 5c 5e 10 e2 90 20 b6 34 ed
+70 47 ee 97 2c a5 02 07 bc c2 a0 b6 fd</code></pre>
+
+        <h2>7. Decoding the data</h2>
+        <p>Rather than patching the binary, we can reproduce the exact key-scheduling, keystream generation, and XOR steps in standard-library Python:</p>
+        <div class="code-label">
+          <span>decode_howonearth.py</span>
+          <a href="/blog/how-on-earth/decode_howonearth.py" download>Download</a>
+        </div>
+        <pre><code>key = b&quot;r3d_h3rr1ng&quot;
+
+ciphertext = bytes([
+    0xcc, 0x15, 0x60, 0x51, 0x00, 0x10, 0x0f, 0x5c,
+    0x5e, 0x10, 0xe2, 0x90, 0x20, 0xb6, 0x34, 0xed,
+    0x70, 0x47, 0xee, 0x97, 0x2c, 0xa5, 0x02, 0x07,
+    0xbc, 0xc2, 0xa0, 0xb6, 0xfd,
+])
+
+# Initialize the permutation.
+state = list(range(256))
+
+# Key-scheduling step.
+j = 0
+for i in range(256):
+    j = (j + state[i] + key[i % len(key)]) &amp; 0xff
+    state[i], state[j] = state[j], state[i]
+
+# Generate the keystream and XOR it with the ciphertext.
+i = 0
+j = 0
+plaintext = bytearray()
+
+for byte in ciphertext:
+    i = (i + 1) &amp; 0xff
+    j = (j + state[i]) &amp; 0xff
+    state[i], state[j] = state[j], state[i]
+
+    stream_byte = state[(state[i] + state[j]) &amp; 0xff]
+    plaintext.append(byte ^ stream_byte)
+
+print(plaintext.decode())</code></pre>
+
+        <p>Running <code>python3 decode_howonearth.py</code> reproduces the flag cleanly:</p>
+
+        <figure class="article-figure">
+          <img src="/blog/how-on-earth/decoded-output.png" alt="Python notebook running decode_howonearth.py and printing the flag g1ft{pa7ch3d_m3_uP_R3@L_G00d}." width="739" height="763" loading="lazy" decoding="async">
+          <figcaption>Fig. 5 — Decoded output from the standalone RC4-like solver script.</figcaption>
+        </figure>
+
+        <h2>8. Flag</h2>
+        <div class="flag-box">
+          <span class="flag-label">Flag</span>
+          g1ft{pa7ch3d_m3_uP_R3@L_G00d}
+        </div>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="how-on-earth-note">
+        <h2 id="how-on-earth-note">Verification note</h2>
+        <p>Decoder script output and passphrase byte sum (<code>1642</code>, length <code>17</code>) were verified locally with Python 3.</p>
+      </aside>

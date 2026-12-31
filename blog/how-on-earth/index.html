@@ -3,29 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d141d">
   <title>How on Earth (CTF Writeup) | Yuvraj Badgoti</title>
-  <meta name="description" content="Reverse engineering writeup for HowOnEarth: inspecting a 64-bit Linux ELF in Ghidra, identifying an opaque predicate, unpacking little-endian ciphertext, and decoding RC4 in Python.">
+  <meta name="description" content="Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.">
+  <meta name="author" content="Yuvraj Badgoti">
   <meta property="og:title" content="How on Earth (CTF Writeup) | Yuvraj Badgoti">
-  <meta property="og:description" content="Reverse engineering writeup for HowOnEarth: inspecting a 64-bit Linux ELF in Ghidra, identifying an opaque predicate, unpacking little-endian ciphertext, and decoding RC4 in Python.">
+  <meta property="og:description" content="Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/blog/how-on-earth/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://yuvrajbadgoti.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How on Earth (CTF Writeup) | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Reverse engineering writeup for HowOnEarth: inspecting a 64-bit Linux ELF in Ghidra, identifying an opaque predicate, unpacking little-endian ciphertext, and decoding RC4 in Python.">
+  <meta name="twitter:description" content="Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.">
+  <meta name="twitter:image" content="https://yuvrajbadgoti.github.io/og-card.png">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/blog/how-on-earth/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kristi&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How on Earth (CTF Writeup)", "description": "Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Yuvraj Badgoti", "url": "https://yuvrajbadgoti.github.io/"}, "mainEntityOfPage": "https://yuvrajbadgoti.github.io/blog/how-on-earth/"}</script>
   <script>
     (function(){
       try {
-        var saved = localStorage.getItem("yb-theme");
-        if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-          document.documentElement.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("yb-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f8fafc");
         }
       } catch (_) {}
     })();
@@ -46,56 +54,32 @@
             Research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="dropdown">
-            <li><a href="/research/">Interests</a></li>
+            <li><a href="/research/">Research profile</a></li>
+            <li><a href="/research/#directions">Current directions</a></li>
             <li><a href="/projects/">Projects</a></li>
-            <li><a href="/research/#publications">Publications</a></li>
+            <li><a href="/research/#publications">Publications &amp; notes</a></li>
           </ul>
         </div>
 
-        <a href="/experience/" class="nav-link">Experience</a>
-
-        <div class="nav-group" data-open="false">
-          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-            Lists <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="dropdown">
-            <li><a href="/achievements/#ctf">CTF results</a></li>
-            <li><a href="/blog/">CTF writeups</a></li>
-            <li><a href="/achievements/">Awards</a></li>
-            <li><a href="/achievements/#certifications">Certifications</a></li>
-          </ul>
-        </div>
-
-        <div class="nav-group" data-open="false">
-          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-            Videos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="dropdown">
-            <li><a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPdLLi7CzLsvTO6Mqbs5Vh5" target="_blank" rel="noopener noreferrer">CTF walkthroughs <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPuiBdCJChfn7QjM9YT-s09" target="_blank" rel="noopener noreferrer">CEH exam review <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-          </ul>
-        </div>
-
+        <a href="/projects/" class="nav-link">Projects</a>
         <a href="/blog/" class="nav-link" aria-current="page">Writing</a>
+        <a href="/experience/" class="nav-link">Experience</a>
+        <a href="/achievements/" class="nav-link">Achievements</a>
         <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         </a>
-        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
         </a>
-        <a href="https://twitter.com/crownprince0010" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
-        </a>
-        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme" title="Toggle theme">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
         <button type="button" class="icon-btn" id="search-open-btn" data-search-open aria-label="Search this site" title="Search (/)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
@@ -110,34 +94,26 @@
   <main id="main-content">
     <article class="narrow">
       <a href="/blog/" class="back-link">← All writing</a>
-      <h1 class="page-title">How on Earth</h1>
-      <p class="page-subtitle">Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate and recover the RC4-encrypted flag.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <span class="badge badge-public">CTF Writeup</span>
+        <span class="badge badge-neutral">6 min read</span>
+      </div>
+      <h1 class="page-title">How on Earth (CTF Writeup)</h1>
+      <p class="page-subtitle">Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</p>
 
       <dl class="meta-table">
-        <div class="meta-table-row">
-          <dt>Published</dt>
-          <dd class="mono-meta">2026-12-28</dd>
-        </div>
-        <div class="meta-table-row">
-          <dt>Category</dt>
-          <dd>CTF Writeup · Reverse Engineering · Systems Security</dd>
-        </div>
-        <div class="meta-table-row">
-          <dt>Challenge</dt>
-          <dd>How on Earth · 447 pts · Author: <code>Ezra</code></dd>
-        </div>
-        <div class="meta-table-row">
-          <dt>Format</dt>
-          <dd>CTF writeup &amp; Python decoder</dd>
-        </div>
+        <div class="meta-table-row"><dt>Published</dt><dd class="mono">2026-12-28</dd></div>
+        <div class="meta-table-row"><dt>Topic</dt><dd>Reverse Engineering · ELF · Ghidra</dd></div>
+        <div class="meta-table-row"><dt>Categories</dt><dd>CTF Writeups · Reverse Engineering · Systems Security · Cryptography · Research Notes</dd></div>
+        <div class="meta-table-row"><dt>Challenge</dt><dd>How on Earth · 447 pts · Author: <code>Ezra</code></dd></div>
       </dl>
 
-      <div class="prose article-prose">
+<div class="prose article-prose">
         <h2>1. Challenge overview</h2>
         <p>The challenge provides a Linux executable named <code>HowOnEarth</code>. It asks for a passphrase, yet entering the right one only prints a decoy message instead of the flag. Inspecting the binary in Ghidra reveals an unreachable decryption function hiding the real flag inside 29 embedded ciphertext bytes.</p>
 
         <figure class="article-figure is-compact">
-          <img src="/blog/how-on-earth/challenge.png" alt="How on Earth CTF challenge card worth 447 points by Ezra: I see this.....nasty looking code but idk how to run it, its impossible. The voices in my head agree, it is impossible unless I do something about it.">
+          <img src="/blog/how-on-earth/challenge.png" alt="How on Earth CTF challenge card worth 447 points by Ezra: I see this.....nasty looking code but idk how to run it, its impossible. The voices in my head agree, it is impossible unless I do something about it." width="431" height="370" loading="lazy" decoding="async">
           <figcaption>Fig. 1 — Challenge prompt: “I see this.....nasty looking code but idk how to run it, its impossible. The voices in my head agree, it is impossible unless I do something about it.”</figcaption>
         </figure>
 
@@ -149,7 +125,7 @@
         <p><code>HowOnEarth</code> is a 64-bit Linux ELF executable, so it cannot run natively in PowerShell. The default WSL distro (<code>docker-desktop</code>) could see the file but lacked the Linux dynamic loader (<code>/lib64/ld-linux-x86-64.so.2</code>) required by the binary. Switching to the installed Ubuntu WSL distro with <code>wsl -d Ubuntu</code> runs it cleanly.</p>
 
         <figure class="article-figure">
-          <img src="/blog/how-on-earth/wsl-run.png" alt="PowerShell terminal switching from docker-desktop WSL to Ubuntu WSL to execute HowOnEarth and seeing Wrong length responses.">
+          <img src="/blog/how-on-earth/wsl-run.png" alt="PowerShell terminal switching from docker-desktop WSL to Ubuntu WSL to execute HowOnEarth and seeing Wrong length responses." width="1109" height="599" loading="lazy" decoding="async">
           <figcaption>Fig. 2 — Running <code>HowOnEarth</code> inside the Ubuntu WSL distribution after hitting missing-loader errors under <code>docker-desktop</code>.</figcaption>
         </figure>
 
@@ -170,7 +146,7 @@ Looks right... but that's all you get. :)</code></pre>
         <p>This expression multiplies an integer by the next consecutive integer. Because one of any two consecutive integers is always even, their product is always even—so its least significant bit is always <code>0</code>, and the condition is unconditionally true. Normal execution therefore never reaches <code>FUN_004011a9()</code>.</p>
 
         <figure class="article-figure">
-          <img src="/blog/how-on-earth/ghidra-main.png" alt="Ghidra decompilation of main showing local_30 set to you gotta do smtg, the byte-sum loop, the opaque predicate, and the unreachable call to FUN_004011a9.">
+          <img src="/blog/how-on-earth/ghidra-main.png" alt="Ghidra decompilation of main showing local_30 set to you gotta do smtg, the byte-sum loop, the opaque predicate, and the unreachable call to FUN_004011a9." width="927" height="765" loading="lazy" decoding="async">
           <figcaption>Fig. 3 — Ghidra decompilation of <code>main</code> showing the hardcoded passphrase and the always-true condition guarding <code>FUN_004011a9()</code>.</figcaption>
         </figure>
 
@@ -186,7 +162,7 @@ Looks right... but that's all you get. :)</code></pre>
         <pre><code>r3d_h3rr1ng</code></pre>
 
         <figure class="article-figure">
-          <img src="/blog/how-on-earth/ghidra-decrypt.png" alt="Ghidra decompilation of FUN_004011a9 showing the RC4-like state initialization, key-scheduling loop, PRGA loop, and embedded key and ciphertext constants.">
+          <img src="/blog/how-on-earth/ghidra-decrypt.png" alt="Ghidra decompilation of FUN_004011a9 showing the RC4-like state initialization, key-scheduling loop, PRGA loop, and embedded key and ciphertext constants." width="621" height="722" loading="lazy" decoding="async">
           <figcaption>Fig. 4 — Decompiled <code>FUN_004011a9()</code> in Ghidra containing the key constants, ciphertext integers, and RC4-like loops.</figcaption>
         </figure>
 
@@ -237,7 +213,7 @@ print(plaintext.decode())</code></pre>
         <p>Running <code>python3 decode_howonearth.py</code> reproduces the flag cleanly:</p>
 
         <figure class="article-figure">
-          <img src="/blog/how-on-earth/decoded-output.png" alt="Python notebook running decode_howonearth.py and printing the flag g1ft{pa7ch3d_m3_uP_R3@L_G00d}.">
+          <img src="/blog/how-on-earth/decoded-output.png" alt="Python notebook running decode_howonearth.py and printing the flag g1ft{pa7ch3d_m3_uP_R3@L_G00d}." width="739" height="763" loading="lazy" decoding="async">
           <figcaption>Fig. 5 — Decoded output from the standalone RC4-like solver script.</figcaption>
         </figure>
 
@@ -252,31 +228,47 @@ print(plaintext.decode())</code></pre>
         <h2 id="how-on-earth-note">Verification note</h2>
         <p>Decoder script output and passphrase byte sum (<code>1642</code>, length <code>17</code>) were verified locally with Python 3.</p>
       </aside>
+
+
+      <section class="related-box" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related reading</h2>
+        <ul class="related-list">
+          <li><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a><span>Site · 28 Dec 2026</span></li>
+          <li><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a><span>Site · 28 Dec 2026</span></li>
+          <li><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a><span>Site · 31 Dec 2026</span></li>
+        </ul>
+      </section>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2027 Yuvraj Badgoti</span>
+      <span>© 2027 Yuvraj Badgoti · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
         <a href="/feed.xml">RSS</a>
-        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </footer>
 
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
     <div class="search-dialog-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
-      <input type="search" class="search-dialog-input" placeholder="Search projects, CTF writeups, Tor, crypto, iZOOlogic..." aria-label="Search query">
+      <input type="search" class="search-dialog-input" placeholder="Search projects, research, CTF writeups, advisories..." aria-label="Search query">
       <button type="button" class="search-dialog-close" data-search-close>Esc</button>
     </div>
     <ul class="search-results" role="list"></ul>
   </dialog>
 
+  <script src="/search-index.js" defer></script>
   <script src="/script.js" defer></script>
 </body>
 </html>

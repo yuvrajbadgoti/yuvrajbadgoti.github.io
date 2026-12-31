@@ -1,0 +1,150 @@
+<div class="prose article-prose">
+        <p>A backup utility encrypted the same short secret twice, claiming that doing so made it twice as secure. In reality, reusing the same 2048-bit RSA modulus with two public exponents that share a small common divisor allows us to recover <code>m³</code> directly—and because <code>m³ &lt; n</code>, an exact integer cube root reveals the plaintext.</p>
+
+        <figure class="article-figure is-compact">
+          <img src="/blog/dual-backup/challenge.png" alt="Dual Backup CTF challenge card worth 323 points by vizdom: A backup utility encrypted the same short secret twice making it twice as secure." width="441" height="356" loading="lazy" decoding="async">
+          <figcaption>Fig. 1 — Challenge prompt: “A backup utility encrypted the same short secret twice making it twice as secure.”</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="/blog/dual-backup/dual_backup.zip" class="download-pill" download>↓ dual_backup.zip</a>
+          <a href="/blog/dual-backup/encrypt.py" class="download-pill" download>↓ encrypt.py</a>
+          <a href="/blog/dual-backup/output.json" class="download-pill" download>↓ output.json</a>
+          <a href="/blog/dual-backup/Decrypt.py" class="download-pill" download>↓ Decrypt.py</a>
+        </div>
+
+        <h2>Given data</h2>
+        <p>The archive provides <code>encrypt.py</code> and <code>output.json</code>. The JSON file contains a single 2048-bit modulus <code>n</code>, two public exponents, and the two corresponding textbook RSA ciphertexts:</p>
+        <pre><code>c₁ = m^e₁ mod n,    e₁ = 196611
+c₂ = m^e₂ mod n,    e₂ = 300009</code></pre>
+        <p>Crucially, <code>encrypt.py</code> also enforces <code>assert pow(m, 3) &lt; n</code>.</p>
+
+        <div class="code-label">
+          <span>encrypt.py</span>
+          <a href="/blog/dual-backup/encrypt.py" download>Download</a>
+        </div>
+        <pre><code>import json
+import math
+from Crypto.Util.number import bytes_to_long, getPrime
+
+E1 = 196611
+E2 = 300009
+
+
+def generate_modulus(bits=2048):
+    half = bits // 2
+    while True:
+        p = getPrime(half)
+        q = getPrime(half)
+        if p == q or abs(p - q) &lt;= (1 &lt;&lt; (half - 124)):
+            continue
+        n = p * q
+        phi = (p - 1) * (q - 1)
+        if n.bit_length() == bits and math.gcd(E1, phi) == 1 and math.gcd(E2, phi) == 1:
+            return n, p, q
+
+
+def main():
+    with open(&quot;flag.txt&quot;, &quot;rb&quot;) as f:
+        flag = f.read().strip()
+
+    m = bytes_to_long(flag)
+    n, p, q = generate_modulus(2048)
+
+    assert 1 &lt; m &lt; min(p, q)
+    assert pow(m, 3) &lt; n
+
+    data = {
+        &quot;n&quot;: n,
+        &quot;e1&quot;: E1,
+        &quot;c1&quot;: pow(m, E1, n),
+        &quot;e2&quot;: E2,
+        &quot;c2&quot;: pow(m, E2, n),
+    }
+
+    with open(&quot;output.json&quot;, &quot;w&quot;) as f:
+        json.dump(data, f, indent=2)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+        <h2>Weakness (common modulus attack)</h2>
+        <p>In a standard common modulus attack, coprime exponents (<code>gcd(e₁, e₂) = 1</code>) recover <code>m¹ = m</code> directly. Here the exponents are not coprime, yet their greatest common divisor is still tiny:</p>
+        <pre><code>gcd(e₁, e₂) = gcd(196611, 300009) = 3</code></pre>
+        <p>Applying the extended Euclidean algorithm produces Bézout coefficients <code>x</code> and <code>y</code> such that:</p>
+        <pre><code>-20737 · e₁ + 13590 · e₂ = 3</code></pre>
+        <p>Raising each ciphertext to its coefficient and multiplying modulo <code>n</code> (where a negative exponent means taking the modular inverse, supported natively by Python’s three-argument <code>pow</code>) gives:</p>
+        <pre><code>c₁^(-20737) · c₂^(13590) mod n
+    = m^(-20737·e₁ + 13590·e₂) mod n
+    = m³ mod n</code></pre>
+        <p>Because the generator guarantees <code>m³ &lt; n</code>, the modular result never wraps around <code>n</code>—it equals the exact ordinary integer <code>m³</code>. Taking its exact integer cube root via binary search recovers <code>m</code> cleanly with no factoring required.</p>
+
+        <h2>Decoder code</h2>
+        <p>Save <code>Decrypt.py</code> beside <code>output.json</code> and run it with standard-library Python:</p>
+        <div class="code-label">
+          <span>Decrypt.py</span>
+          <a href="/blog/dual-backup/Decrypt.py" download>Download</a>
+        </div>
+        <pre><code>import json
+from pathlib import Path
+
+
+def extended_gcd(a, b):
+    old_r, r = a, b
+    old_s, s = 1, 0
+    old_t, t = 0, 1
+    while r:
+        quotient = old_r // r
+        old_r, r = r, old_r - quotient * r
+        old_s, s = s, old_s - quotient * s
+        old_t, t = t, old_t - quotient * t
+    return old_r, old_s, old_t
+
+
+def integer_cube_root(value):
+    low, high = 0, 1 &lt;&lt; ((value.bit_length() + 2) // 3)
+    while low + 1 &lt; high:
+        middle = (low + high) // 2
+        if middle**3 &lt;= value:
+            low = middle
+        else:
+            high = middle
+    if low**3 != value:
+        raise ValueError(&quot;Combined ciphertext is not an exact cube&quot;)
+    return low
+
+
+def main():
+    data = json.loads((Path(__file__).parent / &quot;output.json&quot;).read_text())
+    exponent_gcd, x, y = extended_gcd(data[&quot;e1&quot;], data[&quot;e2&quot;])
+    if exponent_gcd != 3:
+        raise ValueError(f&quot;Expected exponents with gcd 3, got {exponent_gcd}&quot;)
+
+    n = data[&quot;n&quot;]
+    encrypted_cube = (
+        pow(data[&quot;c1&quot;], x, n) * pow(data[&quot;c2&quot;], y, n)
+    ) % n
+    secret = integer_cube_root(encrypted_cube)
+    print(secret.to_bytes((secret.bit_length() + 7) // 8, &quot;big&quot;).decode(&quot;utf-8&quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+
+        <p>Running <code>python3 Decrypt.py</code> outputs:</p>
+        <pre><code>g1ft{sh4r1ng_N_1s_n0t_c4r1ng_duhh}</code></pre>
+
+        <div class="flag-box">
+          <span class="flag-label">Flag</span>
+          g1ft{sh4r1ng_N_1s_n0t_c4r1ng_duhh}
+        </div>
+
+        <h2>Why this matters in practice</h2>
+        <p>Encrypting the same unpadded message under a shared RSA modulus with multiple exponents does not stack security—it gives an attacker algebraic leverage straight to small powers of the plaintext. Production systems should generate independent keypairs rather than sharing <code>n</code>, and always wrap short secrets with randomized padding such as RSA-OAEP (or use hybrid encryption with AEAD like AES-GCM / ChaCha20-Poly1305).</p>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="dual-backup-note">
+        <h2 id="dual-backup-note">Verification note</h2>
+        <p>Archived with the challenge files and standalone decoder script. Output and Bézout coefficients were verified locally with Python 3.</p>
+      </aside>

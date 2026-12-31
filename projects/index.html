@@ -3,29 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d141d">
   <title>Projects | Yuvraj Badgoti</title>
-  <meta name="description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
+  <meta name="description" content="Detailed technical write-ups of Yuvraj Badgoti&#x27;s public open-source security projects and sanitised private government deployments.">
+  <meta name="author" content="Yuvraj Badgoti">
   <meta property="og:title" content="Projects | Yuvraj Badgoti">
-  <meta property="og:description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
+  <meta property="og:description" content="Detailed technical write-ups of Yuvraj Badgoti&#x27;s public open-source security projects and sanitised private government deployments.">
   <meta property="og:site_name" content="Yuvraj Badgoti">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yuvrajbadgoti.github.io/projects/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://yuvrajbadgoti.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Yuvraj Badgoti">
-  <meta name="twitter:description" content="Public GitHub projects and private government security work by Yuvraj Badgoti.">
+  <meta name="twitter:description" content="Detailed technical write-ups of Yuvraj Badgoti&#x27;s public open-source security projects and sanitised private government deployments.">
+  <meta name="twitter:image" content="https://yuvrajbadgoti.github.io/og-card.png">
   <link rel="canonical" href="https://yuvrajbadgoti.github.io/projects/">
   <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Kristi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kristi&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yuvraj Badgoti", "url": "https://yuvrajbadgoti.github.io/", "jobTitle": "Security Researcher & M.Tech Student", "affiliation": {"@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Roorkee", "url": "https://www.iitr.ac.in/"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Anand International College of Engineering", "url": "https://anandice.ac.in/"}, "knowsAbout": ["AI Security", "Systems Security", "Threat Intelligence", "Reverse Engineering", "Applied Cryptography", "Malware Analysis", "Tor Anonymity Network"], "sameAs": ["https://github.com/yuvrajbadgoti", "https://www.linkedin.com/in/yuvrajbadgoti", "https://www.youtube.com/@yuvrajbadgoti", "https://medium.com/@yuvrajbadgoti", "https://twitter.com/crownprince0010", "https://ycfteam.in/"]}</script>
   <script>
     (function(){
       try {
-        var saved = localStorage.getItem("yb-theme");
-        if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-          document.documentElement.setAttribute("data-theme", "dark");
+        if (localStorage.getItem("yb-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f8fafc");
         }
       } catch (_) {}
     })();
@@ -46,56 +54,32 @@
             Research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="dropdown">
-            <li><a href="/research/">Interests</a></li>
+            <li><a href="/research/">Research profile</a></li>
+            <li><a href="/research/#directions">Current directions</a></li>
             <li><a href="/projects/">Projects</a></li>
-            <li><a href="/research/#publications">Publications</a></li>
+            <li><a href="/research/#publications">Publications &amp; notes</a></li>
           </ul>
         </div>
 
-        <a href="/experience/" class="nav-link">Experience</a>
-
-        <div class="nav-group" data-open="false">
-          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-            Lists <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="dropdown">
-            <li><a href="/achievements/#ctf">CTF results</a></li>
-            <li><a href="/blog/">CTF writeups</a></li>
-            <li><a href="/achievements/">Awards</a></li>
-            <li><a href="/achievements/#certifications">Certifications</a></li>
-          </ul>
-        </div>
-
-        <div class="nav-group" data-open="false">
-          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-            Videos <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <ul class="dropdown">
-            <li><a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPdLLi7CzLsvTO6Mqbs5Vh5" target="_blank" rel="noopener noreferrer">CTF walkthroughs <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-            <li><a href="https://www.youtube.com/playlist?list=PLw69rsTebAWPuiBdCJChfn7QjM9YT-s09" target="_blank" rel="noopener noreferrer">CEH exam review <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></li>
-          </ul>
-        </div>
-
+        <a href="/projects/" class="nav-link" aria-current="page">Projects</a>
         <a href="/blog/" class="nav-link">Writing</a>
+        <a href="/experience/" class="nav-link">Experience</a>
+        <a href="/achievements/" class="nav-link">Achievements</a>
         <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         </a>
-        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
         </a>
-        <a href="https://twitter.com/crownprince0010" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
-        </a>
-        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme" title="Toggle theme">
-          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
         <button type="button" class="icon-btn" id="search-open-btn" data-search-open aria-label="Search this site" title="Search (/)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
@@ -109,95 +93,119 @@
 
   <main id="main-content">
     <article class="narrow">
+      <p class="eyebrow">Engineering &amp; Prototypes</p>
       <h1 class="page-title">Projects</h1>
-      <p class="page-subtitle">Public repositories from <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> alongside private government security work.</p>
+      <p class="page-subtitle">Public open-source repositories on <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> alongside sanitised overviews of private government security deployments. Public vs. private status is labelled explicitly on every project.</p>
 
-      <div class="filter-bar" role="group" aria-label="Filter projects" data-filter-group="projects">
-        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="filter-btn" data-filter="web app" aria-pressed="false">Web App</button>
-        <button type="button" class="filter-btn" data-filter="threat intelligence" aria-pressed="false">Threat Intelligence</button>
-        <button type="button" class="filter-btn" data-filter="applied ai" aria-pressed="false">Applied AI</button>
-        <button type="button" class="filter-btn" data-filter="security utility" aria-pressed="false">Security Utility</button>
-        <button type="button" class="filter-btn" data-filter="utility" aria-pressed="false">Utility</button>
+      <div class="filter-panel" data-filter-group="projects">
+        <div class="filter-tabs" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="public" aria-pressed="false">Public</button>
+          <button type="button" class="filter-btn" data-filter="private" aria-pressed="false">Private Gov.</button>
+          <button type="button" class="filter-btn" data-filter="threat intelligence" aria-pressed="false">Threat Intelligence</button>
+          <button type="button" class="filter-btn" data-filter="applied ai" aria-pressed="false">Applied AI</button>
+          <button type="button" class="filter-btn" data-filter="web app" aria-pressed="false">Web App</button>
+          <button type="button" class="filter-btn" data-filter="security utility" aria-pressed="false">Security Utility</button>
+          <button type="button" class="filter-btn" data-filter="utility" aria-pressed="false">Utility</button>
+        </div>
+        <div class="filter-status-row">
+          <span data-filter-count="projects" aria-live="polite"></span>
+          <button type="button" class="filter-reset" data-filter-reset="projects" hidden>Reset filter</button>
+        </div>
       </div>
 
-      <div class="project-list">
-        <article class="project-card" data-filter-item="projects" data-categories="Web App">
-          <h3 class="project-card-title"><a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a></h3>
-          <p class="project-card-desc">Local-first tracker for daily habits, Sunday commitments, research topic backlogs, consistency heatmaps, evening journals, and progress analytics.</p>
-          <p class="project-card-meta mono-meta">Web App · TypeScript · React · Vite · IndexedDB · Firebase</p>
-          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a> <a href="https://github.com/yuvrajbadgoti/accountability-tracker-2027" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
-        </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Threat Intelligence">
-          <h3 class="project-card-title"><a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC</a></h3>
-          <p class="project-card-desc">Ardh Mahakumbh 2027 SOC platform for cyber threat monitoring and intelligence across phishing, fraud, and misinformation.</p>
-          <p class="project-card-meta mono-meta">Threat Intelligence · SOC · Python · FastAPI · React · OSINT · Local LLMs</p>
-        </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Applied AI">
-          <h3 class="project-card-title"><a href="/projects/narco-intel/">NARCO-INTEL</a></h3>
-          <p class="project-card-desc">Local AI-powered intelligence and early-warning platform designed for private government deployment.</p>
-          <p class="project-card-meta mono-meta">Applied AI · Python · PyTorch · NLP · Embeddings · Local LLMs</p>
-        </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Security Utility">
-          <h3 class="project-card-title"><a href="/projects/macchanger/">macchanger</a></h3>
-          <p class="project-card-desc">Minimal Python script that wraps ifconfig to toggle a Linux network interface and assign a custom MAC address.</p>
-          <p class="project-card-meta mono-meta">Security Utility · Python · Linux · Networking</p>
-          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/macchanger" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
-        </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Utility">
-          <h3 class="project-card-title"><a href="/projects/my-own-text-editor/">my-own-text-editor</a></h3>
-          <p class="project-card-desc">Lightweight desktop text editor (“My Own Writing Space”) built with Python and Tkinter.</p>
-          <p class="project-card-meta mono-meta">Utility · Python · Tkinter</p>
-          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/my-own-text-editor" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
-        </article>
-        <article class="project-card" data-filter-item="projects" data-categories="Applied AI">
-          <h3 class="project-card-title"><a href="/projects/simple-linear-regression/">Simple-Linear-Regression</a></h3>
-          <p class="project-card-desc">Introductory Jupyter notebook exploring simple linear regression fundamentals.</p>
-          <p class="project-card-meta mono-meta">Applied AI · Python · Jupyter Notebook</p>
-          <p style="margin:0.55rem 0 0;font-size:0.95rem;display:flex;flex-wrap:wrap;gap:0.35rem 1rem;"><a href="https://github.com/yuvrajbadgoti/Simple-Linear-Regression" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></p>
+      <div class="entry-list">
+        <article class="entry-item" data-filter-item="projects" data-categories="Threat Intelligence,Private">
+          <div class="entry-top">
+            <h3><a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC</a></h3>
+            <span class="badge badge-private">Private Deployment</span>
+          </div>
+          <p class="entry-desc">Sanitised overview of an Ardh Mahakumbh 2027 SOC platform designed for cyber threat monitoring across phishing, fraud, and misinformation.</p>
+          <div class="entry-meta"><span>2027</span><span>Python · FastAPI · React · OSINT · Local LLMs · SOC Workflows</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/kumbh-shield/">Technical write-up →</a></div>
+        </article>        <article class="entry-item" data-filter-item="projects" data-categories="Applied AI,Private">
+          <div class="entry-top">
+            <h3><a href="/projects/narco-intel/">NARCO-INTEL</a></h3>
+            <span class="badge badge-private">Private Deployment</span>
+          </div>
+          <p class="entry-desc">Sanitised overview of a local AI-powered intelligence and early-warning platform built with privacy-preserving NLP and semantic clustering.</p>
+          <div class="entry-meta"><span>2026–2027</span><span>Python · PyTorch · NLP · Embeddings · Local LLMs</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/narco-intel/">Technical write-up →</a></div>
+        </article>        <article class="entry-item" data-filter-item="projects" data-categories="Web App,Public">
+          <div class="entry-top">
+            <h3><a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a></h3>
+            <span class="badge badge-public">Public</span>
+          </div>
+          <p class="entry-desc">Local-first web app for daily research habits, Sunday commitments, topic backlogs, 365-day consistency heatmaps, evening journals, and optional Firebase sync.</p>
+          <div class="entry-meta"><span>2027</span><span>TypeScript · React · Vite · Tailwind CSS · IndexedDB · Firebase</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/accountability-tracker-2027/">Technical write-up →</a> <a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a> <a href="https://github.com/yuvrajbadgoti/accountability-tracker-2027" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></div>
+        </article>        <article class="entry-item" data-filter-item="projects" data-categories="Security Utility,Public">
+          <div class="entry-top">
+            <h3><a href="/projects/macchanger/">macchanger</a></h3>
+            <span class="badge badge-public">Public</span>
+          </div>
+          <p class="entry-desc">Minimal Python wrapper around ifconfig for safely resetting a Linux network interface and assigning a custom MAC address in controlled labs.</p>
+          <div class="entry-meta"><span>2023</span><span>Python · Linux · subprocess · Networking</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/macchanger/">Technical write-up →</a> <a href="https://github.com/yuvrajbadgoti/macchanger" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></div>
+        </article>        <article class="entry-item" data-filter-item="projects" data-categories="Utility,Public">
+          <div class="entry-top">
+            <h3><a href="/projects/my-own-text-editor/">my-own-text-editor</a></h3>
+            <span class="badge badge-public">Public</span>
+          </div>
+          <p class="entry-desc">Lightweight, zero-dependency desktop plain-text editor (“My Own Writing Space”) built with Python and Tkinter.</p>
+          <div class="entry-meta"><span>2023</span><span>Python · Tkinter · Desktop UI</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/my-own-text-editor/">Technical write-up →</a> <a href="https://github.com/yuvrajbadgoti/my-own-text-editor" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></div>
+        </article>        <article class="entry-item" data-filter-item="projects" data-categories="Applied AI,Public">
+          <div class="entry-top">
+            <h3><a href="/projects/simple-linear-regression/">Simple-Linear-Regression</a></h3>
+            <span class="badge badge-public">Public</span>
+          </div>
+          <p class="entry-desc">Introductory Jupyter notebook documenting simple linear regression fundamentals from undergraduate AI coursework.</p>
+          <div class="entry-meta"><span>2021</span><span>Python · Jupyter Notebook</span></div>
+          <div class="work-links" style="margin-top:0.65rem;"><a href="/projects/simple-linear-regression/">Technical write-up →</a> <a href="https://github.com/yuvrajbadgoti/Simple-Linear-Regression" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></div>
         </article>
       </div>
-      <p class="empty-state" data-filter-empty="projects" hidden>Nothing here yet for this filter.</p>
+      <p class="empty-state" data-filter-empty="projects" hidden>No projects match this filter.</p>
 
       <section class="sub-section">
-        <h2>Earlier public repositories</h2>
-        <p class="prose" style="margin-bottom:1.25rem;">Undergraduate C++ console applications kept on <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> for reference.</p>
-        <div class="writing-list">
-          <div class="writing-row">
-            <div class="writing-date">GitHub</div>
-            <div class="writing-content">
-              <h3><a href="https://github.com/yuvrajbadgoti/SueprMarket-Billing-App" target="_blank" rel="noopener noreferrer">SueprMarket-Billing-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
-              <p>C++ · file-based billing console app (co-authored)</p>
-            </div>
+        <h2>Earlier Public Repositories</h2>
+        <p class="prose" style="margin-bottom:1.1rem;">Undergraduate C++ console applications retained on <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a> for reference.</p>
+        <div class="entry-list">
+        <div class="entry-item">
+          <div class="entry-top">
+            <h3><a href="https://github.com/yuvrajbadgoti/SueprMarket-Billing-App" target="_blank" rel="noopener noreferrer">SueprMarket-Billing-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
+            <span class="badge badge-neutral">Archive</span>
           </div>
-          <div class="writing-row">
-            <div class="writing-date">GitHub</div>
-            <div class="writing-content">
-              <h3><a href="https://github.com/yuvrajbadgoti/Casino-Game-App" target="_blank" rel="noopener noreferrer">Casino-Game-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
-              <p>C++ · console casino game simulation (co-authored)</p>
-            </div>
+          <p class="entry-desc" style="margin-bottom:0;">C++ · file-based billing console application (co-authored)</p>
+        </div>
+        <div class="entry-item">
+          <div class="entry-top">
+            <h3><a href="https://github.com/yuvrajbadgoti/Casino-Game-App" target="_blank" rel="noopener noreferrer">Casino-Game-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
+            <span class="badge badge-neutral">Archive</span>
           </div>
-          <div class="writing-row">
-            <div class="writing-date">GitHub</div>
-            <div class="writing-content">
-              <h3><a href="https://github.com/yuvrajbadgoti/Doctor-s-Appointment-system" target="_blank" rel="noopener noreferrer">Doctor-s-Appointment-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
-              <p>C++ · appointment booking console app</p>
-            </div>
+          <p class="entry-desc" style="margin-bottom:0;">C++ · console casino game simulation (co-authored)</p>
+        </div>
+        <div class="entry-item">
+          <div class="entry-top">
+            <h3><a href="https://github.com/yuvrajbadgoti/Doctor-s-Appointment-system" target="_blank" rel="noopener noreferrer">Doctor-s-Appointment-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
+            <span class="badge badge-neutral">Archive</span>
           </div>
-          <div class="writing-row">
-            <div class="writing-date">GitHub</div>
-            <div class="writing-content">
-              <h3><a href="https://github.com/yuvrajbadgoti/Hotel-Management-system" target="_blank" rel="noopener noreferrer">Hotel-Management-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
-              <p>C++ · hotel management console app</p>
-            </div>
+          <p class="entry-desc" style="margin-bottom:0;">C++ · appointment booking console application</p>
+        </div>
+        <div class="entry-item">
+          <div class="entry-top">
+            <h3><a href="https://github.com/yuvrajbadgoti/Hotel-Management-system" target="_blank" rel="noopener noreferrer">Hotel-Management-system <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
+            <span class="badge badge-neutral">Archive</span>
           </div>
-          <div class="writing-row">
-            <div class="writing-date">GitHub</div>
-            <div class="writing-content">
-              <h3><a href="https://github.com/yuvrajbadgoti/Student-Database-Management-System-App" target="_blank" rel="noopener noreferrer">Student-Database-Management-System-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.65;">↗</span></a></h3>
-              <p>C++ · student database console app</p>
-            </div>
+          <p class="entry-desc" style="margin-bottom:0;">C++ · hotel management console application</p>
+        </div>
+        <div class="entry-item">
+          <div class="entry-top">
+            <h3><a href="https://github.com/yuvrajbadgoti/Student-Database-Management-System-App" target="_blank" rel="noopener noreferrer">Student-Database-Management-System-App <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
+            <span class="badge badge-neutral">Archive</span>
           </div>
+          <p class="entry-desc" style="margin-bottom:0;">C++ · student database console application</p>
+        </div>
         </div>
       </section>
     </article>
@@ -205,26 +213,32 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2027 Yuvraj Badgoti</span>
+      <span>© 2027 Yuvraj Badgoti · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
         <a href="/feed.xml">RSS</a>
-        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </footer>
 
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
     <div class="search-dialog-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
-      <input type="search" class="search-dialog-input" placeholder="Search projects, CTF writeups, Tor, crypto, iZOOlogic..." aria-label="Search query">
+      <input type="search" class="search-dialog-input" placeholder="Search projects, research, CTF writeups, advisories..." aria-label="Search query">
       <button type="button" class="search-dialog-close" data-search-close>Esc</button>
     </div>
     <ul class="search-results" role="list"></ul>
   </dialog>
 
+  <script src="/search-index.js" defer></script>
   <script src="/script.js" defer></script>
 </body>
 </html>
