@@ -3,7 +3,7 @@
   <channel>
     <title>Yuvraj Badgoti — Writing &amp; Research</title>
     <link>https://yuvrajbadgoti.github.io/</link>
-    <description>Published iZOOlogic threat intelligence investigations and security research notes by Yuvraj Badgoti.</description>
+    <description>Published iZOOlogic threat intelligence investigations, Medium articles, and security research notes by Yuvraj Badgoti.</description>
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -49,6 +49,13 @@
       <description>Investigates Molt Road, an underground marketplace trading bulk credentials, weaponised agent skills, exploits, and poisoned memory files targeting autonomous AI agents.</description>
     </item>
     <item>
+      <title>Finding The Real Origin IPs Hiding Behind CloudFlare or Tor</title>
+      <link>https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e</link>
+      <guid>https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e</guid>
+      <pubDate>Fri, 02 Jan 2026 00:00:00 +0000</pubDate>
+      <description>Practical methods for uncovering origin server IPs behind Cloudflare or Tor hidden services using SSL certificates, DNS history, HTTP headers, content IDs, Shodan favicon hashes, and SSH key fingerprinting.</description>
+    </item>
+    <item>
       <title>“CaptainSmok3r” (Threat Actor) — targeting Indian organisations; reported 150+ victims</title>
       <link>https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/</link>
       <guid>https://izoologic.com/cybersecurity/captainsmok3r-threat-actor-targeting-indian-organisations-reported-150-victims/</guid>
@@ -82,6 +89,13 @@
       <guid>https://izoologic.com/threat-advisory/phishing-campaign-delivers-android-banking-malware-for-fraudulent-transactions/</guid>
       <pubDate>Sun, 01 Sep 2024 00:00:00 +0000</pubDate>
       <description>Reports an iZOOlogic Red Team investigation into a fake reward-points phishing campaign distributing a spoofed banking APK that harvests card data and intercepts OTP SMS messages.</description>
+    </item>
+    <item>
+      <title>Running MySQL Inside a Container: A Guide to Testing with MySQL CLI and MySQL Workbench</title>
+      <link>https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7</link>
+      <guid>https://medium.com/@yuvrajbadgoti/running-mysql-inside-a-container-a-guide-to-testing-with-mysql-cli-and-mysql-workbench-57aa96624ec7</guid>
+      <pubDate>Thu, 17 Aug 2023 00:00:00 +0000</pubDate>
+      <description>Step-by-step Docker guide covering containerised MySQL setup, creating a sample database via CLI, and connecting and querying from MySQL Workbench.</description>
     </item>
   </channel>
 </rss>
