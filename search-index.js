@@ -108,6 +108,13 @@ window.SITE_SEARCH_INDEX = [
     "text": "Introductory Jupyter notebook documenting simple linear regression fundamentals from undergraduate AI coursework. Python Jupyter Notebook Applied AI Public 2021"
   },
   {
+    "title": "TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough",
+    "type": "Walkthrough",
+    "url": "/blog/tryhackme-operating-systems-introduction/",
+    "external": false,
+    "text": "Hands-on walkthrough of TryHackMe’s Operating Systems: Introduction room covering Kernel vs. User Space, OS responsibilities, Linux system/memory enumeration, filesystem hierarchy, and retrieving the room flag. Operating Systems · Linux · TryHackMe Systems Security CTF Writeups Research Notes 2027"
+  },
+  {
     "title": "A Structural and Temporal Analysis of the Tor Relay Network",
     "type": "Technical Article",
     "url": "/blog/tor-relay-network-analysis/",

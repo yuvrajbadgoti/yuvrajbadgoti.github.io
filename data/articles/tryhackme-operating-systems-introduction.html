@@ -1,0 +1,157 @@
+      <div class="prose article-prose">
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-01.png" alt="TryHackMe room banner for Operating Systems: Introduction — Explore the basics of operating systems and the core features that power your computer." width="1294" height="236" decoding="async">
+          <figcaption>Fig. 1 — TryHackMe room: <a href="https://tryhackme.com/room/operatingsystemsintroduction" target="_blank" rel="noopener noreferrer">Operating Systems: Introduction ↗</a> (Beginner · 45 min).</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="https://tryhackme.com/room/operatingsystemsintroduction" class="download-pill" target="_blank" rel="noopener noreferrer">Open Room on TryHackMe ↗</a>
+          <a href="https://tryhackme.com/p/CROWNPRINCE" class="download-pill" target="_blank" rel="noopener noreferrer">Profile: CROWNPRINCE ↗</a>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>I completed the <a href="https://tryhackme.com/room/operatingsystemsintroduction" target="_blank" rel="noopener noreferrer">TryHackMe Operating Systems: Introduction</a> room to revisit core operating system concepts, internal responsibilities, and hands-on Linux system inspection.</p>
+        <p>An operating system sits behind every desktop, server, and mobile device—whether Windows, Linux, macOS, or Android. Understanding what happens beneath the surface matters directly in cybersecurity because processes, memory, filesystems, permissions, and privileges are all enforced by the OS.</p>
+
+        <h2>Task 1 – Introduction</h2>
+        <p>An <strong>Operating System (OS)</strong> is system software that manages computer hardware and provides an execution environment for applications, acting as an intermediary between users, software, and underlying hardware.</p>
+        <p>Common operating systems include:</p>
+        <ul>
+          <li>Windows</li>
+          <li>Linux</li>
+          <li>macOS</li>
+          <li>Android</li>
+          <li>iOS</li>
+        </ul>
+
+        <h2>Task 2 – The Invisible Manager</h2>
+        <p>This task explores the core responsibilities of an operating system alongside basic system enumeration on Linux.</p>
+
+        <h3>1. Kernel Space and User Space</h3>
+        <p>A fundamental boundary in operating system architecture separates <strong>Kernel Space</strong> from <strong>User Space</strong>:</p>
+        <ul>
+          <li><strong>Kernel Space</strong> is the privileged execution environment where the OS kernel runs, with direct access to hardware, memory management, process scheduling, and device drivers.</li>
+          <li><strong>User Space</strong> is where ordinary applications execute with restricted privileges, requesting protected OS services through system calls.</li>
+        </ul>
+        <p>This separation prevents regular applications from directly reading or corrupting sensitive kernel resources.</p>
+
+        <h3>2. Operating System Responsibilities</h3>
+        <ul>
+          <li>Process management</li>
+          <li>Memory management</li>
+          <li>File system management</li>
+          <li>Device management</li>
+          <li>User management (accounts, authentication, and permissions)</li>
+          <li>Security and access control</li>
+        </ul>
+
+        <h3>3. Investigating the Operating System Version</h3>
+        <p>On Linux, distribution and release details can be inspected using either <code>/etc/os-release</code> or <code>lsb_release -a</code>:</p>
+        <pre><code>cat /etc/os-release
+lsb_release -a</code></pre>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-02.png" alt="Terminal output of cat /etc/os-release and lsb_release -a showing Ubuntu 24.04.1 LTS (Noble Numbat)." width="868" height="477" loading="lazy" decoding="async">
+          <figcaption>Fig. 2 — Output of <code>cat /etc/os-release</code> and <code>lsb_release -a</code> identifying Ubuntu 24.04.1 LTS (Noble Numbat).</figcaption>
+        </figure>
+
+        <h3>4. Investigating Available Memory</h3>
+        <p>To check RAM and swap usage in a human-readable format (MiB / GiB), run <code>free -h</code>:</p>
+        <pre><code>free -h</code></pre>
+        <p>Understanding memory allocation helps when diagnosing performance bottlenecks, resource exhaustion, and memory-related security vulnerabilities.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-03.png" alt="Terminal output of free -h showing 1.9Gi total memory, 1.1Gi used, 150Mi free, 859Mi available, and 1.0Gi swap." width="842" height="117" loading="lazy" decoding="async">
+          <figcaption>Fig. 3 — Memory inspection via <code>free -h</code> showing <code>1.9Gi</code> total RAM and <code>1.0Gi</code> swap.</figcaption>
+        </figure>
+
+        <h3>Task 2 – Room Questions &amp; Checks</h3>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-04.png" alt="TryHackMe multiple-choice answers confirming Kernel Space has unrestricted hardware access and User Management manages accounts, authentication, and permissions." width="879" height="516" loading="lazy" decoding="async">
+          <figcaption>Fig. 4 — Conceptual checks confirming <strong>Kernel Space</strong> and <strong>User Management</strong>.</figcaption>
+        </figure>
+
+        <p>Opening <em>About This Computer</em> (System Monitor → System tab) confirms the Ubuntu MATE desktop version running on the lab machine (<strong>MATE 1.26.2</strong>):</p>
+        <figure class="article-figure is-compact">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-05.png" alt="Ubuntu MATE System Monitor overview showing Ubuntu Release 24.04.1 LTS, Kernel Linux 6.8.0-1016-aws x86_64, MATE 1.26.2 highlighted, and Memory 1.9 GiB." width="563" height="502" loading="lazy" decoding="async">
+          <figcaption>Fig. 5 — System Monitor overview showing <code>MATE 1.26.2</code>, kernel <code>6.8.0-1016-aws</code>, and <code>1.9 GiB</code> memory.</figcaption>
+        </figure>
+
+        <p>Checking the Hardware section (and cross-checking with <code>free -h</code>) confirms <strong>1.9 GiB</strong> of allocated memory:</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-06.png" alt="Terminal output of free -h highlighting 1.9Gi total memory allocated to the TryHackMe lab machine." width="845" height="98" loading="lazy" decoding="async">
+          <figcaption>Fig. 6 — Total memory allocated to the machine highlighted as <code>1.9Gi</code>.</figcaption>
+        </figure>
+
+        <h2>Task 3 – OS Interaction and Landscape</h2>
+        <p>This task shifts from conceptual definitions to exploring the Linux filesystem directly from the terminal.</p>
+
+        <h3>1. Understanding the Linux Filesystem</h3>
+        <p>Unlike Windows—which assigns drive letters such as <code>C:</code> and <code>D:</code>—Linux organises its directory hierarchy under a single root directory (<code>/</code>):</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Directory</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/</code></td><td>Root of the filesystem</td></tr>
+              <tr><td><code>/home</code></td><td>User home directories</td></tr>
+              <tr><td><code>/root</code></td><td>Root user’s home directory</td></tr>
+              <tr><td><code>/etc</code></td><td>System configuration files</td></tr>
+              <tr><td><code>/var</code></td><td>Variable data and logs</td></tr>
+              <tr><td><code>/tmp</code></td><td>Temporary files</td></tr>
+              <tr><td><code>/dev</code></td><td>Device files</td></tr>
+              <tr><td><code>/bin</code></td><td>Essential user commands</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Investigating the Root Filesystem</h3>
+        <p>To identify the filesystem type backing <code>/dev/root</code> (<code>ext4</code>), I used <code>df -T</code> alongside <code>lsblk -f</code> for block-device details:</p>
+        <pre><code>df -T
+lsblk -f</code></pre>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-07.png" alt="Terminal output of df -T showing /dev/root mounted on / with filesystem type ext4, followed by lsblk -f." width="962" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 7 — <code>df -T</code> confirming <code>/dev/root</code> uses the <code>ext4</code> filesystem mounted on <code>/</code>.</figcaption>
+        </figure>
+
+        <h3>3. Exploring the Home Directory</h3>
+        <p>Listing <code>/home</code> with <code>ls -la /home</code> reveals all regular user directories (including hidden entries):</p>
+        <pre><code>ls -la /home</code></pre>
+        <figure class="article-figure is-compact">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-08.png" alt="Terminal output of ls -la /home showing directories for alex, guest, and ubuntu." width="558" height="184" loading="lazy" decoding="async">
+          <figcaption>Fig. 8 — User home directories found in <code>/home</code>: <code>alex</code>, <code>guest</code>, and <code>ubuntu</code>.</figcaption>
+        </figure>
+
+        <h3>4. Investigating User Files</h3>
+        <p>Navigating into <code>/home/alex/Documents</code>, listing directory contents, and reading <code>note.txt</code> yields the room flag:</p>
+        <pre><code>cd /home/alex/Documents
+ls -la
+cat note.txt</code></pre>
+        <figure class="article-figure is-compact">
+          <img src="/blog/tryhackme-operating-systems-introduction/step-09.png" alt="Terminal output of cat note.txt inside /home/alex/Documents revealing THM{new_pc_for_free!}." width="573" height="236" loading="lazy" decoding="async">
+          <figcaption>Fig. 9 — Inspecting <code>/home/alex/Documents/note.txt</code> to retrieve the challenge flag.</figcaption>
+        </figure>
+
+        <div class="flag-box">
+          <span class="flag-label">Flag</span>
+          THM{new_pc_for_free!}
+        </div>
+
+        <h2>Task 4 – Conclusion &amp; Why This Matters in Cybersecurity</h2>
+        <p>Operating system fundamentals underpin real-world vulnerability research and systems security work:</p>
+        <ul>
+          <li><strong>Process management</strong> aids in investigating suspicious execution and runtime behaviour.</li>
+          <li><strong>Memory management</strong> builds the intuition needed for studying memory corruption vulnerabilities.</li>
+          <li><strong>Filesystem structure</strong> supports system enumeration, log review, and digital forensics.</li>
+          <li><strong>User permissions</strong> clarify privilege boundaries and local privilege-escalation paths.</li>
+          <li><strong>Kernel architecture</strong> frames how kernel-space bugs differ from user-space failures.</li>
+        </ul>
+        <p>Rather than stopping at definitions, stepping through a live Linux environment connects OS internals directly to later topics such as Linux privilege escalation, kernel security, reverse engineering, and malware analysis.</p>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="thm-os-note">
+        <h2 id="thm-os-note">Room &amp; Source Note</h2>
+        <p>Practical learning walkthrough for the beginner <a href="https://tryhackme.com/room/operatingsystemsintroduction" target="_blank" rel="noopener noreferrer">TryHackMe Operating Systems: Introduction</a> room, documented from hands-on lab screenshots taken on January 1, 2027.</p>
+      </aside>

@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough</title>
+      <link>https://yuvrajbadgoti.github.io/blog/tryhackme-operating-systems-introduction/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/tryhackme-operating-systems-introduction/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Hands-on walkthrough of TryHackMe’s Operating Systems: Introduction room covering Kernel vs. User Space, OS responsibilities, Linux system/memory enumeration, filesystem hierarchy, and retrieving the room flag.</description>
+    </item>
+    <item>
       <title>A Structural and Temporal Analysis of the Tor Relay Network</title>
       <link>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</link>
       <guid>https://yuvrajbadgoti.github.io/blog/tor-relay-network-analysis/</guid>

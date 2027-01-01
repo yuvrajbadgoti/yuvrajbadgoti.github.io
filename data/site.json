@@ -588,6 +588,28 @@
   ],
   "writing": [
     {
+      "title": "TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough",
+      "slug": "tryhackme-operating-systems-introduction",
+      "kind": "Walkthrough",
+      "source": "Site",
+      "date": "2027-01-01",
+      "year": "2027",
+      "display_date": "1 Jan 2027",
+      "pub_date": "Fri, 01 Jan 2027 00:00:00 +0000",
+      "read_time": "6 min read",
+      "topic": "Operating Systems · Linux · TryHackMe",
+      "categories": [
+        "Systems Security",
+        "CTF Writeups",
+        "Research Notes"
+      ],
+      "url": "/blog/tryhackme-operating-systems-introduction/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/tryhackme-operating-systems-introduction/",
+      "external": false,
+      "featured": false,
+      "summary": "Hands-on walkthrough of TryHackMe’s Operating Systems: Introduction room covering Kernel vs. User Space, OS responsibilities, Linux system/memory enumeration, filesystem hierarchy, and retrieving the room flag."
+    },
+    {
       "title": "A Structural and Temporal Analysis of the Tor Relay Network",
       "slug": "tor-relay-network-analysis",
       "kind": "Technical Article",
@@ -1138,6 +1160,13 @@
     }
   ],
   "news": [
+    {
+      "date": "Jan 2027",
+      "title": "Published TryHackMe: Operating Systems Introduction walkthrough",
+      "body": "Documented a screenshot-guided walkthrough of TryHackMe’s Operating Systems: Introduction room covering kernel/user space, Linux system inspection, and filesystem basics.",
+      "link_label": "Read walkthrough",
+      "link_url": "/blog/tryhackme-operating-systems-introduction/"
+    },
     {
       "date": "Dec 2026",
       "title": "Published Tor relay analysis & three verified CTF writeups",
