@@ -109,14 +109,7 @@ def person_jsonld():
             "Malware Analysis",
             "Tor Anonymity Network",
         ],
-        "sameAs": [
-            LINKS["github"],
-            LINKS["linkedin"],
-            LINKS["youtube"],
-            LINKS["medium"],
-            LINKS["x"],
-            LINKS["ycf"],
-        ],
+        "sameAs": list(dict.fromkeys([pr["url"] for pr in DATA.get("profiles", [])] + [LINKS["ycf"]])),
     }
 
 
@@ -650,11 +643,7 @@ def build_about():
         </div>
         <dl class="pairs-list">
           <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a><button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}">Copy</button></dd></div>
-          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">Medium</dt><dd class="pair-value"><a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010 {ICONS['ext']}</a></dd></div>
+          {"".join(f'<div class="pair-row"><dt class="pair-key">{esc(pr["name"])}</dt><dd class="pair-value"><a href="{esc(pr["url"])}" target="_blank" rel="noopener noreferrer">{esc(pr["handle"])} {ICONS["ext"]}</a> <span style="color:var(--ink-subtle);font-size:0.86rem;">· {esc(pr["note"])}</span></dd></div>' for pr in DATA.get("profiles", []))}
         </dl>
       </section>
     </article>"""
@@ -681,7 +670,7 @@ def build_contact():
         <ul class="bullet-list" style="font-size:1rem;">
           <li><strong>PhD 2028 &amp; academic collaborations:</strong> <a href="/blog/?cat=ai+security">AI security</a>, <a href="/research/#agent-ecosystems">LLM/agent robustness</a>, <a href="/blog/?cat=systems+security">systems security</a>, <a href="/blog/?cat=reverse+engineering">binary analysis</a>, or <a href="/research/#provenance-aware-cti">threat intelligence provenance</a>.</li>
           <li><strong>Research &amp; security engineering roles:</strong> threat research, <a href="/blog/?cat=malware+analysis">malware analysis</a>, detection engineering, <a href="/blog/?cat=reverse+engineering">reverse engineering</a>, or <a href="/projects/kumbh-shield/">applied AI security</a>.</li>
-          <li><strong>Open-source &amp; technical consulting:</strong> tooling collaboration on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>, security reviews, or sanitised prototype discussions.</li>
+          <li><strong>Open-source &amp; technical consulting:</strong> tooling collaboration on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>, security reviews, or <a href="{esc(LINKS['topmate'])}" target="_blank" rel="noopener noreferrer">1:1 mentoring on Topmate</a>.</li>
           <li><strong>Talks, workshops &amp; CTFs:</strong> university sessions, <a href="/blog/?cat=ctf+writeups">crypto/RE challenge write-ups</a>, or collaborating with <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>.</li>
         </ul>
       </section>
@@ -690,12 +679,8 @@ def build_contact():
         <h2>Profiles &amp; Links</h2>
         <dl class="pairs-list">
           <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a><button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}">Copy</button></dd></div>
-          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a> · <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF playlist</a> · <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH playlist</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">Medium</dt><dd class="pair-value"><a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YCF Team</dt><dd class="pair-value"><a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">ycfteam.in {ICONS['ext']}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010 {ICONS['ext']}</a></dd></div>
+          {"".join(f'<div class="pair-row"><dt class="pair-key">{esc(pr["name"])}</dt><dd class="pair-value"><a href="{esc(pr["url"])}" target="_blank" rel="noopener noreferrer">{esc(pr["handle"])} {ICONS["ext"]}</a> <span style="color:var(--ink-subtle);font-size:0.86rem;">· {esc(pr["note"])}</span></dd></div>' for pr in DATA.get("profiles", []))}
+          <div class="pair-row"><dt class="pair-key">YouTube Playlists</dt><dd class="pair-value"><a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF walkthroughs {ICONS['ext']}</a> · <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH exam review {ICONS['ext']}</a></dd></div>
           <div class="pair-row"><dt class="pair-key">RSS Feed</dt><dd class="pair-value"><a href="/feed.xml">yuvrajbadgoti.github.io/feed.xml</a></dd></div>
         </dl>
       </section>
@@ -718,6 +703,7 @@ def build_experience():
             ("archived on the Writing page.", 'archived on the <a href="/blog/?source=izoologic">iZOOlogic advisories archive →</a>.'),
             ("MITRE ATT&CK.", '<a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a>.'),
             ("DRDO.", '<a href="https://www.drdo.gov.in/" target="_blank" rel="noopener noreferrer">DRDO</a>.'),
+            ("ycfteam.in/team", f'<a href="{LINKS["ycf_team_roster"]}" target="_blank" rel="noopener noreferrer">ycfteam.in/team</a>'),
             ("cryptography and reverse engineering CTF writeups", '<a href="/blog/?cat=ctf+writeups">cryptography and reverse engineering CTF write-ups</a>'),
             ("CTF walkthroughs", f'<a href="{LINKS["playlist_ctf"]}" target="_blank" rel="noopener noreferrer">CTF walkthroughs</a>'),
             ("CEH preparation", f'<a href="{LINKS["playlist_ceh"]}" target="_blank" rel="noopener noreferrer">CEH preparation</a>'),
@@ -1185,9 +1171,11 @@ def build_achievements():
       <section id="leadership" class="sub-section">
         <h2>Community Leadership</h2>
         <ul class="bullet-list" style="font-size:0.98rem;">
-          <li><strong>Founder &amp; Team Lead, <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>:</strong> Built and mentored one of Rajasthan’s active Capture The Flag teams.</li>
+          <li><strong>Founder &amp; Team Lead, <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>:</strong> Built and mentored one of Rajasthan’s active Capture The Flag teams (<a href="{esc(LINKS['ycf_team_roster'])}" target="_blank" rel="noopener noreferrer">listed as CROWNPRINCE</a>).</li>
           <li><strong>Organiser, YCTF:</strong> Coordinated a national cybersecurity CTF contest with more than 500 participants.</li>
+          <li><strong>Mentor, <a href="{esc(LINKS['topmate'])}" target="_blank" rel="noopener noreferrer">Topmate</a>:</strong> Offers 1:1 cybersecurity career guidance and beginner ethical-hacking mentoring sessions.</li>
           <li><strong>Educator, <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>:</strong> Publishes walkthroughs on <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF challenges</a>, <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH exam review</a>, malware analysis, and penetration testing.</li>
+          <li><strong>Bug bounty &amp; researcher profiles:</strong> <a href="{esc(LINKS['comolho'])}" target="_blank" rel="noopener noreferrer">Com Olho (Top 10%)</a> · <a href="{esc(LINKS['hackerone'])}" target="_blank" rel="noopener noreferrer">HackerOne (crownprince010)</a>.</li>
         </ul>
       </section>
 
@@ -1423,6 +1411,14 @@ def build_search_index():
             "url": r["url"],
             "external": True,
             "text": r["desc"],
+        })
+    for pr in DATA.get("profiles", []):
+        entries.append({
+            "title": f"{pr['name']} — {pr['handle']}",
+            "type": "Profile",
+            "url": pr["url"],
+            "external": True,
+            "text": f"{pr['name']} {pr['handle']} {pr['note']} profile link",
         })
     js = "window.SITE_SEARCH_INDEX = " + json.dumps(entries, ensure_ascii=False, indent=2) + ";\n"
     write_file("search-index.js", js)

@@ -260,5 +260,68 @@ window.SITE_SEARCH_INDEX = [
     "url": "https://github.com/yuvrajbadgoti/Student-Database-Management-System-App",
     "external": true,
     "text": "C++ · student database console application"
+  },
+  {
+    "title": "GitHub — github.com/yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://github.com/yuvrajbadgoti",
+    "external": true,
+    "text": "GitHub github.com/yuvrajbadgoti Open-source projects & code profile link"
+  },
+  {
+    "title": "LinkedIn — linkedin.com/in/yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://www.linkedin.com/in/yuvrajbadgoti",
+    "external": true,
+    "text": "LinkedIn linkedin.com/in/yuvrajbadgoti Professional profile profile link"
+  },
+  {
+    "title": "YouTube — @yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://www.youtube.com/@yuvrajbadgoti",
+    "external": true,
+    "text": "YouTube @yuvrajbadgoti CTF & CEH walkthroughs profile link"
+  },
+  {
+    "title": "Medium — @yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://medium.com/@yuvrajbadgoti",
+    "external": true,
+    "text": "Medium @yuvrajbadgoti Technical guides & notes profile link"
+  },
+  {
+    "title": "HackerOne — crownprince010",
+    "type": "Profile",
+    "url": "https://hackerone.com/crownprince010",
+    "external": true,
+    "text": "HackerOne crownprince010 Joined Dec 2020 profile link"
+  },
+  {
+    "title": "Com Olho — yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://cyber.comolho.com/researcher/profile/yuvrajbadgoti/",
+    "external": true,
+    "text": "Com Olho yuvrajbadgoti Security researcher profile · Top 10% profile link"
+  },
+  {
+    "title": "Topmate — topmate.io/yuvrajbadgoti",
+    "type": "Profile",
+    "url": "https://topmate.io/yuvrajbadgoti",
+    "external": true,
+    "text": "Topmate topmate.io/yuvrajbadgoti 1:1 cybersecurity mentoring profile link"
+  },
+  {
+    "title": "YCF Team — CROWNPRINCE (ycfteam.in/team)",
+    "type": "Profile",
+    "url": "https://ycfteam.in/team",
+    "external": true,
+    "text": "YCF Team CROWNPRINCE (ycfteam.in/team) Founder & core member profile link"
+  },
+  {
+    "title": "X — @crownprince0010",
+    "type": "Profile",
+    "url": "https://twitter.com/crownprince0010",
+    "external": true,
+    "text": "X @crownprince0010 Updates & threads profile link"
   }
 ];

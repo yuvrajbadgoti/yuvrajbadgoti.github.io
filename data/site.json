@@ -20,7 +20,11 @@
       "ycf": "https://ycfteam.in/",
       "iitr": "https://www.iitr.ac.in/",
       "izoologic": "https://izoologic.com/",
-      "anand_ice": "https://anandice.ac.in/"
+      "anand_ice": "https://anandice.ac.in/",
+      "ycf_team_roster": "https://ycfteam.in/team",
+      "hackerone": "https://hackerone.com/crownprince010",
+      "topmate": "https://topmate.io/yuvrajbadgoti",
+      "comolho": "https://cyber.comolho.com/researcher/profile/yuvrajbadgoti/"
     }
   },
   "research_focus": [
@@ -1017,7 +1021,7 @@
       "org": "YCF Team",
       "url": "https://ycfteam.in/",
       "bullets": [
-        "Founded and lead one of the most active Capture The Flag teams in Rajasthan.",
+        "Founded and lead one of the most active Capture The Flag teams in Rajasthan (listed as CROWNPRINCE on ycfteam.in/team).",
         "Organised YCTF, a national cybersecurity contest with more than 500 participants.",
         "Mentor teammates and publish cryptography and reverse engineering CTF writeups with standalone Python solvers."
       ]
@@ -1060,7 +1064,7 @@
       "rank": "14th",
       "event": "IIT Bombay 2023",
       "detail": "Final round",
-      "url": "https://www.iitb.ac.in/",
+      "url": "https://trustlab.iitb.ac.in/event/capture-the-flag-2023-national-edition",
       "org_url": "https://www.iitb.ac.in/"
     },
     {
@@ -1167,6 +1171,62 @@
       "body": "Recognised for product and prototype presentation at Shodhprayas 2025.",
       "link_label": "Achievements",
       "link_url": "/achievements/"
+    }
+  ],
+  "profiles": [
+    {
+      "name": "GitHub",
+      "handle": "github.com/yuvrajbadgoti",
+      "url": "https://github.com/yuvrajbadgoti",
+      "note": "Open-source projects & code"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "linkedin.com/in/yuvrajbadgoti",
+      "url": "https://www.linkedin.com/in/yuvrajbadgoti",
+      "note": "Professional profile"
+    },
+    {
+      "name": "YouTube",
+      "handle": "@yuvrajbadgoti",
+      "url": "https://www.youtube.com/@yuvrajbadgoti",
+      "note": "CTF & CEH walkthroughs"
+    },
+    {
+      "name": "Medium",
+      "handle": "@yuvrajbadgoti",
+      "url": "https://medium.com/@yuvrajbadgoti",
+      "note": "Technical guides & notes"
+    },
+    {
+      "name": "HackerOne",
+      "handle": "crownprince010",
+      "url": "https://hackerone.com/crownprince010",
+      "note": "Joined Dec 2020"
+    },
+    {
+      "name": "Com Olho",
+      "handle": "yuvrajbadgoti",
+      "url": "https://cyber.comolho.com/researcher/profile/yuvrajbadgoti/",
+      "note": "Security researcher profile · Top 10%"
+    },
+    {
+      "name": "Topmate",
+      "handle": "topmate.io/yuvrajbadgoti",
+      "url": "https://topmate.io/yuvrajbadgoti",
+      "note": "1:1 cybersecurity mentoring"
+    },
+    {
+      "name": "YCF Team",
+      "handle": "CROWNPRINCE (ycfteam.in/team)",
+      "url": "https://ycfteam.in/team",
+      "note": "Founder & core member"
+    },
+    {
+      "name": "X",
+      "handle": "@crownprince0010",
+      "url": "https://twitter.com/crownprince0010",
+      "note": "Updates & threads"
     }
   ]
 }
