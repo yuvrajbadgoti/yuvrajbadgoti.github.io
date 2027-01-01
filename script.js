@@ -301,10 +301,14 @@
     graphSvg.appendChild(edgeGroup);
 
     let selectedId = null;
+    let activeEdgeType = null;
+    const legendBtns = Array.from(document.querySelectorAll("[data-stix-edge-type]"));
     const nodeGroup = el("g", { class: "stix-nodes" });
     const nodeEls = new Map();
 
     function updateSelection(id) {
+      activeEdgeType = null;
+      legendBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
       selectedId = selectedId === id ? null : id;
 
       if (!selectedId) {
@@ -340,6 +344,41 @@
       graphCaption.textContent = nodeMap.get(selectedId).desc;
     }
 
+    function updateEdgeType(type) {
+      selectedId = null;
+      activeEdgeType = activeEdgeType === type ? null : type;
+      nodeEls.forEach((g) => {
+        g.classList.remove("is-active", "is-dimmed");
+        g.setAttribute("aria-pressed", "false");
+      });
+      legendBtns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-stix-edge-type") === activeEdgeType))
+      );
+
+      if (!activeEdgeType) {
+        edgeEls.forEach(({ el: line }) => line.classList.remove("is-dimmed", "is-active"));
+        graphCaption.textContent = defaultCaption;
+        return;
+      }
+
+      const labels = {
+        uses: "Relationship: uses — actors, campaigns, and malware rely on attack patterns, infrastructure, or tools.",
+        targets: "Relationship: targets — adversaries, campaigns, patterns, and malware target identities and vulnerabilities.",
+        indicates: "Relationship: indicates — observable indicators provide evidence pointing to actors, campaigns, malware, or infrastructure.",
+        other: "Relationship: attributed-to — campaigns link back to underlying threat actors."
+      };
+      edgeEls.forEach(({ edge, el: line }) => {
+        const match = edge.type === activeEdgeType;
+        line.classList.toggle("is-active", match);
+        line.classList.toggle("is-dimmed", !match);
+      });
+      graphCaption.textContent = labels[activeEdgeType] || defaultCaption;
+    }
+
+    legendBtns.forEach((btn) => {
+      btn.addEventListener("click", () => updateEdgeType(btn.getAttribute("data-stix-edge-type")));
+    });
+
     nodes.forEach((n) => {
       const g = el("g", {
         class: "stix-node",
@@ -373,8 +412,10 @@
   }
 
   /* --------------------------------------------------------------------------
-   * 5. Multi-Facet Filters (Category + Year + Source + Search + Count + Reset)
+   * 5. Multi-Facet Filters with URL Query Parameter Hydration & Sync
    * -------------------------------------------------------------------------- */
+  const urlParams = new URLSearchParams(window.location.search);
+
   document.querySelectorAll("[data-filter-group]").forEach((group) => {
     const groupName = group.getAttribute("data-filter-group");
     const buttons = Array.from(group.querySelectorAll("[data-filter]"));
@@ -386,12 +427,43 @@
     const yearEl = document.querySelector(`[data-filter-year="${groupName}"]`);
     const sourceEl = document.querySelector(`[data-filter-source="${groupName}"]`);
 
-    let activeCategory = "all";
-    let activeYear = "all";
-    let activeSource = "all";
-    let searchTerm = "";
+    let activeCategory = (urlParams.get("cat") || "all").trim().toLowerCase();
+    let activeYear = (urlParams.get("year") || "all").trim().toLowerCase();
+    let activeSource = (urlParams.get("source") || "all").trim().toLowerCase();
+    let searchTerm = (urlParams.get("q") || "").trim().toLowerCase();
 
-    function applyFilter() {
+    // Hydrate UI controls from URL parameters
+    const hasCatBtn = buttons.some((b) => (b.getAttribute("data-filter") || "").toLowerCase() === activeCategory);
+    if (!hasCatBtn) activeCategory = "all";
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-filter") || "").toLowerCase() === activeCategory))
+    );
+    if (searchEl && searchTerm) searchEl.value = urlParams.get("q") || "";
+    if (yearEl && Array.from(yearEl.options).some((o) => o.value.toLowerCase() === activeYear)) {
+      yearEl.value = activeYear;
+    } else {
+      activeYear = "all";
+    }
+    if (sourceEl && Array.from(sourceEl.options).some((o) => o.value.toLowerCase() === activeSource)) {
+      sourceEl.value = activeSource;
+    } else {
+      activeSource = "all";
+    }
+
+    function syncUrl() {
+      try {
+        const p = new URLSearchParams();
+        if (activeCategory !== "all") p.set("cat", activeCategory);
+        if (activeYear !== "all") p.set("year", activeYear);
+        if (activeSource !== "all") p.set("source", activeSource);
+        if (searchTerm) p.set("q", searchTerm);
+        const qs = p.toString();
+        const nextUrl = window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash;
+        window.history.replaceState(null, "", nextUrl);
+      } catch (_) {}
+    }
+
+    function applyFilter(updateUrl) {
       let visibleCount = 0;
       items.forEach((item) => {
         const cats = (item.getAttribute("data-categories") || "")
@@ -423,32 +495,33 @@
           searchTerm.length > 0;
         resetEl.hidden = !isFiltered;
       }
+      if (updateUrl) syncUrl();
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         activeCategory = (btn.getAttribute("data-filter") || "all").toLowerCase();
         buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        applyFilter();
+        applyFilter(true);
       });
     });
 
     if (searchEl) {
       searchEl.addEventListener("input", () => {
         searchTerm = searchEl.value.trim().toLowerCase();
-        applyFilter();
+        applyFilter(true);
       });
     }
     if (yearEl) {
       yearEl.addEventListener("change", () => {
         activeYear = (yearEl.value || "all").toLowerCase();
-        applyFilter();
+        applyFilter(true);
       });
     }
     if (sourceEl) {
       sourceEl.addEventListener("change", () => {
         activeSource = (sourceEl.value || "all").toLowerCase();
-        applyFilter();
+        applyFilter(true);
       });
     }
     if (resetEl) {
@@ -463,15 +536,56 @@
         if (searchEl) searchEl.value = "";
         if (yearEl) yearEl.value = "all";
         if (sourceEl) sourceEl.value = "all";
-        applyFilter();
+        applyFilter(true);
       });
     }
 
-    applyFilter();
+    applyFilter(false);
   });
 
   /* --------------------------------------------------------------------------
-   * 6. Back-to-Top Control
+   * 6. Full-Card Click Delegation (respects native links, selection & modifiers)
+   * -------------------------------------------------------------------------- */
+  document.querySelectorAll("[data-card-href]").forEach((card) => {
+    card.classList.add("is-clickable-row");
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, summary, input, select, details")) return;
+      const sel = window.getSelection();
+      if (sel && sel.toString().trim().length > 0) return;
+      const href = card.getAttribute("data-card-href");
+      const ext = card.getAttribute("data-card-external") === "true";
+      if (!href) return;
+      if (ext || e.metaKey || e.ctrlKey) {
+        window.open(href, "_blank", "noopener,noreferrer");
+      } else {
+        window.location.href = href;
+      }
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+   * 7. Copy Email Button
+   * -------------------------------------------------------------------------- */
+  document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+    const orig = btn.textContent;
+    btn.addEventListener("click", async () => {
+      const value = btn.getAttribute("data-copy-text") || "";
+      try {
+        await navigator.clipboard.writeText(value);
+        btn.textContent = "Copied ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      } catch (_) {
+        btn.textContent = value;
+      }
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+   * 8. Back-to-Top Control
    * -------------------------------------------------------------------------- */
   const topBtn = document.querySelector("[data-back-to-top]");
   if (topBtn) {

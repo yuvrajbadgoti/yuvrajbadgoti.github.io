@@ -6,6 +6,7 @@ from data/site.json and data/articles/*.html for https://yuvrajbadgoti.github.io
 import html
 import json
 from pathlib import Path
+from urllib.parse import quote_plus
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
@@ -46,7 +47,6 @@ WRITING_CATEGORIES = [
 WRITING_YEARS = sorted({a["year"] for a in DATA["writing"]}, reverse=True)
 WRITING_SOURCES = ["Site", "iZOOlogic", "Medium"]
 
-# Track sitemap entries automatically
 SITEMAP_URLS = []
 
 
@@ -54,10 +54,33 @@ def esc(val):
     return html.escape(str(val), quote=True)
 
 
-def badge_for_visibility(visibility):
+def qparam(val):
+    return quote_plus(str(val).lower())
+
+
+def badge_for_visibility(visibility, clickable=True):
     cls = "badge-public" if visibility == "Public" else "badge-private"
     label = "Public" if visibility == "Public" else "Private Deployment"
+    cat = "public" if visibility == "Public" else "private"
+    if clickable:
+        return f'<a href="/projects/?cat={cat}" class="badge {cls}" title="Filter {label} projects">{label}</a>'
     return f'<span class="badge {cls}">{label}</span>'
+
+
+def stack_chips(stack, base="/projects/"):
+    links = [
+        f'<a href="{base}?q={qparam(s)}" class="chip-link" title="Filter projects using {esc(s)}">{esc(s)}</a>'
+        for s in stack
+    ]
+    return f'<div class="chip-row">{"".join(links)}</div>'
+
+
+def cat_chips(categories, base="/blog/"):
+    links = [
+        f'<a href="{base}?cat={qparam(c)}" class="chip-link" title="View all {esc(c)} entries">{esc(c)}</a>'
+        for c in categories
+    ]
+    return f'<div class="chip-row">{"".join(links)}</div>'
 
 
 def person_jsonld():
@@ -207,7 +230,7 @@ def render_page(title, description, active_nav, body_html, canonical_path="/", j
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>{esc(SITE['copyright'])} · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
+      <span>{esc(SITE['copyright'])} · <a href="{esc(LINKS['iitr'])}" target="_blank" rel="noopener noreferrer" class="meta-link">IIT Roorkee</a> · <a href="/contact/" class="meta-link">Open to PhD 2028 &amp; research collaborations</a></span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:{esc(SITE['email'])}">Email</a>
@@ -215,6 +238,8 @@ def render_page(title, description, active_nav, body_html, canonical_path="/", j
         <a href="/sitemap.xml">Sitemap</a>
         <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">Medium</a>
       </div>
     </div>
   </footer>
@@ -278,7 +303,7 @@ def arch_diagram_svg(kind):
           <rect x="14" y="14" width="732" height="182" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>
           <text x="380" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-subtle)">SANITISED ON-PREMISES CONCEPTUAL PIPELINE (PRIVATE DEPLOYMENT)</text>
           {box(34, 62, 150, 74, "Open-Source Inputs", "phishing · fraud · osint")}
-          {box(224, 62, 155, 74, "Ingestion &amp; Rules", "normalise · dedupe")}
+          {box(224, 62, 155, 74, "Ingestion & Rules", "normalise · dedupe")}
           {box(419, 62, 150, 74, "FastAPI + Local LLM", "enrichment · triage", True)}
           {box(609, 62, 118, 74, "SOC Console", "human review")}
           {arrow(184, 99, 222, 99)}
@@ -294,7 +319,7 @@ def arch_diagram_svg(kind):
           <text x="380" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-subtle)">SANITISED LOCAL NLP PIPELINE (SYNTHETIC LABELS — NO LIVE DATA)</text>
           {box(34, 62, 146, 74, "Raw Text Streams", "unstructured input")}
           {box(218, 62, 148, 74, "PyTorch Embeddings", "local encoding", True)}
-          {box(404, 62, 156, 74, "Clustering &amp; Alerts", "similarity · drift")}
+          {box(404, 62, 156, 74, "Clustering & Alerts", "similarity · drift")}
           {box(598, 62, 128, 74, "Analyst Brief", "local LLM summary")}
           {arrow(180, 99, 216, 99)}
           {arrow(366, 99, 402, 99)}
@@ -345,7 +370,7 @@ def arch_diagram_svg(kind):
     svg = f"""<svg class="arch-svg" viewBox="0 0 720 155" role="img" aria-label="Notebook workflow for Simple-Linear-Regression">{defs}
       {box(36, 36, 185, 68, "Tabular Dataset", "feature · target")}
       {box(265, 36, 185, 68, "Linear Fit", "ordinary least squares", True)}
-      {box(494, 36, 185, 68, "Inspection &amp; Plot", "residuals · trendline")}
+      {box(494, 36, 185, 68, "Inspection & Plot", "residuals · trendline")}
       {arrow(221, 70, 263, 70)}
       {arrow(450, 70, 492, 70)}
       <text x="360" y="134" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">Archived undergraduate coursework notebook (Python · Jupyter)</text>
@@ -353,20 +378,31 @@ def arch_diagram_svg(kind):
     return svg, "Fig. 1 — Linear regression workflow inside Simple_linear_regression.ipynb."
 
 
+def render_focus_cards():
+    cards = []
+    for f in DATA["research_focus"]:
+        f_url = f.get("url", "/research/")
+        topics_html = "".join(
+            f'<li><a href="{esc(t["url"])}">{esc(t["label"])}</a></li>'
+            for t in f.get("topic_links", [{"label": x, "url": f_url} for x in f["topics"]])
+        )
+        cards.append(
+            f"""        <article class="focus-card focus-card-link" data-card-href="{esc(f_url)}">
+          <h3><a href="{esc(f_url)}">{esc(f['title'])}</a></h3>
+          <p>{esc(f['summary'])}</p>
+          <ul class="focus-topics">
+            {topics_html}
+          </ul>
+        </article>"""
+        )
+    return "\n".join(cards)
+
+
 # --------------------------------------------------------------------------
 # Page Builders
 # --------------------------------------------------------------------------
 def build_home():
-    focus_cards = "\n".join(
-        f"""        <article class="focus-card">
-          <h3>{esc(f['title'])}</h3>
-          <p>{esc(f['summary'])}</p>
-          <ul class="focus-topics">
-            {"".join(f"<li>{esc(t)}</li>" for t in f['topics'])}
-          </ul>
-        </article>"""
-        for f in DATA["research_focus"]
-    )
+    focus_cards = render_focus_cards()
 
     featured_projects = [p for p in DATA["projects"] if p.get("featured")]
     work_rows = []
@@ -377,15 +413,15 @@ def build_home():
         if p.get("repo_url"):
             extra_links += f'<a href="{esc(p["repo_url"])}" target="_blank" rel="noopener noreferrer">GitHub {ICONS["ext"]}</a>'
         work_rows.append(
-            f"""        <article class="work-row">
+            f"""        <article class="work-row" data-card-href="/projects/{esc(p['slug'])}/">
           <div class="work-meta">
-            <span>{esc(p['year'])}</span>
+            <a href="/projects/?q={qparam(p['year'].split('–')[0])}" class="meta-link" title="Projects from {esc(p['year'])}">{esc(p['year'])}</a>
             {badge_for_visibility(p['visibility'])}
           </div>
           <div class="work-body">
             <h3><a href="/projects/{esc(p['slug'])}/">{esc(p['title'])}</a></h3>
             <p class="work-summary">{esc(p['summary'])}</p>
-            <p class="work-stack">{esc(" · ".join(p['stack']))}</p>
+            {stack_chips(p['stack'])}
             <div class="work-links">
               <a href="/projects/{esc(p['slug'])}/">Read technical write-up →</a>
               {extra_links}
@@ -395,33 +431,40 @@ def build_home():
         )
 
     featured_writing = [a for a in DATA["writing"] if a.get("featured")][:6]
-    writing_rows = "\n".join(
-        f"""        <article class="writing-row">
+    writing_rows = []
+    for a in featured_writing:
+        ext_attr = ' data-card-external="true"' if a["external"] else ""
+        src_url = f"/blog/?source={qparam(a['source'])}"
+        yr_url = f"/blog/?year={qparam(a['year'])}"
+        writing_rows.append(
+            f"""        <article class="writing-row" data-card-href="{esc(a['url'])}"{ext_attr}>
           <div class="writing-meta-col">
-            <span>{esc(a['display_date'])}</span>
-            <span>{esc(a['source'])} · {esc(a['read_time'])}</span>
+            <a href="{yr_url}" class="meta-link" title="Filter {esc(a['year'])} writing">{esc(a['display_date'])}</a>
+            <span><a href="{src_url}" class="meta-link">{esc(a['source'])}</a> · {esc(a['read_time'])}</span>
           </div>
           <div class="writing-content">
             <h3><a href="{esc(a['url'])}"{' target="_blank" rel="noopener noreferrer"' if a['external'] else ''}>{esc(a['title'])}{(' ' + ICONS['ext']) if a['external'] else ''}</a></h3>
             <p>{esc(a['summary'])}</p>
-            <span class="badge badge-neutral">{esc(a['kind'])}</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q={qparam(a['kind'])}" class="badge badge-neutral">{esc(a['kind'])}</a>
+              {"".join(f'<a href="/blog/?cat={qparam(c)}" class="chip-link">{esc(c)}</a>' for c in a['categories'][:3])}
+            </div>
           </div>
         </article>"""
-        for a in featured_writing
-    )
+        )
 
     ctf_rows = "\n".join(
-        f"""        <div class="compact-row">
-          <span class="compact-key">{esc(c['rank'])}</span>
-          <span class="compact-title">{esc(c['event'])}</span>
-          <span class="compact-note">{esc(c['detail'])}</span>
+        f"""        <div class="compact-row" data-card-href="{esc(c.get('url', '/achievements/#ctf'))}"{' data-card-external="true"' if str(c.get('url','')).startswith('http') else ''}>
+          <a href="/achievements/#ctf" class="compact-key">{esc(c['rank'])}</a>
+          <span class="compact-title"><a href="{esc(c.get('url', '/achievements/#ctf'))}"{' target="_blank" rel="noopener noreferrer"' if str(c.get('url','')).startswith('http') else ''}>{esc(c['event'])}{(' ' + ICONS['ext']) if str(c.get('url','')).startswith('http') else ''}</a></span>
+          <span class="compact-note"><a href="{esc(c.get('org_url', '/achievements/#ctf'))}"{' target="_blank" rel="noopener noreferrer"' if str(c.get('org_url','')).startswith('http') else ''}>{esc(c['detail'])}</a></span>
         </div>"""
         for c in DATA["ctf_results"]
     )
     award_rows = "\n".join(
-        f"""        <div class="compact-row">
-          <span class="compact-key">Award</span>
-          <span class="compact-title">{esc(a['title'])}</span>
+        f"""        <div class="compact-row" data-card-href="{esc(a.get('url', '/achievements/#awards'))}"{' data-card-external="true"' if str(a.get('url','')).startswith('http') else ''}>
+          <a href="/achievements/#awards" class="compact-key">Award</a>
+          <span class="compact-title"><a href="{esc(a.get('url', '/achievements/#awards'))}"{' target="_blank" rel="noopener noreferrer"' if str(a.get('url','')).startswith('http') else ''}>{esc(a['title'])}{(' ' + ICONS['ext']) if str(a.get('url','')).startswith('http') else ''}</a></span>
           <span class="compact-note">{esc(a['detail'])}</span>
         </div>"""
         for a in DATA["awards"][:2]
@@ -447,9 +490,9 @@ def build_home():
     body = f"""    <div class="container">
       <section class="hero" aria-label="Introduction">
         <div>
-          <p class="eyebrow">Open to International PhD 2028 &amp; Research Collaborations</p>
+          <p class="eyebrow"><a href="/contact/" class="eyebrow-link">Open to International PhD 2028 &amp; Research Collaborations →</a></p>
           <h1 class="hero-name">{esc(SITE['name'])}</h1>
-          <p class="hero-title">{esc(SITE['title_tag'])}</p>
+          <p class="hero-title"><a href="/research/" class="meta-link">Security Researcher</a> | <a href="/blog/?cat=ai+security" class="meta-link">AI Security</a> | <a href="/blog/?cat=systems+security" class="meta-link">Systems Security</a></p>
           <p class="hero-headline">{esc(SITE['headline'])}</p>
           <p class="hero-intro">{esc(SITE['intro'])}</p>
           <ul class="affiliation-list">
@@ -468,16 +511,16 @@ def build_home():
           <svg id="stix-graph" class="stix-svg" viewBox="0 0 460 440" role="img" aria-labelledby="stix-caption">
             <title>Interactive STIX 2.1 threat intelligence graph</title>
           </svg>
-          <figcaption id="stix-caption" class="stix-caption">STIX 2.1 threat intelligence graph — select any object to trace relationships.</figcaption>
-          <div class="stix-legend" aria-hidden="true">
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--uses);"></span>uses</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--targets);"></span>targets</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--indicates);"></span>indicates</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--other);"></span>other</span>
+          <figcaption id="stix-caption" class="stix-caption">STIX 2.1 threat intelligence graph — click any node or relationship legend to trace connections.</figcaption>
+          <div class="stix-legend" role="group" aria-label="Highlight STIX relationship type">
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="uses" aria-pressed="false"><span class="stix-swatch" style="background: var(--uses);"></span>uses</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="targets" aria-pressed="false"><span class="stix-swatch" style="background: var(--targets);"></span>targets</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="indicates" aria-pressed="false"><span class="stix-swatch" style="background: var(--indicates);"></span>indicates</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="other" aria-pressed="false"><span class="stix-swatch" style="background: var(--other);"></span>other</button>
           </div>
           <details class="why-disclosure">
             <summary>Why STIX 2.1?</summary>
-            <p>STIX 2.1 models threat intelligence as explicit objects and typed relationships—helping analysts trace what used what, what it targeted, and why an alert fired instead of relying on loose indicators.</p>
+            <p>STIX 2.1 models threat intelligence as explicit objects and typed relationships—helping analysts trace what used what, what it targeted, and why an alert fired instead of relying on loose indicators. <a href="/research/#provenance-aware-cti">Read research direction →</a></p>
           </details>
         </figure>
       </section>
@@ -508,7 +551,7 @@ def build_home():
           <a href="/blog/" class="section-more">Browse all {total_writing} entries →</a>
         </div>
         <div class="work-list">
-{writing_rows}
+{"".join(writing_rows)}
         </div>
       </section>
 
@@ -536,10 +579,11 @@ def build_home():
         <div class="cta-panel">
           <div>
             <h2 id="contact-cta-heading">Interested in collaborating or discussing PhD 2028 opportunities?</h2>
-            <p>I welcome conversations about AI security, systems security, threat intelligence provenance, open-source security tooling, and research engineering roles.</p>
+            <p>I welcome conversations about <a href="/blog/?cat=ai+security">AI security</a>, <a href="/blog/?cat=systems+security">systems security</a>, <a href="/research/#provenance-aware-cti">threat intelligence provenance</a>, open-source tooling, and research engineering roles.</p>
           </div>
           <div class="btn-row" style="margin:0;">
             <a href="mailto:{esc(SITE['email'])}" class="btn btn-primary">Email Me</a>
+            <button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}">Copy email</button>
             <a href="/contact/" class="btn btn-secondary">Contact Details</a>
           </div>
         </div>
@@ -583,13 +627,13 @@ def build_about():
         for e in DATA["education"]
     )
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Profile</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">About</h1>
       <div class="prose">
         <p>I am a security researcher with a background in computer science and artificial intelligence, currently pursuing an M.Tech at <a href="{esc(LINKS['iitr'])}" target="_blank" rel="noopener noreferrer">IIT Roorkee</a> after earning my B.Tech in Computer Science (AI) at <a href="{esc(LINKS['anand_ice'])}" target="_blank" rel="noopener noreferrer">Anand International College of Engineering</a> in Jaipur, Rajasthan.</p>
-        <p>From January 2024 to June 2026 I worked as a Threat Researcher at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, monitoring surface, deep, and dark web sources and publishing <a href="/blog/">advisories and investigations</a> covering underground forums, ransomware groups, phishing campaigns, and AI-agent black markets. Earlier, I worked as a Cyber Security Engineer at IIT Jammu on a DRDO-sponsored project involving custom-kernel virtual machines, C2 prototyping, and Microsoft Office CVE analysis.</p>
-        <p>Alongside threat research, I build open-source and sanitised private security systems (<a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a>, <a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027</a>, <a href="/projects/narco-intel/">NARCO-INTEL</a>), analyse anonymity networks such as <a href="/blog/tor-relay-network-analysis/">Tor</a>, solve and publish <a href="/blog/">reverse engineering and cryptography CTF write-ups</a>, founded <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>, and teach cybersecurity on <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
-        <p>My long-term goal is academic research in AI security, systems security, and intelligent cyber defence—including international PhD opportunities for 2028. What connects every project is a single question: how do we build security mechanisms whose conclusions stay verifiable under adversarial pressure?</p>
+        <p>From January 2024 to June 2026 I worked as a Threat Researcher at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, monitoring surface, deep, and dark web sources and publishing <a href="/blog/?source=izoologic">advisories and investigations</a> covering underground forums, ransomware groups, phishing campaigns, and AI-agent black markets. Earlier, I worked as a Cyber Security Engineer at <a href="https://www.iitjammu.ac.in/" target="_blank" rel="noopener noreferrer">IIT Jammu</a> on a <a href="https://www.drdo.gov.in/" target="_blank" rel="noopener noreferrer">DRDO</a>-sponsored project involving custom-kernel virtual machines, C2 prototyping, and Microsoft Office CVE analysis.</p>
+        <p>Alongside threat research, I build open-source and sanitised private security systems (<a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a>, <a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027</a>, <a href="/projects/narco-intel/">NARCO-INTEL</a>), analyse anonymity networks such as <a href="/blog/tor-relay-network-analysis/">Tor</a>, solve and publish <a href="/blog/?cat=ctf+writeups">reverse engineering and cryptography CTF write-ups</a>, founded <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>, and teach cybersecurity on <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>.</p>
+        <p>My long-term goal is academic research in <a href="/research/#ai-security">AI security</a>, <a href="/research/#systems-security">systems security</a>, and <a href="/research/#intelligent-cyber-defence">intelligent cyber defence</a>—including international PhD opportunities for 2028. What connects every project is a single question: how do we build security mechanisms whose conclusions stay verifiable under adversarial pressure?</p>
       </div>
 
       <section id="education" class="sub-section">
@@ -605,11 +649,12 @@ def build_about():
           <p>Email is the best way to reach me regarding PhD 2028 supervision, research collaborations, and engineering roles. See the <a href="/contact/">contact page</a> for full links.</p>
         </div>
         <dl class="pairs-list">
-          <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a><button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}">Copy</button></dd></div>
+          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">Medium</dt><dd class="pair-value"><a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010 {ICONS['ext']}</a></dd></div>
         </dl>
       </section>
     </article>"""
@@ -627,30 +672,31 @@ def build_about():
 
 def build_contact():
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Get in touch</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Contact</h1>
-      <p class="page-subtitle">The best way to reach me is <a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a>. I typically reply promptly to research, academic, and engineering inquiries.</p>
+      <p class="page-subtitle">The best way to reach me is <a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a>. <button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}" style="margin-left:0.4rem;">Copy email</button></p>
 
       <section class="sub-section" style="margin-top:2rem;">
         <h2>Good reasons to write</h2>
         <ul class="bullet-list" style="font-size:1rem;">
-          <li><strong>PhD 2028 &amp; academic collaborations:</strong> AI security, LLM/agent robustness, systems security, binary analysis, or threat intelligence provenance.</li>
-          <li><strong>Research &amp; security engineering roles:</strong> threat research, malware analysis, detection engineering, reverse engineering, or applied AI security.</li>
-          <li><strong>Open-source &amp; technical consulting:</strong> tooling collaboration, security reviews, or sanitised prototype discussions.</li>
-          <li><strong>Talks, workshops &amp; CTFs:</strong> university sessions, cryptography/RE challenge design, or collaborating with <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>.</li>
+          <li><strong>PhD 2028 &amp; academic collaborations:</strong> <a href="/blog/?cat=ai+security">AI security</a>, <a href="/research/#agent-ecosystems">LLM/agent robustness</a>, <a href="/blog/?cat=systems+security">systems security</a>, <a href="/blog/?cat=reverse+engineering">binary analysis</a>, or <a href="/research/#provenance-aware-cti">threat intelligence provenance</a>.</li>
+          <li><strong>Research &amp; security engineering roles:</strong> threat research, <a href="/blog/?cat=malware+analysis">malware analysis</a>, detection engineering, <a href="/blog/?cat=reverse+engineering">reverse engineering</a>, or <a href="/projects/kumbh-shield/">applied AI security</a>.</li>
+          <li><strong>Open-source &amp; technical consulting:</strong> tooling collaboration on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>, security reviews, or sanitised prototype discussions.</li>
+          <li><strong>Talks, workshops &amp; CTFs:</strong> university sessions, <a href="/blog/?cat=ctf+writeups">crypto/RE challenge write-ups</a>, or collaborating with <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>.</li>
         </ul>
       </section>
 
       <section class="sub-section">
         <h2>Profiles &amp; Links</h2>
         <dl class="pairs-list">
-          <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">Medium</dt><dd class="pair-value"><a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">YCF Team</dt><dd class="pair-value"><a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">ycfteam.in</a></dd></div>
-          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">Email</dt><dd class="pair-value" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;"><a href="mailto:{esc(SITE['email'])}">{esc(SITE['email'])}</a><button type="button" class="copy-email-btn" data-copy-text="{esc(SITE['email'])}">Copy</button></dd></div>
+          <div class="pair-row"><dt class="pair-key">GitHub</dt><dd class="pair-value"><a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">github.com/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">LinkedIn</dt><dd class="pair-value"><a href="{esc(LINKS['linkedin'])}" target="_blank" rel="noopener noreferrer">linkedin.com/in/yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">YouTube</dt><dd class="pair-value"><a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a> · <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF playlist</a> · <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH playlist</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">Medium</dt><dd class="pair-value"><a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">@yuvrajbadgoti {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">YCF Team</dt><dd class="pair-value"><a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">ycfteam.in {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">X</dt><dd class="pair-value"><a href="{esc(LINKS['x'])}" target="_blank" rel="noopener noreferrer">@crownprince0010 {ICONS['ext']}</a></dd></div>
+          <div class="pair-row"><dt class="pair-key">RSS Feed</dt><dd class="pair-value"><a href="/feed.xml">yuvrajbadgoti.github.io/feed.xml</a></dd></div>
         </dl>
       </section>
     </article>"""
@@ -667,13 +713,27 @@ def build_contact():
 
 
 def build_experience():
+    def format_bullet(b):
+        repls = [
+            ("archived on the Writing page.", 'archived on the <a href="/blog/?source=izoologic">iZOOlogic advisories archive →</a>.'),
+            ("MITRE ATT&CK.", '<a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a>.'),
+            ("DRDO.", '<a href="https://www.drdo.gov.in/" target="_blank" rel="noopener noreferrer">DRDO</a>.'),
+            ("cryptography and reverse engineering CTF writeups", '<a href="/blog/?cat=ctf+writeups">cryptography and reverse engineering CTF write-ups</a>'),
+            ("CTF walkthroughs", f'<a href="{LINKS["playlist_ctf"]}" target="_blank" rel="noopener noreferrer">CTF walkthroughs</a>'),
+            ("CEH preparation", f'<a href="{LINKS["playlist_ceh"]}" target="_blank" rel="noopener noreferrer">CEH preparation</a>'),
+        ]
+        out = esc(b)
+        for plain, linked in repls:
+            out = out.replace(esc(plain), linked)
+        return out
+
     def render_role(r):
         org = (
             f'<a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["org"])} {ICONS["ext"]}</a>'
             if r.get("url")
             else esc(r["org"])
         )
-        bullets = "".join(f"<li>{esc(b)}</li>" for b in r["bullets"])
+        bullets = "".join(f"<li>{format_bullet(b)}</li>" for b in r["bullets"])
         return f"""        <div class="timeline-row">
           <div class="timeline-meta">{esc(r['dates'])}<span class="location">{esc(r['location'])}</span></div>
           <div class="timeline-content">
@@ -698,7 +758,7 @@ def build_experience():
     )
 
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Timeline</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Experience &amp; Education</h1>
       <p class="page-subtitle">Threat research, security engineering, community leadership, and academic background.</p>
 
@@ -709,7 +769,7 @@ def build_experience():
         </div>
         <aside class="caveat-box" aria-labelledby="overlap-note">
           <h2 id="overlap-note">Timeline note</h2>
-          <p>The listed dates for <strong>iZOOlogic</strong> (Jan 2024 – June 2026) and <strong>IIT Jammu</strong> (June 2023 – Sept 2024) overlap between January and September 2024. Both intervals are shown transparently exactly as originally recorded without inferring or inventing an explanation.</p>
+          <p>The listed dates for <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer"><strong>iZOOlogic</strong></a> (Jan 2024 – June 2026) and <a href="https://www.iitjammu.ac.in/" target="_blank" rel="noopener noreferrer"><strong>IIT Jammu</strong></a> (June 2023 – Sept 2024) overlap between January and September 2024. Both intervals are shown transparently exactly as originally recorded without inferring or inventing an explanation.</p>
         </aside>
       </section>
 
@@ -740,20 +800,17 @@ def build_experience():
 
 
 def build_research():
-    focus_cards = "\n".join(
-        f"""        <article class="focus-card">
-          <h3>{esc(f['title'])}</h3>
-          <p>{esc(f['summary'])}</p>
-          <ul class="focus-topics">
-            {"".join(f"<li>{esc(t)}</li>" for t in f['topics'])}
-          </ul>
-        </article>"""
-        for f in DATA["research_focus"]
-    )
+    focus_cards = render_focus_cards()
 
     direction_cards = []
     for d in DATA["research_directions"]:
-        lit = "".join(f"<li>{esc(x)}</li>" for x in d["literature"])
+        lit_items = []
+        for x in d["literature"]:
+            if isinstance(x, dict) and x.get("url"):
+                lit_items.append(f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener noreferrer">{esc(x["label"])} {ICONS["ext"]}</a></li>')
+            else:
+                lbl = x["label"] if isinstance(x, dict) else x
+                lit_items.append(f"<li>{esc(lbl)}</li>")
         refs = " · ".join(
             f'<a href="{esc(r["url"])}"{(" target=\"_blank\" rel=\"noopener noreferrer\"" if r["url"].startswith("http") else "")}>{esc(r["label"])}</a>'
             for r in d["references"]
@@ -761,14 +818,14 @@ def build_research():
         direction_cards.append(
             f"""        <article class="direction-card" id="{esc(d['id'])}">
           <div class="direction-head">
-            <h3>{esc(d['title'])}</h3>
-            <span class="badge badge-neutral">{esc(d['status'])}</span>
+            <h3><a href="#{esc(d['id'])}" style="color:var(--ink);">{esc(d['title'])}</a></h3>
+            <a href="#publications" class="badge badge-neutral">{esc(d['status'])}</a>
           </div>
           <dl class="direction-grid">
             <dt>Research question</dt><dd>{esc(d['question'])}</dd>
             <dt>Motivation</dt><dd>{esc(d['motivation'])}</dd>
             <dt>Technical approach</dt><dd>{esc(d['approach'])}</dd>
-            <dt>Related literature</dt><dd><ul>{lit}</ul></dd>
+            <dt>Related literature</dt><dd><ul>{"".join(lit_items)}</ul></dd>
             <dt>Progress</dt><dd>{esc(d['progress'])}</dd>
             <dt>Findings</dt><dd>{esc(d['findings'])}</dd>
             <dt>References</dt><dd>{refs}</dd>
@@ -776,15 +833,15 @@ def build_research():
         </article>"""
         )
 
-    # Filterable research archive
     project_items = [
-        f"""        <article class="entry-item" data-filter-item="research" data-categories="Research projects,{esc(p['category'])}">
+        f"""        <article class="entry-item" data-card-href="/projects/{esc(p['slug'])}/" data-filter-item="research" data-categories="Research projects,{esc(p['category'])}">
           <div class="entry-top">
             <h3><a href="/projects/{esc(p['slug'])}/">{esc(p['title'])}</a></h3>
             {badge_for_visibility(p['visibility'])}
           </div>
           <p class="entry-desc">{esc(p['summary'])}</p>
-          <div class="entry-meta"><span>Research project</span><span>{esc(p['year'])}</span><span>{esc(' · '.join(p['stack']))}</span></div>
+          {stack_chips(p['stack'])}
+          <div class="entry-meta"><span>Research project</span><span>{esc(p['year'])}</span></div>
         </article>"""
         for p in DATA["projects"]
         if p["slug"] in ("kumbh-shield", "narco-intel")
@@ -798,14 +855,20 @@ def build_research():
         if "CTF Writeups" in a["categories"]:
             cats.append("CTF writeups")
         cats.extend(a["categories"])
+        ext_attr = ' data-card-external="true"' if a["external"] else ""
         writing_items.append(
-            f"""        <article class="entry-item" data-filter-item="research" data-categories="{esc(','.join(dict.fromkeys(cats)))}">
+            f"""        <article class="entry-item" data-card-href="{esc(a['url'])}"{ext_attr} data-filter-item="research" data-categories="{esc(','.join(dict.fromkeys(cats)))}">
           <div class="entry-top">
             <h3><a href="{esc(a['url'])}"{' target="_blank" rel="noopener noreferrer"' if a['external'] else ''}>{esc(a['title'])}{(' ' + ICONS['ext']) if a['external'] else ''}</a></h3>
-            <span class="badge badge-neutral">{esc(a['kind'])}</span>
+            <a href="/blog/?q={qparam(a['kind'])}" class="badge badge-neutral">{esc(a['kind'])}</a>
           </div>
           <p class="entry-desc">{esc(a['summary'])}</p>
-          <div class="entry-meta"><span>{esc(a['source'])}</span><span>{esc(a['display_date'])}</span><span>{esc(a['topic'])}</span></div>
+          {cat_chips(a['categories'])}
+          <div class="entry-meta">
+            <a href="/blog/?source={qparam(a['source'])}" class="meta-link">{esc(a['source'])}</a>
+            <a href="/blog/?year={qparam(a['year'])}" class="meta-link">{esc(a['display_date'])}</a>
+            <span>{esc(a['topic'])}</span>
+          </div>
         </article>"""
         )
 
@@ -826,7 +889,7 @@ def build_research():
     )
 
     body = f"""    <div class="container" style="padding-top:3.25rem;padding-bottom:5rem;">
-      <p class="eyebrow">Academic Profile</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Research</h1>
       <p class="page-subtitle">I investigate how machine learning systems, compiled software, and anonymity networks behave under adversarial conditions—building structured, verifiable mechanisms for defence. <em>No peer-reviewed papers are published yet; industry advisories, technical notes, CTF studies, and private prototypes are clearly labelled below.</em></p>
 
@@ -882,22 +945,26 @@ def build_projects():
         if p.get("repo_url"):
             links.append(f'<a href="{esc(p["repo_url"])}" target="_blank" rel="noopener noreferrer">GitHub {ICONS["ext"]}</a>')
         items_html.append(
-            f"""        <article class="entry-item" data-filter-item="projects" data-categories="{esc(p['category'] + ',' + p['visibility'])}">
+            f"""        <article class="entry-item" data-card-href="/projects/{esc(p['slug'])}/" data-filter-item="projects" data-categories="{esc(p['category'] + ',' + p['visibility'])}" data-search-text="{esc(p['title'] + ' ' + p['summary'] + ' ' + ' '.join(p['stack']) + ' ' + p['category'] + ' ' + p['visibility'] + ' ' + p['year'])}">
           <div class="entry-top">
             <h3><a href="/projects/{esc(p['slug'])}/">{esc(p['title'])}</a></h3>
             {badge_for_visibility(p['visibility'])}
+            <a href="/projects/?cat={qparam(p['category'])}" class="badge badge-neutral">{esc(p['category'])}</a>
           </div>
           <p class="entry-desc">{esc(p['summary'])}</p>
-          <div class="entry-meta"><span>{esc(p['year'])}</span><span>{esc(' · '.join(p['stack']))}</span></div>
-          <div class="work-links" style="margin-top:0.65rem;">{" ".join(links)}</div>
+          {stack_chips(p['stack'])}
+          <div class="entry-meta">
+            <a href="/projects/?q={qparam(p['year'].split('–')[0])}" class="meta-link">{esc(p['year'])}</a>
+            {" ".join(links)}
+          </div>
         </article>"""
         )
 
     earlier_rows = "\n".join(
-        f"""        <div class="entry-item">
+        f"""        <div class="entry-item" data-card-href="{esc(r['url'])}" data-card-external="true">
           <div class="entry-top">
             <h3><a href="{esc(r['url'])}" target="_blank" rel="noopener noreferrer">{esc(r['name'])} {ICONS['ext']}</a></h3>
-            <span class="badge badge-neutral">Archive</span>
+            <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer" class="badge badge-neutral">GitHub</a>
           </div>
           <p class="entry-desc" style="margin-bottom:0;">{esc(r['desc'])}</p>
         </div>"""
@@ -920,11 +987,15 @@ def build_projects():
     )
 
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Engineering &amp; Prototypes</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Projects</h1>
-      <p class="page-subtitle">Public open-source repositories on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a> alongside sanitised overviews of private government security deployments. Public vs. private status is labelled explicitly on every project.</p>
+      <p class="page-subtitle">Public open-source repositories on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a> alongside sanitised overviews of private government security deployments. Click any badge, technology chip, or card to explore.</p>
 
       <div class="filter-panel" data-filter-group="projects">
+        <div class="filter-top-row">
+          <label for="project-search" class="sr-only">Search projects</label>
+          <input type="search" id="project-search" class="text-input" placeholder="Search projects by name, stack, or keyword (e.g. Python, PyTorch, IndexedDB)..." data-filter-search="projects">
+        </div>
         <div class="filter-tabs" role="group" aria-label="Filter projects">
 {tab_btns}
         </div>
@@ -958,7 +1029,6 @@ def build_projects():
         ),
     )
 
-    # Individual deep project pages
     for p in DATA["projects"]:
         svg, caption = arch_diagram_svg(p["diagram"])
         live_row = (
@@ -991,17 +1061,17 @@ def build_projects():
       <a href="/projects/" class="back-link">← All projects</a>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
         {badge_for_visibility(p['visibility'])}
-        <span class="badge badge-neutral">{esc(p['category'])}</span>
+        <a href="/projects/?cat={qparam(p['category'])}" class="badge badge-neutral">{esc(p['category'])}</a>
       </div>
       <h1 class="page-title">{esc(p['title'])}</h1>
       <p class="page-subtitle">{esc(p['summary'])}</p>
 
       <dl class="meta-table">
-        <div class="meta-table-row"><dt>Year</dt><dd class="mono">{esc(p['year'])}</dd></div>
+        <div class="meta-table-row"><dt>Year</dt><dd class="mono"><a href="/projects/?q={qparam(p['year'].split('–')[0])}" class="meta-link">{esc(p['year'])}</a></dd></div>
         <div class="meta-table-row"><dt>Status</dt><dd>{esc(p['status'])}</dd></div>
         {live_row}
         {repo_row}
-        <div class="meta-table-row"><dt>Technologies</dt><dd class="mono">{esc(" · ".join(p['stack']))}</dd></div>
+        <div class="meta-table-row"><dt>Technologies</dt><dd>{stack_chips(p['stack'])}</dd></div>
       </dl>
 
       <div class="prose article-prose">
@@ -1042,7 +1112,7 @@ def build_projects():
 
       <aside class="caveat-box" aria-labelledby="caveat-{esc(p['slug'])}">
         <h2 id="caveat-{esc(p['slug'])}">Disclosure &amp; Scope</h2>
-        <p>{esc(p['caveat'])}</p>
+        <p>{esc(p['caveat'])} <a href="/contact/">Get in touch →</a></p>
       </aside>
     </article>"""
         write_file(
@@ -1060,36 +1130,36 @@ def build_projects():
 
 def build_achievements():
     ctf_rows = "\n".join(
-        f"""        <div class="compact-row">
+        f"""        <div class="compact-row" data-card-href="{esc(c.get('url', '/achievements/#ctf'))}"{' data-card-external="true"' if str(c.get('url','')).startswith('http') else ''}>
           <span class="compact-key">{esc(c['rank'])}</span>
-          <span class="compact-title">{esc(c['event'])}</span>
-          <span class="compact-note">{esc(c['detail'])}</span>
+          <span class="compact-title"><a href="{esc(c.get('url', '/achievements/#ctf'))}"{' target="_blank" rel="noopener noreferrer"' if str(c.get('url','')).startswith('http') else ''}>{esc(c['event'])}{(' ' + ICONS['ext']) if str(c.get('url','')).startswith('http') else ''}</a></span>
+          <span class="compact-note"><a href="{esc(c.get('org_url', '/achievements/#ctf'))}"{' target="_blank" rel="noopener noreferrer"' if str(c.get('org_url','')).startswith('http') else ''}>{esc(c['detail'])}</a></span>
         </div>"""
         for c in DATA["ctf_results"]
     )
     award_rows = "\n".join(
         f"""        <div class="pair-row">
           <dt class="pair-key">{esc(a['title'])}</dt>
-          <dd class="pair-value">{esc(a['detail'])}</dd>
+          <dd class="pair-value">{('<a href="' + esc(a['url']) + '" target="_blank" rel="noopener noreferrer">' + esc(a['detail']) + ' ' + ICONS['ext'] + '</a>') if str(a.get('url','')).startswith('http') else esc(a['detail'])}</dd>
         </div>"""
         for a in DATA["awards"]
     )
     cert_rows = "\n".join(
         f"""        <div class="pair-row">
-          <dt class="pair-key">{esc(c['issuer'])}</dt>
-          <dd class="pair-value">{esc(c['name'])}</dd>
+          <dt class="pair-key"><a href="{esc(c.get('issuer_url', '#'))}" target="_blank" rel="noopener noreferrer" class="meta-link">{esc(c['issuer'])}</a></dt>
+          <dd class="pair-value"><a href="{esc(c.get('url', '#'))}" target="_blank" rel="noopener noreferrer">{esc(c['name'])} {ICONS['ext']}</a></dd>
         </div>"""
         for c in DATA["certifications"]
     )
 
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Recognition &amp; Contributions</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Achievements</h1>
       <p class="page-subtitle">Verified CTF results, awards, programme participation, certifications, technical contributions, and community leadership.</p>
 
       <section id="ctf" class="sub-section" style="margin-top:2rem;">
         <h2>CTF Competitions</h2>
-        <p class="prose" style="margin-bottom:1.1rem;">Browse solved cryptography and reverse engineering <a href="/blog/">CTF write-ups</a> (with locally verified Python solvers) or watch <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF walkthroughs on YouTube {ICONS['ext']}</a>.</p>
+        <p class="prose" style="margin-bottom:1.1rem;">Browse solved cryptography and reverse engineering <a href="/blog/?cat=ctf+writeups">CTF write-ups</a> (with locally verified Python solvers) or watch <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF walkthroughs on YouTube {ICONS['ext']}</a>.</p>
         <div class="compact-list">
 {ctf_rows}
         </div>
@@ -1105,10 +1175,10 @@ def build_achievements():
       <section id="contributions" class="sub-section">
         <h2>Technical Contributions</h2>
         <ul class="bullet-list" style="font-size:0.98rem;">
-          <li>Published <strong>10 threat advisories and dark web investigations</strong> at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a> covering ransomware operations, underground forums, phishing campaigns, and AI-agent black markets.</li>
-          <li>Authored an architectural and metrics overview of the <a href="/blog/tor-relay-network-analysis/">Tor relay network</a> and <strong>3 verified CTF write-ups</strong> with zero-dependency Python solvers.</li>
-          <li>Maintains open-source projects on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>, including <a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a> and networking/desktop learning utilities.</li>
-          <li>Published practical technical guides on <a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">Medium</a> (origin-IP discovery behind Cloudflare/Tor and containerised MySQL testing).</li>
+          <li>Published <a href="/blog/?source=izoologic"><strong>10 threat advisories and dark web investigations</strong></a> at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a> covering ransomware operations, underground forums, phishing campaigns, and AI-agent black markets.</li>
+          <li>Authored an architectural and metrics overview of the <a href="/blog/tor-relay-network-analysis/">Tor relay network</a> and <a href="/blog/?cat=ctf+writeups"><strong>3 verified CTF write-ups</strong></a> with zero-dependency Python solvers.</li>
+          <li>Maintains open-source projects on <a href="{esc(LINKS['github'])}" target="_blank" rel="noopener noreferrer">GitHub</a>, including <a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a> and networking/desktop utilities.</li>
+          <li>Published practical technical guides on <a href="/blog/?source=medium">Medium</a> (origin-IP discovery behind Cloudflare/Tor and containerised MySQL testing).</li>
         </ul>
       </section>
 
@@ -1117,7 +1187,7 @@ def build_achievements():
         <ul class="bullet-list" style="font-size:0.98rem;">
           <li><strong>Founder &amp; Team Lead, <a href="{esc(LINKS['ycf'])}" target="_blank" rel="noopener noreferrer">YCF Team</a>:</strong> Built and mentored one of Rajasthan’s active Capture The Flag teams.</li>
           <li><strong>Organiser, YCTF:</strong> Coordinated a national cybersecurity CTF contest with more than 500 participants.</li>
-          <li><strong>Educator, <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>:</strong> Publishes walkthroughs on CTF challenges, CEH exam review, malware analysis, and penetration testing.</li>
+          <li><strong>Educator, <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>:</strong> Publishes walkthroughs on <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF challenges</a>, <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH exam review</a>, malware analysis, and penetration testing.</li>
         </ul>
       </section>
 
@@ -1155,20 +1225,22 @@ def build_blog():
     items = []
     for a in DATA["writing"]:
         search_text = " ".join([a["title"], a["summary"], a["topic"], a["source"], a["kind"], a["year"], " ".join(a["categories"])])
-        badges = f'<span class="badge badge-neutral">{esc(a["kind"])}</span>'
+        badges = f'<a href="/blog/?q={qparam(a["kind"])}" class="badge badge-neutral">{esc(a["kind"])}</a>'
         if a["external"]:
-            badges += f'<span class="badge badge-neutral">{esc(a["source"])}</span>'
+            badges += f'<a href="/blog/?source={qparam(a["source"])}" class="badge badge-neutral">{esc(a["source"])}</a>'
         else:
-            badges += '<span class="badge badge-public">On site</span>'
+            badges += '<a href="/blog/?source=site" class="badge badge-public">On site</a>'
+        ext_attr = ' data-card-external="true"' if a["external"] else ""
         items.append(
-            f"""        <article class="entry-item" data-filter-item="blog" data-categories="{esc(','.join(a['categories']))}" data-year="{esc(a['year'])}" data-source="{esc(a['source'])}" data-search-text="{esc(search_text)}">
+            f"""        <article class="entry-item" data-card-href="{esc(a['url'])}"{ext_attr} data-filter-item="blog" data-categories="{esc(','.join(a['categories']))}" data-year="{esc(a['year'])}" data-source="{esc(a['source'])}" data-search-text="{esc(search_text)}">
           <div class="entry-top">
             <h3><a href="{esc(a['url'])}"{' target="_blank" rel="noopener noreferrer"' if a['external'] else ''}>{esc(a['title'])}{(' ' + ICONS['ext']) if a['external'] else ''}</a></h3>
             {badges}
           </div>
           <p class="entry-desc">{esc(a['summary'])}</p>
+          {cat_chips(a['categories'])}
           <div class="entry-meta">
-            <span>{esc(a['display_date'])}</span>
+            <a href="/blog/?year={qparam(a['year'])}" class="meta-link">{esc(a['display_date'])}</a>
             <span>{esc(a['read_time'])}</span>
             <span>{esc(a['topic'])}</span>
           </div>
@@ -1176,9 +1248,9 @@ def build_blog():
         )
 
     body = f"""    <article class="narrow">
-      <p class="eyebrow">Publications &amp; Notes</p>
+      <p class="eyebrow"><a href="/" class="eyebrow-link">← Home</a></p>
       <h1 class="page-title">Writing</h1>
-      <p class="page-subtitle">Threat advisories and dark web investigations published at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, CTF write-ups in cryptography and reverse engineering, Tor network analysis, research notes, and technical guides on <a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">Medium</a> · <a href="/feed.xml">RSS</a>.</p>
+      <p class="page-subtitle">Threat advisories and dark web investigations published at <a href="{esc(LINKS['izoologic'])}" target="_blank" rel="noopener noreferrer">iZOOlogic</a>, <a href="/blog/?cat=ctf+writeups">CTF write-ups</a> in cryptography and reverse engineering, <a href="/blog/tor-relay-network-analysis/">Tor network analysis</a>, research notes, and technical guides on <a href="{esc(LINKS['medium'])}" target="_blank" rel="noopener noreferrer">Medium</a> · <a href="/feed.xml">RSS</a>.</p>
 
       <div class="filter-panel" data-filter-group="blog">
         <div class="filter-top-row">
@@ -1214,24 +1286,21 @@ def build_blog():
         ),
     )
 
-    # Individual on-site article pages with Related Articles & TechArticle JSON-LD
     local_articles = [a for a in DATA["writing"] if not a["external"]]
     for a in local_articles:
         slug = a["slug"]
         fragment_path = ARTICLES_DIR / f"{slug}.html"
         content_html = fragment_path.read_text(encoding="utf-8")
 
-        # Pick up to 3 related articles by overlapping categories
         my_cats = set(a["categories"])
         candidates = [x for x in DATA["writing"] if x["url"] != a["url"]]
         candidates.sort(key=lambda x: (len(my_cats & set(x["categories"])), x["date"]), reverse=True)
         related = candidates[:3]
         related_li = "\n".join(
-            f"""          <li><a href="{esc(r['url'])}"{' target="_blank" rel="noopener noreferrer"' if r['external'] else ''}>{esc(r['title'])}{(' ' + ICONS['ext']) if r['external'] else ''}</a><span>{esc(r['source'])} · {esc(r['display_date'])}</span></li>"""
+            f"""          <li data-card-href="{esc(r['url'])}"{' data-card-external="true"' if r['external'] else ''}><a href="{esc(r['url'])}"{' target="_blank" rel="noopener noreferrer"' if r['external'] else ''}>{esc(r['title'])}{(' ' + ICONS['ext']) if r['external'] else ''}</a><span><a href="/blog/?source={qparam(r['source'])}" class="meta-link">{esc(r['source'])}</a> · <a href="/blog/?year={qparam(r['year'])}" class="meta-link">{esc(r['display_date'])}</a></span></li>"""
             for r in related
         )
 
-        # Extra meta row for CTF write-ups
         ctf_meta = ""
         if slug == "nonce-reuse":
             ctf_meta = '<div class="meta-table-row"><dt>Challenge</dt><dd>Nonce Reuse · 447 pts · Author: <code>erinyes</code></dd></div>'
@@ -1243,16 +1312,16 @@ def build_blog():
         page_body = f"""    <article class="narrow">
       <a href="/blog/" class="back-link">← All writing</a>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
-        <span class="badge badge-public">{esc(a['kind'])}</span>
+        <a href="/blog/?q={qparam(a['kind'])}" class="badge badge-public">{esc(a['kind'])}</a>
         <span class="badge badge-neutral">{esc(a['read_time'])}</span>
       </div>
       <h1 class="page-title">{esc(a['title'])}</h1>
       <p class="page-subtitle">{esc(a['summary'])}</p>
 
       <dl class="meta-table">
-        <div class="meta-table-row"><dt>Published</dt><dd class="mono">{esc(a['date'])}</dd></div>
+        <div class="meta-table-row"><dt>Published</dt><dd class="mono"><a href="/blog/?year={qparam(a['year'])}" class="meta-link">{esc(a['date'])}</a></dd></div>
         <div class="meta-table-row"><dt>Topic</dt><dd>{esc(a['topic'])}</dd></div>
-        <div class="meta-table-row"><dt>Categories</dt><dd>{esc(' · '.join(a['categories']))}</dd></div>
+        <div class="meta-table-row"><dt>Categories</dt><dd>{cat_chips(a['categories'])}</dd></div>
         {ctf_meta}
       </dl>
 

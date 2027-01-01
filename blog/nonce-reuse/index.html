@@ -95,16 +95,16 @@
     <article class="narrow">
       <a href="/blog/" class="back-link">← All writing</a>
       <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
-        <span class="badge badge-public">CTF Writeup</span>
+        <a href="/blog/?q=ctf+writeup" class="badge badge-public">CTF Writeup</a>
         <span class="badge badge-neutral">5 min read</span>
       </div>
       <h1 class="page-title">ECDSA Nonce Reuse (CTF Writeup)</h1>
       <p class="page-subtitle">Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</p>
 
       <dl class="meta-table">
-        <div class="meta-table-row"><dt>Published</dt><dd class="mono">2026-12-28</dd></div>
+        <div class="meta-table-row"><dt>Published</dt><dd class="mono"><a href="/blog/?year=2026" class="meta-link">2026-12-28</a></dd></div>
         <div class="meta-table-row"><dt>Topic</dt><dd>Cryptography · ECDSA · secp256k1</dd></div>
-        <div class="meta-table-row"><dt>Categories</dt><dd>CTF Writeups · Cryptography · Systems Security · Research Notes</dd></div>
+        <div class="meta-table-row"><dt>Categories</dt><dd><div class="chip-row"><a href="/blog/?cat=ctf+writeups" class="chip-link" title="View all CTF Writeups entries">CTF Writeups</a><a href="/blog/?cat=cryptography" class="chip-link" title="View all Cryptography entries">Cryptography</a><a href="/blog/?cat=systems+security" class="chip-link" title="View all Systems Security entries">Systems Security</a><a href="/blog/?cat=research+notes" class="chip-link" title="View all Research Notes entries">Research Notes</a></div></dd></div>
         <div class="meta-table-row"><dt>Challenge</dt><dd>Nonce Reuse · 447 pts · Author: <code>erinyes</code></dd></div>
       </dl>
 
@@ -324,9 +324,9 @@ plaintext[i] = ciphertext[i] XOR key[i mod 32]</code></pre>
       <section class="related-box" aria-labelledby="related-heading">
         <h2 id="related-heading">Related reading</h2>
         <ul class="related-list">
-          <li><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a><span>Site · 28 Dec 2026</span></li>
-          <li><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a><span>Site · 28 Dec 2026</span></li>
-          <li><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a><span>Site · 31 Dec 2026</span></li>
+          <li data-card-href="/blog/how-on-earth/"><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2026" class="meta-link">28 Dec 2026</a></span></li>
+          <li data-card-href="/blog/dual-backup/"><a href="/blog/dual-backup/">Dual Backup (CTF Writeup)</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2026" class="meta-link">28 Dec 2026</a></span></li>
+          <li data-card-href="/blog/tor-relay-network-analysis/"><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2026" class="meta-link">31 Dec 2026</a></span></li>
         </ul>
       </section>
     </article>
@@ -334,7 +334,7 @@ plaintext[i] = ciphertext[i] XOR key[i mod 32]</code></pre>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2027 Yuvraj Badgoti · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
+      <span>© 2027 Yuvraj Badgoti · <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer" class="meta-link">IIT Roorkee</a> · <a href="/contact/" class="meta-link">Open to PhD 2028 &amp; research collaborations</a></span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
@@ -342,6 +342,8 @@ plaintext[i] = ciphertext[i] XOR key[i mod 32]</code></pre>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>
       </div>
     </div>
   </footer>

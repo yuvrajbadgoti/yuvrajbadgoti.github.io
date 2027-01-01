@@ -95,9 +95,9 @@
     <div class="container">
       <section class="hero" aria-label="Introduction">
         <div>
-          <p class="eyebrow">Open to International PhD 2028 &amp; Research Collaborations</p>
+          <p class="eyebrow"><a href="/contact/" class="eyebrow-link">Open to International PhD 2028 &amp; Research Collaborations →</a></p>
           <h1 class="hero-name">Yuvraj Badgoti</h1>
-          <p class="hero-title">Security Researcher | AI Security | Systems Security</p>
+          <p class="hero-title"><a href="/research/" class="meta-link">Security Researcher</a> | <a href="/blog/?cat=ai+security" class="meta-link">AI Security</a> | <a href="/blog/?cat=systems+security" class="meta-link">Systems Security</a></p>
           <p class="hero-headline">I investigate how intelligent systems and software fail, and build mechanisms to make them more secure.</p>
           <p class="hero-intro">I am a security researcher and M.Tech student at IIT Roorkee, interested in AI security, systems security, reverse engineering, vulnerability research, and intelligent cyber defence.</p>
           <ul class="affiliation-list">
@@ -116,16 +116,16 @@
           <svg id="stix-graph" class="stix-svg" viewBox="0 0 460 440" role="img" aria-labelledby="stix-caption">
             <title>Interactive STIX 2.1 threat intelligence graph</title>
           </svg>
-          <figcaption id="stix-caption" class="stix-caption">STIX 2.1 threat intelligence graph — select any object to trace relationships.</figcaption>
-          <div class="stix-legend" aria-hidden="true">
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--uses);"></span>uses</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--targets);"></span>targets</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--indicates);"></span>indicates</span>
-            <span class="stix-legend-item"><span class="stix-swatch" style="background: var(--other);"></span>other</span>
+          <figcaption id="stix-caption" class="stix-caption">STIX 2.1 threat intelligence graph — click any node or relationship legend to trace connections.</figcaption>
+          <div class="stix-legend" role="group" aria-label="Highlight STIX relationship type">
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="uses" aria-pressed="false"><span class="stix-swatch" style="background: var(--uses);"></span>uses</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="targets" aria-pressed="false"><span class="stix-swatch" style="background: var(--targets);"></span>targets</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="indicates" aria-pressed="false"><span class="stix-swatch" style="background: var(--indicates);"></span>indicates</button>
+            <button type="button" class="stix-legend-btn" data-stix-edge-type="other" aria-pressed="false"><span class="stix-swatch" style="background: var(--other);"></span>other</button>
           </div>
           <details class="why-disclosure">
             <summary>Why STIX 2.1?</summary>
-            <p>STIX 2.1 models threat intelligence as explicit objects and typed relationships—helping analysts trace what used what, what it targeted, and why an alert fired instead of relying on loose indicators.</p>
+            <p>STIX 2.1 models threat intelligence as explicit objects and typed relationships—helping analysts trace what used what, what it targeted, and why an alert fired instead of relying on loose indicators. <a href="/research/#provenance-aware-cti">Read research direction →</a></p>
           </details>
         </figure>
       </section>
@@ -136,25 +136,25 @@
           <a href="/research/#directions" class="section-more">Current research directions →</a>
         </div>
         <div class="focus-grid">
-        <article class="focus-card">
-          <h3>AI Security</h3>
+        <article class="focus-card focus-card-link" data-card-href="/blog/?cat=ai+security">
+          <h3><a href="/blog/?cat=ai+security">AI Security</a></h3>
           <p>Understanding how machine learning models, large language models, and autonomous agent pipelines fail under adversarial inputs—and designing measurable safeguards.</p>
           <ul class="focus-topics">
-            <li>Adversarial machine learning</li><li>LLM security</li><li>AI agent security</li><li>Prompt injection</li><li>Model robustness</li><li>AI system evaluation</li>
+            <li><a href="/research/#agent-ecosystems">Adversarial machine learning</a></li><li><a href="/blog/?cat=ai+security">LLM security</a></li><li><a href="/research/#agent-ecosystems">AI agent security</a></li><li><a href="/research/#agent-ecosystems">Prompt injection</a></li><li><a href="/research/#agent-ecosystems">Model robustness</a></li><li><a href="/projects/narco-intel/">AI system evaluation</a></li>
           </ul>
         </article>
-        <article class="focus-card">
-          <h3>Systems Security</h3>
+        <article class="focus-card focus-card-link" data-card-href="/blog/?cat=systems+security">
+          <h3><a href="/blog/?cat=systems+security">Systems Security</a></h3>
           <p>Studying operating systems, compiled binaries, and cryptographic implementations from primary artefacts—code, runtime state, and protocol mechanics.</p>
           <ul class="focus-topics">
-            <li>Operating system security</li><li>Binary analysis</li><li>Reverse engineering</li><li>Memory safety</li><li>Program analysis</li><li>Vulnerability discovery</li><li>Runtime protection</li>
+            <li><a href="/experience/#work">Operating system security</a></li><li><a href="/blog/how-on-earth/">Binary analysis</a></li><li><a href="/blog/?cat=reverse+engineering">Reverse engineering</a></li><li><a href="/research/#binary-crypto-analysis">Memory safety</a></li><li><a href="/research/#binary-crypto-analysis">Program analysis</a></li><li><a href="/blog/?cat=ctf+writeups">Vulnerability discovery</a></li><li><a href="/research/#systems-security">Runtime protection</a></li>
           </ul>
         </article>
-        <article class="focus-card">
-          <h3>Intelligent Cyber Defence</h3>
+        <article class="focus-card focus-card-link" data-card-href="/blog/?cat=threat+intelligence">
+          <h3><a href="/blog/?cat=threat+intelligence">Intelligent Cyber Defence</a></h3>
           <p>Combining multi-source threat intelligence with careful automation so human analysts receive structured, auditable evidence rather than opaque alerts.</p>
           <ul class="focus-topics">
-            <li>Threat intelligence</li><li>Security automation</li><li>Behavioural analytics</li><li>Explainable detection</li><li>Multi-source intelligence correlation</li>
+            <li><a href="/blog/?cat=threat+intelligence">Threat intelligence</a></li><li><a href="/projects/kumbh-shield/">Security automation</a></li><li><a href="/projects/narco-intel/">Behavioural analytics</a></li><li><a href="/blog/provenance-in-threat-intelligence/">Explainable detection</a></li><li><a href="/research/#provenance-aware-cti">Multi-source intelligence correlation</a></li>
           </ul>
         </article>
         </div>
@@ -166,57 +166,57 @@
           <a href="/projects/" class="section-more">All 6 projects &amp; archive →</a>
         </div>
         <div class="work-list">
-        <article class="work-row">
+        <article class="work-row" data-card-href="/projects/kumbh-shield/">
           <div class="work-meta">
-            <span>2027</span>
-            <span class="badge badge-private">Private Deployment</span>
+            <a href="/projects/?q=2027" class="meta-link" title="Projects from 2027">2027</a>
+            <a href="/projects/?cat=private" class="badge badge-private" title="Filter Private Deployment projects">Private Deployment</a>
           </div>
           <div class="work-body">
             <h3><a href="/projects/kumbh-shield/">KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC</a></h3>
             <p class="work-summary">Sanitised overview of an Ardh Mahakumbh 2027 SOC platform designed for cyber threat monitoring across phishing, fraud, and misinformation.</p>
-            <p class="work-stack">Python · FastAPI · React · OSINT · Local LLMs · SOC Workflows</p>
+            <div class="chip-row"><a href="/projects/?q=python" class="chip-link" title="Filter projects using Python">Python</a><a href="/projects/?q=fastapi" class="chip-link" title="Filter projects using FastAPI">FastAPI</a><a href="/projects/?q=react" class="chip-link" title="Filter projects using React">React</a><a href="/projects/?q=osint" class="chip-link" title="Filter projects using OSINT">OSINT</a><a href="/projects/?q=local+llms" class="chip-link" title="Filter projects using Local LLMs">Local LLMs</a><a href="/projects/?q=soc+workflows" class="chip-link" title="Filter projects using SOC Workflows">SOC Workflows</a></div>
             <div class="work-links">
               <a href="/projects/kumbh-shield/">Read technical write-up →</a>
               
             </div>
           </div>
-        </article>        <article class="work-row">
+        </article>        <article class="work-row" data-card-href="/projects/narco-intel/">
           <div class="work-meta">
-            <span>2026–2027</span>
-            <span class="badge badge-private">Private Deployment</span>
+            <a href="/projects/?q=2026" class="meta-link" title="Projects from 2026–2027">2026–2027</a>
+            <a href="/projects/?cat=private" class="badge badge-private" title="Filter Private Deployment projects">Private Deployment</a>
           </div>
           <div class="work-body">
             <h3><a href="/projects/narco-intel/">NARCO-INTEL</a></h3>
             <p class="work-summary">Sanitised overview of a local AI-powered intelligence and early-warning platform built with privacy-preserving NLP and semantic clustering.</p>
-            <p class="work-stack">Python · PyTorch · NLP · Embeddings · Local LLMs</p>
+            <div class="chip-row"><a href="/projects/?q=python" class="chip-link" title="Filter projects using Python">Python</a><a href="/projects/?q=pytorch" class="chip-link" title="Filter projects using PyTorch">PyTorch</a><a href="/projects/?q=nlp" class="chip-link" title="Filter projects using NLP">NLP</a><a href="/projects/?q=embeddings" class="chip-link" title="Filter projects using Embeddings">Embeddings</a><a href="/projects/?q=local+llms" class="chip-link" title="Filter projects using Local LLMs">Local LLMs</a></div>
             <div class="work-links">
               <a href="/projects/narco-intel/">Read technical write-up →</a>
               
             </div>
           </div>
-        </article>        <article class="work-row">
+        </article>        <article class="work-row" data-card-href="/projects/accountability-tracker-2027/">
           <div class="work-meta">
-            <span>2027</span>
-            <span class="badge badge-public">Public</span>
+            <a href="/projects/?q=2027" class="meta-link" title="Projects from 2027">2027</a>
+            <a href="/projects/?cat=public" class="badge badge-public" title="Filter Public projects">Public</a>
           </div>
           <div class="work-body">
             <h3><a href="/projects/accountability-tracker-2027/">My Accountability Tracker 2027</a></h3>
             <p class="work-summary">Local-first web app for daily research habits, Sunday commitments, topic backlogs, 365-day consistency heatmaps, evening journals, and optional Firebase sync.</p>
-            <p class="work-stack">TypeScript · React · Vite · Tailwind CSS · IndexedDB · Firebase</p>
+            <div class="chip-row"><a href="/projects/?q=typescript" class="chip-link" title="Filter projects using TypeScript">TypeScript</a><a href="/projects/?q=react" class="chip-link" title="Filter projects using React">React</a><a href="/projects/?q=vite" class="chip-link" title="Filter projects using Vite">Vite</a><a href="/projects/?q=tailwind+css" class="chip-link" title="Filter projects using Tailwind CSS">Tailwind CSS</a><a href="/projects/?q=indexeddb" class="chip-link" title="Filter projects using IndexedDB">IndexedDB</a><a href="/projects/?q=firebase" class="chip-link" title="Filter projects using Firebase">Firebase</a></div>
             <div class="work-links">
               <a href="/projects/accountability-tracker-2027/">Read technical write-up →</a>
               <a href="https://yuvrajbadgoti.ai.studio/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a><a href="https://github.com/yuvrajbadgoti/accountability-tracker-2027" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a>
             </div>
           </div>
-        </article>        <article class="work-row">
+        </article>        <article class="work-row" data-card-href="/projects/macchanger/">
           <div class="work-meta">
-            <span>2023</span>
-            <span class="badge badge-public">Public</span>
+            <a href="/projects/?q=2023" class="meta-link" title="Projects from 2023">2023</a>
+            <a href="/projects/?cat=public" class="badge badge-public" title="Filter Public projects">Public</a>
           </div>
           <div class="work-body">
             <h3><a href="/projects/macchanger/">macchanger</a></h3>
             <p class="work-summary">Minimal Python wrapper around ifconfig for safely resetting a Linux network interface and assigning a custom MAC address in controlled labs.</p>
-            <p class="work-stack">Python · Linux · subprocess · Networking</p>
+            <div class="chip-row"><a href="/projects/?q=python" class="chip-link" title="Filter projects using Python">Python</a><a href="/projects/?q=linux" class="chip-link" title="Filter projects using Linux">Linux</a><a href="/projects/?q=subprocess" class="chip-link" title="Filter projects using subprocess">subprocess</a><a href="/projects/?q=networking" class="chip-link" title="Filter projects using Networking">Networking</a></div>
             <div class="work-links">
               <a href="/projects/macchanger/">Read technical write-up →</a>
               <a href="https://github.com/yuvrajbadgoti/macchanger" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a>
@@ -232,70 +232,83 @@
           <a href="/blog/" class="section-more">Browse all 17 entries →</a>
         </div>
         <div class="work-list">
-        <article class="writing-row">
+        <article class="writing-row" data-card-href="/blog/tor-relay-network-analysis/">
           <div class="writing-meta-col">
-            <span>31 Dec 2026</span>
-            <span>Site · 7 min read</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">31 Dec 2026</a>
+            <span><a href="/blog/?source=site" class="meta-link">Site</a> · 7 min read</span>
           </div>
           <div class="writing-content">
             <h3><a href="/blog/tor-relay-network-analysis/">A Structural and Temporal Analysis of the Tor Relay Network</a></h3>
             <p>How the Tor relay network actually operates—comparing major darknets, Tor-over-VPN tradeoffs, safe isolation, 512-byte cell structure, relay roles, Tor Metrics, and latency vs. MITM attack surfaces.</p>
-            <span class="badge badge-neutral">Technical Article</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=technical+article" class="badge badge-neutral">Technical Article</a>
+              <a href="/blog/?cat=systems+security" class="chip-link">Systems Security</a><a href="/blog/?cat=threat+intelligence" class="chip-link">Threat Intelligence</a><a href="/blog/?cat=osint" class="chip-link">OSINT</a>
+            </div>
           </div>
-        </article>
-        <article class="writing-row">
+        </article>        <article class="writing-row" data-card-href="/blog/how-on-earth/">
           <div class="writing-meta-col">
-            <span>28 Dec 2026</span>
-            <span>Site · 6 min read</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">28 Dec 2026</a>
+            <span><a href="/blog/?source=site" class="meta-link">Site</a> · 6 min read</span>
           </div>
           <div class="writing-content">
             <h3><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a></h3>
             <p>Reversing a 64-bit Linux ELF binary in Ghidra to bypass an opaque predicate blocking FUN_004011a9, reconstructing 29 little-endian ciphertext bytes, and decrypting the RC4-like flag routine.</p>
-            <span class="badge badge-neutral">CTF Writeup</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=ctf+writeup" class="badge badge-neutral">CTF Writeup</a>
+              <a href="/blog/?cat=ctf+writeups" class="chip-link">CTF Writeups</a><a href="/blog/?cat=reverse+engineering" class="chip-link">Reverse Engineering</a><a href="/blog/?cat=systems+security" class="chip-link">Systems Security</a>
+            </div>
           </div>
-        </article>
-        <article class="writing-row">
+        </article>        <article class="writing-row" data-card-href="/blog/nonce-reuse/">
           <div class="writing-meta-col">
-            <span>28 Dec 2026</span>
-            <span>Site · 5 min read</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">28 Dec 2026</a>
+            <span><a href="/blog/?source=site" class="meta-link">Site</a> · 5 min read</span>
           </div>
           <div class="writing-content">
             <h3><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a></h3>
             <p>Recovering a secp256k1 private key from two ECDSA signatures sharing the same r value, accounting for negated nonces, verifying both signatures, and decrypting the flag with a zero-dependency Python solver.</p>
-            <span class="badge badge-neutral">CTF Writeup</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=ctf+writeup" class="badge badge-neutral">CTF Writeup</a>
+              <a href="/blog/?cat=ctf+writeups" class="chip-link">CTF Writeups</a><a href="/blog/?cat=cryptography" class="chip-link">Cryptography</a><a href="/blog/?cat=systems+security" class="chip-link">Systems Security</a>
+            </div>
           </div>
-        </article>
-        <article class="writing-row">
+        </article>        <article class="writing-row" data-card-href="https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/" data-card-external="true">
           <div class="writing-meta-col">
-            <span>7 Apr 2026</span>
-            <span>iZOOlogic · External</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">7 Apr 2026</a>
+            <span><a href="/blog/?source=izoologic" class="meta-link">iZOOlogic</a> · External</span>
           </div>
           <div class="writing-content">
             <h3><a href="https://izoologic.com/threat-advisory/alleged-breachforums-exit-scam-triggers-emergence-of-pwnforums/" target="_blank" rel="noopener noreferrer">Alleged BreachForums Exit Scam Triggers Emergence of PwnForums <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
             <p>Tracks the rise of PwnForums after the collapse and alleged exit scam of BreachForums, including claimed retention of historical posts and user databases up to March 28, 2026.</p>
-            <span class="badge badge-neutral">Threat Advisory</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=threat+advisory" class="badge badge-neutral">Threat Advisory</a>
+              <a href="/blog/?cat=threat+intelligence" class="chip-link">Threat Intelligence</a><a href="/blog/?cat=osint" class="chip-link">OSINT</a><a href="/blog/?cat=research+notes" class="chip-link">Research Notes</a>
+            </div>
           </div>
-        </article>
-        <article class="writing-row">
+        </article>        <article class="writing-row" data-card-href="https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/" data-card-external="true">
           <div class="writing-meta-col">
-            <span>4 Feb 2026</span>
-            <span>iZOOlogic · External</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">4 Feb 2026</a>
+            <span><a href="/blog/?source=izoologic" class="meta-link">iZOOlogic</a> · External</span>
           </div>
           <div class="writing-content">
             <h3><a href="https://izoologic.com/web-app-security/how-molt-road-became-the-dark-web-of-autonomous-systems/" target="_blank" rel="noopener noreferrer">The AI Agent Black Market: How Molt Road Became the Dark Web of Autonomous Systems <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
             <p>Investigates Molt Road, an underground marketplace trading bulk credentials, weaponised agent skills, exploits, and poisoned memory files targeting autonomous AI agents.</p>
-            <span class="badge badge-neutral">Threat Investigation</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=threat+investigation" class="badge badge-neutral">Threat Investigation</a>
+              <a href="/blog/?cat=ai+security" class="chip-link">AI Security</a><a href="/blog/?cat=threat+intelligence" class="chip-link">Threat Intelligence</a><a href="/blog/?cat=research+notes" class="chip-link">Research Notes</a>
+            </div>
           </div>
-        </article>
-        <article class="writing-row">
+        </article>        <article class="writing-row" data-card-href="https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e" data-card-external="true">
           <div class="writing-meta-col">
-            <span>2 Jan 2026</span>
-            <span>Medium · External</span>
+            <a href="/blog/?year=2026" class="meta-link" title="Filter 2026 writing">2 Jan 2026</a>
+            <span><a href="/blog/?source=medium" class="meta-link">Medium</a> · External</span>
           </div>
           <div class="writing-content">
             <h3><a href="https://medium.com/@yuvrajbadgoti/finding-the-real-origin-ips-hiding-behind-cloudflare-or-tor-d129a231b47e" target="_blank" rel="noopener noreferrer">Finding The Real Origin IPs Hiding Behind CloudFlare or Tor <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></h3>
             <p>Practical methods for uncovering origin server IPs behind Cloudflare or Tor hidden services using SSL certificates, DNS history, HTTP headers, content IDs, Shodan favicon hashes, and SSH key fingerprinting.</p>
-            <span class="badge badge-neutral">Technical Guide</span>
+            <div class="chip-row" style="margin-bottom:0;">
+              <a href="/blog/?q=technical+guide" class="badge badge-neutral">Technical Guide</a>
+              <a href="/blog/?cat=osint" class="chip-link">OSINT</a><a href="/blog/?cat=threat+intelligence" class="chip-link">Threat Intelligence</a><a href="/blog/?cat=research+notes" class="chip-link">Research Notes</a>
+            </div>
           </div>
         </article>
         </div>
@@ -307,40 +320,40 @@
           <a href="/achievements/" class="section-more">Full achievements &amp; certs →</a>
         </div>
         <div class="compact-list">
-        <div class="compact-row">
-          <span class="compact-key">Award</span>
-          <span class="compact-title">Shodhprayas 2025</span>
+        <div class="compact-row" data-card-href="/achievements/#awards">
+          <a href="/achievements/#awards" class="compact-key">Award</a>
+          <span class="compact-title"><a href="/achievements/#awards">Shodhprayas 2025</a></span>
           <span class="compact-note">Best Product and Prototype Display Award</span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">Award</span>
-          <span class="compact-title">ISEA–ISAP 2026</span>
+        <div class="compact-row" data-card-href="https://iitjammu.ac.in/isea-isap2027/" data-card-external="true">
+          <a href="/achievements/#awards" class="compact-key">Award</a>
+          <span class="compact-title"><a href="https://iitjammu.ac.in/isea-isap2027/" target="_blank" rel="noopener noreferrer">ISEA–ISAP 2026 <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
           <span class="compact-note">Programme Participant</span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">1st</span>
-          <span class="compact-title">Let’s Exploit CTF</span>
-          <span class="compact-note">With team YCF</span>
+        <div class="compact-row" data-card-href="https://ycfteam.in/" data-card-external="true">
+          <a href="/achievements/#ctf" class="compact-key">1st</a>
+          <span class="compact-title"><a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">Let’s Exploit CTF <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
+          <span class="compact-note"><a href="https://ycfteam.in/" target="_blank" rel="noopener noreferrer">With team YCF</a></span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">2nd</span>
-          <span class="compact-title">e-Zenevia 2022</span>
-          <span class="compact-note">Bennett University security team, Greater Noida</span>
+        <div class="compact-row" data-card-href="https://www.bennett.edu.in/" data-card-external="true">
+          <a href="/achievements/#ctf" class="compact-key">2nd</a>
+          <span class="compact-title"><a href="https://www.bennett.edu.in/" target="_blank" rel="noopener noreferrer">e-Zenevia 2022 <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
+          <span class="compact-note"><a href="https://www.bennett.edu.in/" target="_blank" rel="noopener noreferrer">Bennett University security team, Greater Noida</a></span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">12th</span>
-          <span class="compact-title">Anveshnam 2023</span>
-          <span class="compact-note">IIT Jammu and DRDO</span>
+        <div class="compact-row" data-card-href="https://www.iitjammu.ac.in/" data-card-external="true">
+          <a href="/achievements/#ctf" class="compact-key">12th</a>
+          <span class="compact-title"><a href="https://www.iitjammu.ac.in/" target="_blank" rel="noopener noreferrer">Anveshnam 2023 <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
+          <span class="compact-note"><a href="https://www.drdo.gov.in/" target="_blank" rel="noopener noreferrer">IIT Jammu and DRDO</a></span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">14th</span>
-          <span class="compact-title">IIT Bombay 2023</span>
-          <span class="compact-note">Final round</span>
+        <div class="compact-row" data-card-href="https://www.iitb.ac.in/" data-card-external="true">
+          <a href="/achievements/#ctf" class="compact-key">14th</a>
+          <span class="compact-title"><a href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer">IIT Bombay 2023 <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
+          <span class="compact-note"><a href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer">Final round</a></span>
         </div>
-        <div class="compact-row">
-          <span class="compact-key">14th</span>
-          <span class="compact-title">ApoorvCTF</span>
-          <span class="compact-note">IIT Kottayam</span>
+        <div class="compact-row" data-card-href="https://ctftime.org/ctf/1083/" data-card-external="true">
+          <a href="/achievements/#ctf" class="compact-key">14th</a>
+          <span class="compact-title"><a href="https://ctftime.org/ctf/1083/" target="_blank" rel="noopener noreferrer">ApoorvCTF <span aria-hidden="true" style="font-size:0.85em;opacity:0.7;">↗</span></a></span>
+          <span class="compact-note"><a href="https://iiitkottayam.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kottayam</a></span>
         </div>
         </div>
       </section>
@@ -405,10 +418,11 @@
         <div class="cta-panel">
           <div>
             <h2 id="contact-cta-heading">Interested in collaborating or discussing PhD 2028 opportunities?</h2>
-            <p>I welcome conversations about AI security, systems security, threat intelligence provenance, open-source security tooling, and research engineering roles.</p>
+            <p>I welcome conversations about <a href="/blog/?cat=ai+security">AI security</a>, <a href="/blog/?cat=systems+security">systems security</a>, <a href="/research/#provenance-aware-cti">threat intelligence provenance</a>, open-source tooling, and research engineering roles.</p>
           </div>
           <div class="btn-row" style="margin:0;">
             <a href="mailto:yuvrajbadgoti@gmail.com" class="btn btn-primary">Email Me</a>
+            <button type="button" class="copy-email-btn" data-copy-text="yuvrajbadgoti@gmail.com">Copy email</button>
             <a href="/contact/" class="btn btn-secondary">Contact Details</a>
           </div>
         </div>
@@ -418,7 +432,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2027 Yuvraj Badgoti · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
+      <span>© 2027 Yuvraj Badgoti · <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer" class="meta-link">IIT Roorkee</a> · <a href="/contact/" class="meta-link">Open to PhD 2028 &amp; research collaborations</a></span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
@@ -426,6 +440,8 @@
         <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>
       </div>
     </div>
   </footer>

@@ -95,20 +95,20 @@
     <article class="narrow">
       <a href="/projects/" class="back-link">← All projects</a>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
-        <span class="badge badge-private">Private Deployment</span>
-        <span class="badge badge-neutral">Threat Intelligence</span>
+        <a href="/projects/?cat=private" class="badge badge-private" title="Filter Private Deployment projects">Private Deployment</a>
+        <a href="/projects/?cat=threat+intelligence" class="badge badge-neutral">Threat Intelligence</a>
       </div>
       <h1 class="page-title">KUMBH-SHIELD 2027 — Ardh Mahakumbh SOC</h1>
       <p class="page-subtitle">Sanitised overview of an Ardh Mahakumbh 2027 SOC platform designed for cyber threat monitoring across phishing, fraud, and misinformation.</p>
 
       <dl class="meta-table">
-        <div class="meta-table-row"><dt>Year</dt><dd class="mono">2027</dd></div>
+        <div class="meta-table-row"><dt>Year</dt><dd class="mono"><a href="/projects/?q=2027" class="meta-link">2027</a></dd></div>
         <div class="meta-table-row"><dt>Status</dt><dd>Private government project — source code &amp; telemetry not public</dd></div>
         <div class="meta-table-row"><dt>Live demo</dt><dd>Not publicly accessible (private deployment / CLI or notebook)</dd></div>
 
         <div class="meta-table-row"><dt>Repository</dt><dd>Private government project (source code not public)</dd></div>
 
-        <div class="meta-table-row"><dt>Technologies</dt><dd class="mono">Python · FastAPI · React · OSINT · Local LLMs · SOC Workflows</dd></div>
+        <div class="meta-table-row"><dt>Technologies</dt><dd><div class="chip-row"><a href="/projects/?q=python" class="chip-link" title="Filter projects using Python">Python</a><a href="/projects/?q=fastapi" class="chip-link" title="Filter projects using FastAPI">FastAPI</a><a href="/projects/?q=react" class="chip-link" title="Filter projects using React">React</a><a href="/projects/?q=osint" class="chip-link" title="Filter projects using OSINT">OSINT</a><a href="/projects/?q=local+llms" class="chip-link" title="Filter projects using Local LLMs">Local LLMs</a><a href="/projects/?q=soc+workflows" class="chip-link" title="Filter projects using SOC Workflows">SOC Workflows</a></div></dd></div>
       </dl>
 
       <div class="prose article-prose">
@@ -136,7 +136,7 @@
           <rect x="14" y="14" width="732" height="182" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="4 5"/>
           <text x="380" y="34" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ink-subtle)">SANITISED ON-PREMISES CONCEPTUAL PIPELINE (PRIVATE DEPLOYMENT)</text>
           <rect x="34" y="62" width="150" height="74" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"/><text x="109.0" y="95.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="var(--ink)">Open-Source Inputs</text><text x="109.0" y="113.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">phishing · fraud · osint</text>
-          <rect x="224" y="62" width="155" height="74" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"/><text x="301.5" y="95.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="var(--ink)">Ingestion &amp;amp; Rules</text><text x="301.5" y="113.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">normalise · dedupe</text>
+          <rect x="224" y="62" width="155" height="74" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"/><text x="301.5" y="95.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="var(--ink)">Ingestion &amp; Rules</text><text x="301.5" y="113.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">normalise · dedupe</text>
           <rect x="419" y="62" width="150" height="74" rx="6" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/><text x="494.0" y="95.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="var(--ink)">FastAPI + Local LLM</text><text x="494.0" y="113.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">enrichment · triage</text>
           <rect x="609" y="62" width="118" height="74" rx="6" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.4"/><text x="668.0" y="95.0" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="var(--ink)">SOC Console</text><text x="668.0" y="113.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-subtle)">human review</text>
           <line x1="184" y1="99" x2="222" y2="99" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr)"/>
@@ -168,14 +168,14 @@
 
       <aside class="caveat-box" aria-labelledby="caveat-kumbh-shield">
         <h2 id="caveat-kumbh-shield">Disclosure &amp; Scope</h2>
-        <p>Private government project. Descriptions and architecture diagram above are strictly sanitised high-level abstractions. No confidential information, credentials, internal infrastructure, or live URLs are disclosed.</p>
+        <p>Private government project. Descriptions and architecture diagram above are strictly sanitised high-level abstractions. No confidential information, credentials, internal infrastructure, or live URLs are disclosed. <a href="/contact/">Get in touch →</a></p>
       </aside>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 2027 Yuvraj Badgoti · IIT Roorkee · Open to PhD 2028 &amp; research collaborations</span>
+      <span>© 2027 Yuvraj Badgoti · <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer" class="meta-link">IIT Roorkee</a> · <a href="/contact/" class="meta-link">Open to PhD 2028 &amp; research collaborations</a></span>
       <div class="footer-links">
         <a href="/contact/">Contact</a>
         <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
@@ -183,6 +183,8 @@
         <a href="/sitemap.xml">Sitemap</a>
         <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>
       </div>
     </div>
   </footer>
