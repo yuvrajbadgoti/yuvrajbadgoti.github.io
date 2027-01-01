@@ -290,6 +290,13 @@ window.SITE_SEARCH_INDEX = [
     "text": "Medium @yuvrajbadgoti Technical guides & notes profile link"
   },
   {
+    "title": "TryHackMe — CROWNPRINCE",
+    "type": "Profile",
+    "url": "https://tryhackme.com/p/CROWNPRINCE",
+    "external": true,
+    "text": "TryHackMe CROWNPRINCE Hands-on cybersecurity labs & rooms profile link"
+  },
+  {
     "title": "HackerOne — crownprince010",
     "type": "Profile",
     "url": "https://hackerone.com/crownprince010",

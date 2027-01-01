@@ -1175,7 +1175,7 @@ def build_achievements():
           <li><strong>Organiser, YCTF:</strong> Coordinated a national cybersecurity CTF contest with more than 500 participants.</li>
           <li><strong>Mentor, <a href="{esc(LINKS['topmate'])}" target="_blank" rel="noopener noreferrer">Topmate</a>:</strong> Offers 1:1 cybersecurity career guidance and beginner ethical-hacking mentoring sessions.</li>
           <li><strong>Educator, <a href="{esc(LINKS['youtube'])}" target="_blank" rel="noopener noreferrer">YouTube</a>:</strong> Publishes walkthroughs on <a href="{esc(LINKS['playlist_ctf'])}" target="_blank" rel="noopener noreferrer">CTF challenges</a>, <a href="{esc(LINKS['playlist_ceh'])}" target="_blank" rel="noopener noreferrer">CEH exam review</a>, malware analysis, and penetration testing.</li>
-          <li><strong>Bug bounty &amp; researcher profiles:</strong> <a href="{esc(LINKS['comolho'])}" target="_blank" rel="noopener noreferrer">Com Olho (Top 10%)</a> · <a href="{esc(LINKS['hackerone'])}" target="_blank" rel="noopener noreferrer">HackerOne (crownprince010)</a>.</li>
+          <li><strong>Hands-on security &amp; researcher profiles:</strong> <a href="{esc(LINKS['tryhackme'])}" target="_blank" rel="noopener noreferrer">TryHackMe (CROWNPRINCE)</a> · <a href="{esc(LINKS['comolho'])}" target="_blank" rel="noopener noreferrer">Com Olho (Top 10%)</a> · <a href="{esc(LINKS['hackerone'])}" target="_blank" rel="noopener noreferrer">HackerOne (crownprince010)</a>.</li>
         </ul>
       </section>
 

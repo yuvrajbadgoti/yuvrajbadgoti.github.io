@@ -24,7 +24,8 @@
       "ycf_team_roster": "https://ycfteam.in/team",
       "hackerone": "https://hackerone.com/crownprince010",
       "topmate": "https://topmate.io/yuvrajbadgoti",
-      "comolho": "https://cyber.comolho.com/researcher/profile/yuvrajbadgoti/"
+      "comolho": "https://cyber.comolho.com/researcher/profile/yuvrajbadgoti/",
+      "tryhackme": "https://tryhackme.com/p/CROWNPRINCE"
     }
   },
   "research_focus": [
@@ -1197,6 +1198,12 @@
       "handle": "@yuvrajbadgoti",
       "url": "https://medium.com/@yuvrajbadgoti",
       "note": "Technical guides & notes"
+    },
+    {
+      "name": "TryHackMe",
+      "handle": "CROWNPRINCE",
+      "url": "https://tryhackme.com/p/CROWNPRINCE",
+      "note": "Hands-on cybersecurity labs & rooms"
     },
     {
       "name": "HackerOne",
