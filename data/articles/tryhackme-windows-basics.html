@@ -1,0 +1,158 @@
+      <div class="prose article-prose">
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-01.png" alt="TryHackMe room banner for Windows Basics — Learn to navigate Windows, manage files, and use essential system tools (45 min)." width="1617" height="242" decoding="async">
+          <figcaption>Fig. 1 — TryHackMe room: <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">Windows Basics ↗</a> (Beginner · 45 min).</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="https://tryhackme.com/room/windowsbasics" class="download-pill" target="_blank" rel="noopener noreferrer">Open Room on TryHackMe ↗</a>
+          <a href="https://tryhackme.com/p/CROWNPRINCE" class="download-pill" target="_blank" rel="noopener noreferrer">Profile: CROWNPRINCE ↗</a>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>I completed the <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe Windows Basics</a> room to practise navigating a Windows operating system from an administrative and security-oriented perspective rather than just everyday desktop use.</p>
+        <p>Many cybersecurity investigations involve analysing Windows hosts—inspecting running processes, locating suspicious files, checking account sessions, and reviewing built-in defensive controls. The lab provides a <strong>Windows Server 2019</strong> workstation and frames each exercise as onboarding for a fictional company called <em>TryHatMe</em>.</p>
+        <ul>
+          <li><strong>Lab:</strong> <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe – Windows Basics ↗</a></li>
+          <li><strong>Operating System:</strong> Windows Server 2019 Datacenter</li>
+          <li><strong>Estimated Time:</strong> 45 minutes</li>
+        </ul>
+
+        <h2>Task 1 – Introduction</h2>
+        <p>Task 1 outlines the room’s goals: becoming comfortable with the Windows graphical interface, file management, system settings, and built-in security tools. Starting the lab machine launches a Windows Server 2019 desktop directly in the browser.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-02.png" alt="Windows Server 2019 desktop showing shortcuts for Recycle Bin, Settings, About your PC, Task Manager, Control Panel, Windows Security, TryHatMe Onboarding, and Windows Defender Firewall." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 2 — Initial Windows Server 2019 desktop environment with administrative and onboarding shortcuts.</figcaption>
+        </figure>
+
+        <h2>Task 2 – Exploring the Windows Workspace</h2>
+        <p>This task covers navigating core Windows desktop elements—<strong>Desktop</strong>, <strong>Taskbar</strong>, <strong>Start Menu</strong>, <strong>Search</strong>, <strong>Task View</strong>, and the <strong>System Tray</strong>—alongside inspecting system specifications and onboarding files.</p>
+
+        <h3>Challenge 1 – Finding the Device Name</h3>
+        <p><em>Question: What is the Device name specified?</em></p>
+        <p>Double-clicking the <strong>About your PC</strong> shortcut opens <em>Settings → System → About</em>. Under <em>Device specifications</em>, the <strong>Device name</strong> field identifies the workstation hostname as <strong><code>TryHatMe</code></strong>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-03.png" alt="Windows Settings About page highlighting Device name TryHatMe, Processor AMD EPYC 7571 2.20 GHz, Installed RAM 4.00 GB, and 64-bit operating system." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 3 — <em>About your PC</em> showing Device name <code>TryHatMe</code> under <em>Device specifications</em>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Hostnames identify endpoints inside a network and are one of the first fields correlated when triaging security alerts.</p>
+
+        <h3>Challenge 2 – Checking Installed RAM</h3>
+        <p><em>Question: How much RAM is installed on your new work PC?</em></p>
+        <p>Remaining on the <em>About</em> page under <em>Device specifications</em>, the <strong>Installed RAM</strong> field reports <strong><code>4.00 GB</code></strong>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-04.png" alt="Windows Settings About page with a red arrow pointing to Installed RAM: 4.00 GB." width="941" height="708" loading="lazy" decoding="async">
+          <figcaption>Fig. 4 — Physical memory reported as <code>4.00 GB</code> under <em>Device specifications</em>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> RAM backs active OS operations and running processes; monitoring memory helps detect abnormal resource consumption.</p>
+
+        <h3>Challenge 3 – Identifying the Windows Version</h3>
+        <p><em>Question: Which Version of Windows Server 2019 Datacenter is installed?</em></p>
+        <p>Scrolling down to <em>Windows specifications</em> shows <strong>Edition:</strong> Windows Server 2019 Datacenter, <strong>Version:</strong> <strong><code>1809</code></strong>, and <strong>OS build:</strong> <code>17763.8146</code> (installed <code>3/17/2021</code>).</p>
+        <figure class="article-figure is-compact">
+          <img src="/blog/tryhackme-windows-basics/step-05.png" alt="Windows specifications section with a red arrow pointing to Version 1809 on Windows Server 2019 Datacenter, OS build 17763.8146." width="670" height="436" loading="lazy" decoding="async">
+          <figcaption>Fig. 5 — <em>Windows specifications</em> identifying Version <code>1809</code> (OS build <code>17763.8146</code>).</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Exact OS versions and builds matter when verifying patch levels, software compatibility, and known CVEs.</p>
+
+        <h3>Challenge 4 – Finding the Flag in Welcome.txt</h3>
+        <p><em>Question: What is the flag value found within Welcome.txt?</em></p>
+        <p>Opening the <strong>TryHatMe Onboarding</strong> folder on the desktop in File Explorer reveals <code>NewHireDocs</code>, <code>TryHatMeWelcome</code>, and <code>Welcome.txt</code>. Opening <code>Welcome.txt</code> in Notepad displays the first flag.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-06.png" alt="File Explorer showing TryHatMe Onboarding contents and Notepad displaying Welcome.txt with flag THM{welcome_to_tryhatme!}." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 6 — Inspecting <code>Desktop\TryHatMe Onboarding\Welcome.txt</code> in Notepad.</figcaption>
+        </figure>
+        <div class="flag-box">
+          <span class="flag-label">Flag — Welcome.txt</span>
+          THM{welcome_to_tryhatme!}
+        </div>
+        <p><strong>What I learned:</strong> Navigating Windows’ hierarchical directory layout and inspecting file paths is foundational for host-based investigations.</p>
+
+        <h2>Task 3 – Configuring and Securing Windows</h2>
+        <p>Task 3 shifts to software installation, regional configuration, Task Manager session inspection, Windows Security antivirus scanning, and Windows Defender Firewall.</p>
+
+        <h3>Challenge 5 – Installing and Running an Application</h3>
+        <p><em>Question: What is the flag value you receive after installing and running the application?</em></p>
+        <p>Inside <code>Desktop\TryHatMe Onboarding</code>, launching the <code>TryHatMeWelcome</code> installer, completing the setup wizard, and running the application opens a welcome dialog containing the second flag.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-07.png" alt="TryHatMeWelcome dialog box displaying Welcome to the Team. Here is your flag: THM{your_first_day!}." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 7 — Output dialog after installing and running <code>TryHatMeWelcome</code>.</figcaption>
+        </figure>
+        <div class="flag-box">
+          <span class="flag-label">Flag — TryHatMeWelcome</span>
+          THM{your_first_day!}
+        </div>
+        <p><strong>What I learned:</strong> On real systems, always verify the source, publisher signature, and integrity of executable installers or MSI packages before running them.</p>
+
+        <h3>Challenge 6 – Checking the Country or Region</h3>
+        <p><em>Question: Which country or region is your computer currently set to?</em></p>
+        <p>Navigating to <em>Settings → Time &amp; Language → Region</em> shows <strong>Country or region:</strong> <strong><code>United States</code></strong> (with regional format <code>Recommended [English (United States)]</code>).</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-08.png" alt="Windows Settings Time and Language Region page showing Country or region set to United States." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 8 — Regional configuration set to <code>United States</code>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Regional settings control locale-dependent formatting (dates, times, currency) and language defaults, which also affect how log timestamps appear to analysts.</p>
+
+        <h3>Challenge 7 – Identifying the Logged-in User</h3>
+        <p><em>Question: Which account is currently logged in?</em></p>
+        <p>Opening <strong>Task Manager</strong> and selecting the <strong>Users</strong> tab lists the active account session as <strong><code>Administrator</code></strong> (showing 21 processes and 94.8 MB memory at the time of capture).</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-09.png" alt="Windows Task Manager Users tab showing Administrator (21) as the logged-in account using 0% CPU and 94.8 MB memory." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 9 — Active session identified under Task Manager’s <em>Users</em> tab: <code>Administrator</code>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Task Manager’s <em>Users</em> tab provides a quick view of logged-in sessions and their resource footprints during live host triage.</p>
+
+        <h3>Challenge 8 – Identifying the Detected File</h3>
+        <p><em>Question: What is the file name shown in the Affected items section?</em></p>
+        <p>In <strong>Windows Security</strong>, running a custom scan against <code>Desktop\TryHatMe Onboarding</code> (<em>Virus &amp; threat protection → Scan options → Custom scan</em>) flags the EICAR test file. Inspecting <em>Threat history → See details</em> reveals the affected path:</p>
+        <pre><code>C:\Users\Administrator\Desktop\TryHatMe Onboarding\NewHireDocs\tryhatmemaldoc.txt</code></pre>
+        <p>The file name listed in <em>Affected items</em> is <strong><code>tryhatmemaldoc.txt</code></strong>. In the Threat history modal captured below, the alert is classified as <code>Tool:Win32/EICAR_Test_File</code> (Status: <em>Quarantined</em>, Alert level: <em>Severe</em>), while earlier history entries also record <code>Virus:DOS/EICAR_Test_File</code>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-10.png" alt="Windows Security Threat history modal for Tool:Win32/EICAR_Test_File showing Status Quarantined and Affected items ending in tryhatmemaldoc.txt." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 10 — Quarantined EICAR detection details highlighting <code>tryhatmemaldoc.txt</code> under <em>Affected items</em>.</figcaption>
+        </figure>
+
+        <h4>Understanding the EICAR Test File</h4>
+        <p>EICAR (European Institute for Computer Antivirus Research) provides a harmless standard test signature designed solely to verify that antivirus products trigger detections as expected—it is not real malware. From an analyst perspective, an antivirus alert is a starting point: check the affected file, exact path, associated account, and whether the file was executed or successfully quarantined.</p>
+
+        <h3>Exploring Windows Defender Firewall</h3>
+        <p>I also reviewed the <strong>Windows Defender Firewall</strong> interface and its advanced rules view. Windows Firewall segments host network policy across three profiles:</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Domain</strong></td><td>Used for systems connected to an organisation’s domain</td></tr>
+              <tr><td><strong>Private</strong></td><td>Used for trusted networks</td></tr>
+              <tr><td><strong>Public</strong></td><td>Used for untrusted networks, such as public Wi-Fi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Inbound rules:</strong> Control incoming network connections to the host.</li>
+          <li><strong>Outbound rules:</strong> Control outgoing network connections initiated from the host.</li>
+        </ul>
+
+        <h2>Task 4 – Conclusion</h2>
+        <p>Working through the room hands-on reinforced core Windows administration and defensive skills: navigating the GUI, confirming device/OS builds, traversing directories, installing software cautiously, inspecting regional settings and active user sessions, running targeted antivirus scans, and reviewing firewall profiles and rules.</p>
+
+        <h3>Next Topics to Explore</h3>
+        <p>With the GUI fundamentals documented, my next step is exploring Windows from the command line and internals level:</p>
+        <ul>
+          <li>Windows Command Prompt and PowerShell scripting</li>
+          <li>Windows Event Logs</li>
+          <li>Windows processes and services</li>
+          <li>Windows Registry</li>
+          <li>Sysinternals tools</li>
+          <li>Windows malware analysis</li>
+        </ul>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="thm-win-note">
+        <h2 id="thm-win-note">Room &amp; Source Note</h2>
+        <p>Practical learning walkthrough for the beginner <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe Windows Basics</a> room, documented from hands-on lab screenshots taken on January 2, 2027.</p>
+      </aside>

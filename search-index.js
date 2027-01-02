@@ -108,6 +108,13 @@ window.SITE_SEARCH_INDEX = [
     "text": "Introductory Jupyter notebook documenting simple linear regression fundamentals from undergraduate AI coursework. Python Jupyter Notebook Applied AI Public 2021"
   },
   {
+    "title": "TryHackMe: Windows Basics – A Hands-on Walkthrough",
+    "type": "Walkthrough",
+    "url": "/blog/tryhackme-windows-basics/",
+    "external": false,
+    "text": "Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags. Windows · Security Tools · TryHackMe Systems Security CTF Writeups Research Notes 2027"
+  },
+  {
     "title": "TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough",
     "type": "Walkthrough",
     "url": "/blog/tryhackme-operating-systems-introduction/",

@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://yuvrajbadgoti.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>TryHackMe: Windows Basics – A Hands-on Walkthrough</title>
+      <link>https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/</link>
+      <guid>https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 +0000</pubDate>
+      <description>Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.</description>
+    </item>
+    <item>
       <title>TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough</title>
       <link>https://yuvrajbadgoti.github.io/blog/tryhackme-operating-systems-introduction/</link>
       <guid>https://yuvrajbadgoti.github.io/blog/tryhackme-operating-systems-introduction/</guid>

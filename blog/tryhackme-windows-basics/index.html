@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d141d">
+  <title>TryHackMe: Windows Basics – A Hands-on Walkthrough | Yuvraj Badgoti</title>
+  <meta name="description" content="Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.">
+  <meta name="author" content="Yuvraj Badgoti">
+  <meta property="og:title" content="TryHackMe: Windows Basics – A Hands-on Walkthrough | Yuvraj Badgoti">
+  <meta property="og:description" content="Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.">
+  <meta property="og:site_name" content="Yuvraj Badgoti">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/">
+  <meta property="og:image" content="https://yuvrajbadgoti.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TryHackMe: Windows Basics – A Hands-on Walkthrough | Yuvraj Badgoti">
+  <meta name="twitter:description" content="Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.">
+  <meta name="twitter:image" content="https://yuvrajbadgoti.github.io/og-card.png">
+  <link rel="canonical" href="https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/">
+  <link rel="alternate" type="application/rss+xml" title="Yuvraj Badgoti — Writing" href="/feed.xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kristi&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "TryHackMe: Windows Basics – A Hands-on Walkthrough", "description": "Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.", "datePublished": "2027-01-02", "author": {"@type": "Person", "name": "Yuvraj Badgoti", "url": "https://yuvrajbadgoti.github.io/"}, "mainEntityOfPage": "https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/"}</script>
+  <script>
+    (function(){
+      try {
+        if (localStorage.getItem("yb-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", "#f8fafc");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="wordmark" aria-label="Yuvraj Badgoti, home">Yuvraj</a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/about/" class="nav-link">About</a>
+
+        <div class="nav-group" data-open="false">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+            Research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="dropdown">
+            <li><a href="/research/">Research profile</a></li>
+            <li><a href="/research/#directions">Current directions</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/research/#publications">Publications &amp; notes</a></li>
+          </ul>
+        </div>
+
+        <a href="/projects/" class="nav-link">Projects</a>
+        <a href="/blog/" class="nav-link" aria-current="page">Writing</a>
+        <a href="/experience/" class="nav-link">Experience</a>
+        <a href="/achievements/" class="nav-link">Achievements</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" class="icon-btn social-icon-hide-sm" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="search-open-btn" data-search-open aria-label="Search this site" title="Search (/)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="narrow">
+      <a href="/blog/" class="back-link">← All writing</a>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <a href="/blog/?q=walkthrough" class="badge badge-public">Walkthrough</a>
+        <span class="badge badge-neutral">7 min read</span>
+      </div>
+      <h1 class="page-title">TryHackMe: Windows Basics – A Hands-on Walkthrough</h1>
+      <p class="page-subtitle">Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags.</p>
+
+      <dl class="meta-table">
+        <div class="meta-table-row"><dt>Published</dt><dd class="mono"><a href="/blog/?year=2027" class="meta-link">2027-01-02</a></dd></div>
+        <div class="meta-table-row"><dt>Topic</dt><dd>Windows · Security Tools · TryHackMe</dd></div>
+        <div class="meta-table-row"><dt>Categories</dt><dd><div class="chip-row"><a href="/blog/?cat=systems+security" class="chip-link" title="View all Systems Security entries">Systems Security</a><a href="/blog/?cat=ctf+writeups" class="chip-link" title="View all CTF Writeups entries">CTF Writeups</a><a href="/blog/?cat=research+notes" class="chip-link" title="View all Research Notes entries">Research Notes</a></div></dd></div>
+        
+      </dl>
+
+      <div class="prose article-prose">
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-01.png" alt="TryHackMe room banner for Windows Basics — Learn to navigate Windows, manage files, and use essential system tools (45 min)." width="1617" height="242" decoding="async">
+          <figcaption>Fig. 1 — TryHackMe room: <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">Windows Basics ↗</a> (Beginner · 45 min).</figcaption>
+        </figure>
+
+        <div class="download-links">
+          <a href="https://tryhackme.com/room/windowsbasics" class="download-pill" target="_blank" rel="noopener noreferrer">Open Room on TryHackMe ↗</a>
+          <a href="https://tryhackme.com/p/CROWNPRINCE" class="download-pill" target="_blank" rel="noopener noreferrer">Profile: CROWNPRINCE ↗</a>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>I completed the <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe Windows Basics</a> room to practise navigating a Windows operating system from an administrative and security-oriented perspective rather than just everyday desktop use.</p>
+        <p>Many cybersecurity investigations involve analysing Windows hosts—inspecting running processes, locating suspicious files, checking account sessions, and reviewing built-in defensive controls. The lab provides a <strong>Windows Server 2019</strong> workstation and frames each exercise as onboarding for a fictional company called <em>TryHatMe</em>.</p>
+        <ul>
+          <li><strong>Lab:</strong> <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe – Windows Basics ↗</a></li>
+          <li><strong>Operating System:</strong> Windows Server 2019 Datacenter</li>
+          <li><strong>Estimated Time:</strong> 45 minutes</li>
+        </ul>
+
+        <h2>Task 1 – Introduction</h2>
+        <p>Task 1 outlines the room’s goals: becoming comfortable with the Windows graphical interface, file management, system settings, and built-in security tools. Starting the lab machine launches a Windows Server 2019 desktop directly in the browser.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-02.png" alt="Windows Server 2019 desktop showing shortcuts for Recycle Bin, Settings, About your PC, Task Manager, Control Panel, Windows Security, TryHatMe Onboarding, and Windows Defender Firewall." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 2 — Initial Windows Server 2019 desktop environment with administrative and onboarding shortcuts.</figcaption>
+        </figure>
+
+        <h2>Task 2 – Exploring the Windows Workspace</h2>
+        <p>This task covers navigating core Windows desktop elements—<strong>Desktop</strong>, <strong>Taskbar</strong>, <strong>Start Menu</strong>, <strong>Search</strong>, <strong>Task View</strong>, and the <strong>System Tray</strong>—alongside inspecting system specifications and onboarding files.</p>
+
+        <h3>Challenge 1 – Finding the Device Name</h3>
+        <p><em>Question: What is the Device name specified?</em></p>
+        <p>Double-clicking the <strong>About your PC</strong> shortcut opens <em>Settings → System → About</em>. Under <em>Device specifications</em>, the <strong>Device name</strong> field identifies the workstation hostname as <strong><code>TryHatMe</code></strong>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-03.png" alt="Windows Settings About page highlighting Device name TryHatMe, Processor AMD EPYC 7571 2.20 GHz, Installed RAM 4.00 GB, and 64-bit operating system." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 3 — <em>About your PC</em> showing Device name <code>TryHatMe</code> under <em>Device specifications</em>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Hostnames identify endpoints inside a network and are one of the first fields correlated when triaging security alerts.</p>
+
+        <h3>Challenge 2 – Checking Installed RAM</h3>
+        <p><em>Question: How much RAM is installed on your new work PC?</em></p>
+        <p>Remaining on the <em>About</em> page under <em>Device specifications</em>, the <strong>Installed RAM</strong> field reports <strong><code>4.00 GB</code></strong>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-04.png" alt="Windows Settings About page with a red arrow pointing to Installed RAM: 4.00 GB." width="941" height="708" loading="lazy" decoding="async">
+          <figcaption>Fig. 4 — Physical memory reported as <code>4.00 GB</code> under <em>Device specifications</em>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> RAM backs active OS operations and running processes; monitoring memory helps detect abnormal resource consumption.</p>
+
+        <h3>Challenge 3 – Identifying the Windows Version</h3>
+        <p><em>Question: Which Version of Windows Server 2019 Datacenter is installed?</em></p>
+        <p>Scrolling down to <em>Windows specifications</em> shows <strong>Edition:</strong> Windows Server 2019 Datacenter, <strong>Version:</strong> <strong><code>1809</code></strong>, and <strong>OS build:</strong> <code>17763.8146</code> (installed <code>3/17/2021</code>).</p>
+        <figure class="article-figure is-compact">
+          <img src="/blog/tryhackme-windows-basics/step-05.png" alt="Windows specifications section with a red arrow pointing to Version 1809 on Windows Server 2019 Datacenter, OS build 17763.8146." width="670" height="436" loading="lazy" decoding="async">
+          <figcaption>Fig. 5 — <em>Windows specifications</em> identifying Version <code>1809</code> (OS build <code>17763.8146</code>).</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Exact OS versions and builds matter when verifying patch levels, software compatibility, and known CVEs.</p>
+
+        <h3>Challenge 4 – Finding the Flag in Welcome.txt</h3>
+        <p><em>Question: What is the flag value found within Welcome.txt?</em></p>
+        <p>Opening the <strong>TryHatMe Onboarding</strong> folder on the desktop in File Explorer reveals <code>NewHireDocs</code>, <code>TryHatMeWelcome</code>, and <code>Welcome.txt</code>. Opening <code>Welcome.txt</code> in Notepad displays the first flag.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-06.png" alt="File Explorer showing TryHatMe Onboarding contents and Notepad displaying Welcome.txt with flag THM{welcome_to_tryhatme!}." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 6 — Inspecting <code>Desktop\TryHatMe Onboarding\Welcome.txt</code> in Notepad.</figcaption>
+        </figure>
+        <div class="flag-box">
+          <span class="flag-label">Flag — Welcome.txt</span>
+          THM{welcome_to_tryhatme!}
+        </div>
+        <p><strong>What I learned:</strong> Navigating Windows’ hierarchical directory layout and inspecting file paths is foundational for host-based investigations.</p>
+
+        <h2>Task 3 – Configuring and Securing Windows</h2>
+        <p>Task 3 shifts to software installation, regional configuration, Task Manager session inspection, Windows Security antivirus scanning, and Windows Defender Firewall.</p>
+
+        <h3>Challenge 5 – Installing and Running an Application</h3>
+        <p><em>Question: What is the flag value you receive after installing and running the application?</em></p>
+        <p>Inside <code>Desktop\TryHatMe Onboarding</code>, launching the <code>TryHatMeWelcome</code> installer, completing the setup wizard, and running the application opens a welcome dialog containing the second flag.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-07.png" alt="TryHatMeWelcome dialog box displaying Welcome to the Team. Here is your flag: THM{your_first_day!}." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 7 — Output dialog after installing and running <code>TryHatMeWelcome</code>.</figcaption>
+        </figure>
+        <div class="flag-box">
+          <span class="flag-label">Flag — TryHatMeWelcome</span>
+          THM{your_first_day!}
+        </div>
+        <p><strong>What I learned:</strong> On real systems, always verify the source, publisher signature, and integrity of executable installers or MSI packages before running them.</p>
+
+        <h3>Challenge 6 – Checking the Country or Region</h3>
+        <p><em>Question: Which country or region is your computer currently set to?</em></p>
+        <p>Navigating to <em>Settings → Time &amp; Language → Region</em> shows <strong>Country or region:</strong> <strong><code>United States</code></strong> (with regional format <code>Recommended [English (United States)]</code>).</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-08.png" alt="Windows Settings Time and Language Region page showing Country or region set to United States." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 8 — Regional configuration set to <code>United States</code>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Regional settings control locale-dependent formatting (dates, times, currency) and language defaults, which also affect how log timestamps appear to analysts.</p>
+
+        <h3>Challenge 7 – Identifying the Logged-in User</h3>
+        <p><em>Question: Which account is currently logged in?</em></p>
+        <p>Opening <strong>Task Manager</strong> and selecting the <strong>Users</strong> tab lists the active account session as <strong><code>Administrator</code></strong> (showing 21 processes and 94.8 MB memory at the time of capture).</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-09.png" alt="Windows Task Manager Users tab showing Administrator (21) as the logged-in account using 0% CPU and 94.8 MB memory." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 9 — Active session identified under Task Manager’s <em>Users</em> tab: <code>Administrator</code>.</figcaption>
+        </figure>
+        <p><strong>What I learned:</strong> Task Manager’s <em>Users</em> tab provides a quick view of logged-in sessions and their resource footprints during live host triage.</p>
+
+        <h3>Challenge 8 – Identifying the Detected File</h3>
+        <p><em>Question: What is the file name shown in the Affected items section?</em></p>
+        <p>In <strong>Windows Security</strong>, running a custom scan against <code>Desktop\TryHatMe Onboarding</code> (<em>Virus &amp; threat protection → Scan options → Custom scan</em>) flags the EICAR test file. Inspecting <em>Threat history → See details</em> reveals the affected path:</p>
+        <pre><code>C:\Users\Administrator\Desktop\TryHatMe Onboarding\NewHireDocs\tryhatmemaldoc.txt</code></pre>
+        <p>The file name listed in <em>Affected items</em> is <strong><code>tryhatmemaldoc.txt</code></strong>. In the Threat history modal captured below, the alert is classified as <code>Tool:Win32/EICAR_Test_File</code> (Status: <em>Quarantined</em>, Alert level: <em>Severe</em>), while earlier history entries also record <code>Virus:DOS/EICAR_Test_File</code>.</p>
+        <figure class="article-figure">
+          <img src="/blog/tryhackme-windows-basics/step-10.png" alt="Windows Security Threat history modal for Tool:Win32/EICAR_Test_File showing Status Quarantined and Affected items ending in tryhatmemaldoc.txt." width="960" height="886" loading="lazy" decoding="async">
+          <figcaption>Fig. 10 — Quarantined EICAR detection details highlighting <code>tryhatmemaldoc.txt</code> under <em>Affected items</em>.</figcaption>
+        </figure>
+
+        <h4>Understanding the EICAR Test File</h4>
+        <p>EICAR (European Institute for Computer Antivirus Research) provides a harmless standard test signature designed solely to verify that antivirus products trigger detections as expected—it is not real malware. From an analyst perspective, an antivirus alert is a starting point: check the affected file, exact path, associated account, and whether the file was executed or successfully quarantined.</p>
+
+        <h3>Exploring Windows Defender Firewall</h3>
+        <p>I also reviewed the <strong>Windows Defender Firewall</strong> interface and its advanced rules view. Windows Firewall segments host network policy across three profiles:</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Domain</strong></td><td>Used for systems connected to an organisation’s domain</td></tr>
+              <tr><td><strong>Private</strong></td><td>Used for trusted networks</td></tr>
+              <tr><td><strong>Public</strong></td><td>Used for untrusted networks, such as public Wi-Fi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Inbound rules:</strong> Control incoming network connections to the host.</li>
+          <li><strong>Outbound rules:</strong> Control outgoing network connections initiated from the host.</li>
+        </ul>
+
+        <h2>Task 4 – Conclusion</h2>
+        <p>Working through the room hands-on reinforced core Windows administration and defensive skills: navigating the GUI, confirming device/OS builds, traversing directories, installing software cautiously, inspecting regional settings and active user sessions, running targeted antivirus scans, and reviewing firewall profiles and rules.</p>
+
+        <h3>Next Topics to Explore</h3>
+        <p>With the GUI fundamentals documented, my next step is exploring Windows from the command line and internals level:</p>
+        <ul>
+          <li>Windows Command Prompt and PowerShell scripting</li>
+          <li>Windows Event Logs</li>
+          <li>Windows processes and services</li>
+          <li>Windows Registry</li>
+          <li>Sysinternals tools</li>
+          <li>Windows malware analysis</li>
+        </ul>
+      </div>
+
+      <aside class="caveat-box" aria-labelledby="thm-win-note">
+        <h2 id="thm-win-note">Room &amp; Source Note</h2>
+        <p>Practical learning walkthrough for the beginner <a href="https://tryhackme.com/room/windowsbasics" target="_blank" rel="noopener noreferrer">TryHackMe Windows Basics</a> room, documented from hands-on lab screenshots taken on January 2, 2027.</p>
+      </aside>
+
+
+      <section class="related-box" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related reading</h2>
+        <ul class="related-list">
+          <li data-card-href="/blog/tryhackme-operating-systems-introduction/"><a href="/blog/tryhackme-operating-systems-introduction/">TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2027" class="meta-link">1 Jan 2027</a></span></li>
+          <li data-card-href="/blog/how-on-earth/"><a href="/blog/how-on-earth/">How on Earth (CTF Writeup)</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2026" class="meta-link">28 Dec 2026</a></span></li>
+          <li data-card-href="/blog/nonce-reuse/"><a href="/blog/nonce-reuse/">ECDSA Nonce Reuse (CTF Writeup)</a><span><a href="/blog/?source=site" class="meta-link">Site</a> · <a href="/blog/?year=2026" class="meta-link">28 Dec 2026</a></span></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2027 Yuvraj Badgoti · <a href="https://www.iitr.ac.in/" target="_blank" rel="noopener noreferrer" class="meta-link">IIT Roorkee</a> · <a href="/contact/" class="meta-link">Open to PhD 2028 &amp; research collaborations</a></span>
+      <div class="footer-links">
+        <a href="/contact/">Contact</a>
+        <a href="mailto:yuvrajbadgoti@gmail.com">Email</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="https://github.com/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/yuvrajbadgoti" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://medium.com/@yuvrajbadgoti" target="_blank" rel="noopener noreferrer">Medium</a>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <dialog id="site-search-dialog" class="search-dialog" aria-label="Search this site">
+    <div class="search-dialog-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
+      <input type="search" class="search-dialog-input" placeholder="Search projects, research, CTF writeups, advisories..." aria-label="Search query">
+      <button type="button" class="search-dialog-close" data-search-close>Esc</button>
+    </div>
+    <ul class="search-results" role="list"></ul>
+  </dialog>
+
+  <script src="/search-index.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+</html>

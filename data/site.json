@@ -588,6 +588,28 @@
   ],
   "writing": [
     {
+      "title": "TryHackMe: Windows Basics – A Hands-on Walkthrough",
+      "slug": "tryhackme-windows-basics",
+      "kind": "Walkthrough",
+      "source": "Site",
+      "date": "2027-01-02",
+      "year": "2027",
+      "display_date": "2 Jan 2027",
+      "pub_date": "Sat, 02 Jan 2027 00:00:00 +0000",
+      "read_time": "7 min read",
+      "topic": "Windows · Security Tools · TryHackMe",
+      "categories": [
+        "Systems Security",
+        "CTF Writeups",
+        "Research Notes"
+      ],
+      "url": "/blog/tryhackme-windows-basics/",
+      "full_url": "https://yuvrajbadgoti.github.io/blog/tryhackme-windows-basics/",
+      "external": false,
+      "featured": false,
+      "summary": "Hands-on walkthrough of TryHackMe’s Windows Basics room on Windows Server 2019 covering system info, file navigation, installer checks, Task Manager, EICAR custom scanning, Windows Defender Firewall, and room flags."
+    },
+    {
       "title": "TryHackMe: Operating Systems Introduction – A Practical Learning Walkthrough",
       "slug": "tryhackme-operating-systems-introduction",
       "kind": "Walkthrough",
@@ -1160,6 +1182,13 @@
     }
   ],
   "news": [
+    {
+      "date": "Jan 2027",
+      "title": "Published TryHackMe: Windows Basics walkthrough",
+      "body": "Documented a screenshot-guided walkthrough of TryHackMe’s Windows Basics room covering Windows Server 2019 specs, Task Manager, EICAR antivirus scanning, and Windows Defender Firewall profiles.",
+      "link_label": "Read walkthrough",
+      "link_url": "/blog/tryhackme-windows-basics/"
+    },
     {
       "date": "Jan 2027",
       "title": "Published TryHackMe: Operating Systems Introduction walkthrough",
